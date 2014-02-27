@@ -37,14 +37,17 @@ Although using flat structure is encouraged (for simplicity reasons).
 
 #Drawbacks 
 This approach has several drawbacks than are important to consider.
-First, since the language is designed to be used mainly scraping, and simple processing, is may be quite hard (close to impossible) to do some complex stuff with it. Including: parsing date and time from all the formats etc.
-Also, as SSL is non-procedural-like, there is no explicit for and while loop. Plus, there is no custom function definition. 
+First, since the language is designed to be used mainly scraping, and simple processing, is may be quite hard (close to impossible) to do some complex stuff with it. Including: parsing date and time from all the formats, arithmetics etc.
+Also, as SSL is non-procedural-like, there is no **explicit** for and while loop (but still, they can be used when chaining) and there is no recursion which cuts down on the expressive power of the language.
+Plus, there is no custom function definition. 
 
 # Dealing with the drawbacks
 There are several ways of dealing with them. 
-The first one is to write specific functions in javascript and make them a part of the extension code.
-Another one is to extend the architecture of the SSL and add some other features, such as custom function definition. Another way is to rethink the design from the ground and make it more expressive by default.
-One of the ways is to use coffeescriptish syntax instead of JSON and then to "compile it". The problem of this approach is that it can be harder to implement.
+The first one is to extend the architecture of the SSL and add some other features, such as custom function definition, and extend the basic set of functions. 
+
+
+Another way is to rethink the design from the ground and make it more expressive by default.
+One of the ways to do this to use coffeescriptish syntax instead of JSON and then to "compile it". The problem of this approach is that it can be harder to implement and would make the SSL somewhat less lightweight.
 
 # Quick examples
 pre-alpha version of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
