@@ -1,8 +1,8 @@
 # Motivation & philosophy
-The Serrano Scraping Language(SSL) is a domain specific language designed to be very **lightweight** (meaning easy to write in and hopefully also easy to write a compiler for), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS.
- Another goal was to make it **"non-procedural"**, meaning that there is no assignment operator except for the assignment in the output data structure. The goal is **not** to design a robust touring-complete language with hundreds of features.
+The Serrano Scraping Language (SSL) is a domain specific language designed to be very **lightweight** (meaning easy to write in and hopefully also easy to write a compiler for), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS.
+ Another goal was to make it **"non-procedural"**, meaning that there is no assignment operator except for the direct assignment in the output data structure. The goal is **not** to design a robust touring-complete language with hundreds of features.
  
-# Requirements
+# Features
 Programs in SSL will be written in JSON (to be easy to process&compile) and compiled into javascript by javascript.
 
 ## Basic features
@@ -23,25 +23,28 @@ The language should be able to distinguish whether is a chaining function called
 Sometimes we need to make more complex data manipulation, so these features should help it.
 
 ### Simple if-else statements
-Without the explicit elseif statement allowing only <=, <, ===, !=
-We can call them "le", "lt", "eq", "neq" 
+Without the explicit elseif statement, allowing only <=, <, ===, !=
+We can call them "le", "lt", "eq", "neq", respectivelly. 
   
 ### filter()
 Takes a condition as an argument. Returns filtered array.
 
-### Using temporary variables
-Sometimes it is needed for the sake of simplicity, but they should only be used when really needed.
+### Temporary variables
+Sometimes they are needed to make the code more easy-to-read. This is the replacement for the assignment operator.
 
 ### Unlimited depth of a structure 
-Although using flat structure is encouraged (for simplicity reasons)
+Although using flat structure is encouraged (for simplicity reasons).
 
 #Drawbacks 
 This approach has several drawbacks than are important to consider.
-First, since the language is used mainly scraping, and simple processing, is may be quite hard (close to impossible) to do some complex stuff with it. Including:  parsing date and time from all the formats etc.
+First, since the language is designed to be used mainly scraping, and simple processing, is may be quite hard (close to impossible) to do some complex stuff with it. Including: parsing date and time from all the formats etc.
 Also, as SSL is non-procedural-like, there is no explicit for and while loop. Plus, there is no custom function definition. 
 
 # Dealing with the drawbacks
-There are basically two ways of dealing with them. The first one is to rethink the architecture is the language and extend it. The second one is to use some other lightweight language instead of creating this one, for example coffeescript modification.
+There are several ways of dealing with them. 
+The first one is to write specific functions in javascript and make them a part of the extension code.
+Another one is to extend the architecture of the SSL and add some other features, such as custom function definition. Another way is to rethink the design from the ground and make it more expressive by default.
+One of the ways is to use coffeescriptish syntax instead of JSON and then to "compile it". The problem of this approach is that it can be harder to implement.
 
 # Quick examples
 pre-alpha version of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
