@@ -39,7 +39,8 @@ Although using flat structure is encouraged (for simplicity reasons).
 
 #Drawbacks 
 This approach has several drawbacks than are important to consider.
-First, since the language is designed to be used mainly scraping, and simple processing, is may be quite hard (close to impossible) to do some complex stuff with it. Including: parsing date and time from all the formats, arithmetics etc.
+First, since the language is designed to be used mainly scraping, and simple processing, is may be quite hard to do some complex stuff with it. Including: parsing date and time from all the formats.
+
 Also, as SSL is non-procedural-like, there is no **explicit** for and while loop (but still, they can be used when chaining) and there is no recursion which cuts down on the expressive power of the language.
 Plus, there is no custom function definition. 
 
