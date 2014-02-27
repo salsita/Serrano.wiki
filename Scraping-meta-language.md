@@ -1,9 +1,9 @@
 # Motivation & philosophy
-The Serrano Scraping Language(SSL) is a domain specific language designed to be very **lightweight** (meaning easy to "compile" and also easy to write in), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS.
- Another goal was to make it **"non-procedural"**, meaning that there is no assignment operator except for the assignment in the output data structure. 
+The Serrano Scraping Language(SSL) is a domain specific language designed to be very **lightweight** (meaning easy to write in and hopefully also easy to write a compiler for), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS.
+ Another goal was to make it **"non-procedural"**, meaning that there is no assignment operator except for the assignment in the output data structure. The goal is **not** to design a robust touring-complete language with hundreds of features.
  
 # Requirements
-Programs in SSL will be written in JSON and compiled into javascript by javascript.
+Programs in SSL will be written in JSON (to be easy to process&compile) and compiled into javascript by javascript.
 
 ## Basic features
 There is a number of things such language must be able to handle to be usable at least at the basic level.
@@ -11,7 +11,7 @@ These things include:
 ### Data extraction from DOM 
 This is an obvious one.
 ### Function chaining 
-Chaining keeps the code short and since we have no primary assignment operator (=), this is the only way to obtain more complex things and processing data
+Chaining keeps the code short and since we have no primary assignment operator (=), this is the only way to obtain more complex things and processing data.
 
 ### Small subset of basic functions
  Such as: concat, tolowercase, touppercase, length (length is a method), ajaxget, ajaxpost,...
