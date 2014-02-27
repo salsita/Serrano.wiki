@@ -14,7 +14,8 @@ This is an obvious one.
 Chaining keeps the code short and since we have no primary assignment operator (=), this is the only way to obtain more complex things and processing data.
 
 ### Small subset of basic functions
- Such as: concat, tolowercase, touppercase, length, replace, toString, toInt, ajaxget, ajaxpost,...
+ Such as: concat, tolowercase, touppercase, length, replace, toString, toInt, ajaxget, ajaxpost, match...
+
  Basic arithmetic operations like "+", "-", "*", "/".
 
 ### Built-in each() 
