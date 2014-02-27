@@ -37,7 +37,7 @@ Takes a condition as an argument. Returns filtered array.
 
 ### "Assignment" operator
 We do not support a primary assignment operator as known in procedural languages. 
-However, we allow to assign values to properties of the structure viac functions getVal,setVal and delVal.
+However, we allow to assign values to properties of the structure via functions getVal,setVal and delVal.
 
 ### Unlimited depth of a structure 
 Although using flat structure is encouraged (for simplicity reasons).
@@ -59,5 +59,5 @@ One of the ways to do this to use coffeescriptish syntax instead of JSON and the
 
 # Quick examples
 pre-alpha version of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
-
+it looks pretty much like Scheme
 
