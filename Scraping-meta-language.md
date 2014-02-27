@@ -1,6 +1,6 @@
 # Motivation & philosophy
 The Serrano Scraping Language (SSL) is a domain specific language designed to be very **lightweight** (meaning easy to write in and hopefully also easy to write a compiler for), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS.
- Another goal was to make it **"non-procedural"**, meaning that there is no assignment operator except for the direct assignment in the output data structure. The goal is **not** to design a robust touring-complete language with hundreds of features.
+ Another goal was to make it **"non-procedural"**, meaning that there is no assignment operator except for the direct assignment in the output data structure. The goal is **not** to design a robust touring-complete language with hundreds of features but an easy-to-use language that can deal with most common problems in a nice way.
  
 # Features
 Programs in SSL will be written in JSON (to be easy to process&compile) and compiled into javascript by javascript.
@@ -14,7 +14,11 @@ This is an obvious one.
 Chaining keeps the code short and since we have no primary assignment operator (=), this is the only way to obtain more complex things and processing data.
 
 ### Small subset of basic functions
- Such as: concat, tolowercase, touppercase, length, replace, toString, toInt, ajaxget, ajaxpost, match...
+ Basic text processing: concat, tolowercase, touppercase, replace, match, length,...
+
+ Basic typecasting: toString, toInt,...
+
+ Basic ajaxwork: ajaxget, ajaxpost, ...
 
  Basic arithmetic operations like "+", "-", "*", "/".
 
@@ -26,7 +30,7 @@ Sometimes we need to make more complex data manipulation, so these features shou
 
 ### Simple if-else statements
 Without the explicit elseif statement, allowing only <=, <, ===, !=
-We can call them "le", "lt", "eq", "neq", respectivelly. 
+We can call them "le", "lt", "eq", "neq", respectively. 
   
 ### filter()
 Takes a condition as an argument. Returns filtered array.
