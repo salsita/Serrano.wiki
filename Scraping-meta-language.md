@@ -9,7 +9,8 @@ Programs in SSL will be written in JSON (to be easy to process&compile) and comp
 There is a number of things such language must be able to handle to be usable at least at the basic level.
 These things include:
 ### Data extraction from DOM 
-This is an obvious one.
+This is an obvious one. SSL uses jQuery under the hood, so we have full jQuery $() support included.
+
 ### Function chaining 
 Chaining keeps the code short and since we have no primary assignment operator (=), this is the only way to obtain more complex things and processing data.
 
