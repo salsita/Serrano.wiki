@@ -14,7 +14,8 @@ This is an obvious one.
 Chaining keeps the code short and since we have no primary assignment operator (=), this is the only way to obtain more complex things and processing data.
 
 ### Small subset of basic functions
- Such as: concat, tolowercase, touppercase, length (length is a method), ajaxget, ajaxpost,...
+ Such as: concat, tolowercase, touppercase, length, replace, toString, toInt, ajaxget, ajaxpost,...
+ Basic arithmetic operations like "+", "-", "*", "/".
 
 ### Built-in each() 
 The language should be able to distinguish whether is a chaining function called on a simple object or an array of objects and behave accordingly (when called on an array, call each() in the background)
@@ -29,8 +30,9 @@ We can call them "le", "lt", "eq", "neq", respectivelly.
 ### filter()
 Takes a condition as an argument. Returns filtered array.
 
-### Temporary variables
-Sometimes they are needed to make the code more easy-to-read. This is the replacement for the assignment operator.
+### "Assignment" operator
+We do not support a primary assignment operator as known in procedural languages. 
+However, we allow to assign values to properties of the structure viac functions getVal,setVal and delVal.
 
 ### Unlimited depth of a structure 
 Although using flat structure is encouraged (for simplicity reasons).
