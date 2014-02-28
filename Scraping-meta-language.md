@@ -23,7 +23,7 @@ Chaining keeps the code short and since we have no primary assignment operator (
 
  Basic arithmetic operations like "+", "-", "*", "/".
 
-### Built-in each() 
+### Built-in each() (implicit iteration)
 The language should be able to distinguish whether is a chaining function called on a simple object or an array of objects and behave accordingly (when called on an array, call each() in the background)
 
 ## Advanced features
