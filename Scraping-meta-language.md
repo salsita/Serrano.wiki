@@ -18,7 +18,7 @@ Chaining keeps the code short and easy to read, so we believe this should be one
 ### Small subset of basic functions
 The emphasis is on the word **basic**. These functions are **not** necessarily equivalents to javascript functions with the same name. Functions such as `!ajaxget`/`!ajaxpost` can **not** get a function as an input parameter, etc.
 
- Basic text processing: `!concat`, `!tolowercase`, `!touppercase`,`!capitalize`, `!replace`, `!match`, `length`,...
+ Basic text processing: `!concat`, `!lowercase`, `!uppercase`,`!capitalize`, `!replace`, `!match`, `length`,...
  
  Basic typecasting: `!toString`, `!toInt`, `!toArray`,...
 
@@ -86,7 +86,7 @@ I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8
 Everything is an array in JSON.
 Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance). So whenever the array would contain only one element, we can alternatively write use only this one element.
 
-E.g. instead of `["contacts", ["lowercase"]]` we can write `["contacts", "lowercase"]`.
+E.g. instead of `["contacts", ["!lowercase"]]` we can write `["contacts", "!lowercase"]`.
 
 
 There are two main building blocks of a program. **Commands** and **selectors**.
