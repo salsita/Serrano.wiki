@@ -16,17 +16,17 @@ In SSL, we decided to use  jQuery under the hood, so we have full CSS selector s
 Chaining keeps the code short and easy to read, so we believe this should be one of the core features, especially since we don't want to use assignment operator when not needed.
 
 ### Small subset of basic functions
-The emphasis is on the word **basic**. These functions are **not** necessarily equivalents to javascript functions with the same name. Functions such as `ajaxget`/`ajaxpost` can **not** get a function as an input parameter, etc.
+The emphasis is on the word **basic**. These functions are **not** necessarily equivalents to javascript functions with the same name. Functions such as `!ajaxget`/`!ajaxpost` can **not** get a function as an input parameter, etc.
 
- Basic text processing: `concat`, `tolowercase`, `touppercase`,`capitalize`, `replace`, `match`, `length`,...
+ Basic text processing: `!concat`, `!tolowercase`, `!touppercase`,`!capitalize`, `!replace`, `!match`, `length`,...
  
- Basic typecasting: `toString`, `toInt`, `toArray`,...
+ Basic typecasting: `!toString`, `!toInt`, `!toArray`,...
 
- Basic ajaxwork: `ajaxget`, `ajaxpost`, ...
+ Basic ajaxwork: `!ajaxget`, `!ajaxpost`, ...
 
  Basic arithmetic operations like `+`, `-`, `*`, `/`.
 
- Array operations: `getAt`, `merge`, `mergeSet`(merge&remove duplicities)
+ Array operations: `!getAt`, `!merge`, `!mergeSet`(merge&remove duplicities)
 
 ### Built-in `each()` (implicit iteration)
 The language should be able to distinguish whether is a chaining function called on a simple object or an array of objects and behave accordingly (when called on an array, call `each()` in the background)
@@ -36,12 +36,12 @@ Sometimes we need to make more complex data manipulation, so these features shou
 
 ### Simple conditions
 There are only a few: <=, <, ===, !==, empty and nonEmpty.
-We can call them `le`, `lt`, `eq`, `neq`, `empty`, `nempty` respectively.
+We can call them `!le`, `!lt`, `!eq`, `!neq`, `!empty`, `!nempty` respectively.
  
 ### Simple if-else branches
 Without the explicit elseif statement. Takes a condition and branches.
   
-### `filter()`
+### `!filter()`
 Takes a condition. Returns filtered array.
 
 ### Simple arithmetics
@@ -118,7 +118,7 @@ Possible exception (still considering it): since we know the number of arguments
 E.g. instead of `[['!lt', "div users age", 18, ["!setVal", "tmp_x", "underage"], ["!setVal", "tmp_x", "adult"]]`
 we can write
 
-`['!lt', "div users age", 18, ["setVal", "tmp_x", "underage"], ["setVal", "tmp_x", "adult"]]`
+`['!lt', "div users age", 18, ["!setVal", "tmp_x", "underage"], ["!setVal", "tmp_x", "adult"]]`
 
 
 ### Selectors
@@ -132,4 +132,4 @@ Notice: sometimes a command does't have any additional parameters.
 In that case we don't have to denote it as a separate array, but we can pass it a string (as we can see in "!capitalize" command). 
 
 Plus, we have one more thing: 
-In the main object there is a subobject TMP used for temporary data. This is a part where you do all the preprocessing (firing off `click()` events on certain elements so that some other elements will load) and assignments to temporary variables. 
+In the main object there is a subobject TMP used for temporary data. This is a part where you do all the preprocessing (firing off `!click()` events on certain elements so that some other elements will load) and assignments to temporary variables. 
