@@ -89,16 +89,26 @@ I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8
 Everything is an array in JSON.
 Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance).
 
-There are two main building blocks of a program. Commands and selectors.
+There are two main building blocks of a program. **Commands** and **selectors**.
+
+### Commands
 Commands start with exclamation mark and are followed by parameters.
+
 General syntax: ['!commandName', par1, par2, par3,...]
+
 E.g. ['!concat', "Hello", " ", "World"]
+
 or ['!empty', ["div.menu", '!children', '!length']]
 
+### Selectors
 jQuery selectors have a very similar syntax:
+
 [selector, command, command,....]
+
 E.g. ["div.menu", '!capitalize', ["!replace", "awesome", ""]] 
-Notice: sometimes a command does't have any additional parameters. In that case we don't have to denote it as a separate array, but making it just a string is enough (as we can see in "!capitalize" command). 
+
+Notice: sometimes a command does't have any additional parameters.
+In that case we don't have to denote it as a separate array, but we can pass it a string (as we can see in "!capitalize" command). 
 
 Plus, we have one more thing: 
-In the main object there is a subobject TMP used for temporary data. This is a part where you do all the preprocessing(firing off click() events on certain elements so that some other elements will load) and assignments. 
+In the main object there is a subobject TMP used for temporary data. This is a part where you do all the preprocessing (firing off click() events on certain elements so that some other elements will load) and assignments to temporary variables. 
