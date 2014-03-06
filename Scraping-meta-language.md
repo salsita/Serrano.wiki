@@ -51,8 +51,8 @@ Operations like additions, extraction, multiplication and division supported.
 We want to minimize the use of an assignment operator.
 However, in more robusts scripts, the code without some assignment operator would be very painful to read and write, so we allow to assign values to properties of the structure via functions getVal,setVal and delVal.
 
-### Unlimited depth of a structure 
-Although using flat structure is encouraged (for simplicity reasons).
+### Nested structure
+Although using flat structure is encouraged (for simplicity reasons), one may still need multidimensional objects, so they are supported.
 
 #Drawbacks 
 This approach has several drawbacks than are important to consider.
@@ -72,32 +72,34 @@ The first one is to extend the architecture of the SSL and add some other featur
 Another way is to rethink the design from the ground and make it more expressive by default.
 One of the ways to do this to use coffeescriptish syntax instead of JSON and then to "compile it". The problem of this approach is that it can be harder to implement and would make the SSL somewhat less lightweight.
 
-# Quick examples
+# Quick examples (may be a little out-of-date. Still, you should get the rough idea from them)
 pre-alpha version of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
 
 I know, it looks pretty much like Scheme :)
+
+Another code. In the link below you can see a rewritten version of getGmail() function from Magneto http://pastebin.com/zwiu2Rnd
+I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8a as suggested by Nikolay.
 
 
 (beware: raw material below,needs to be rewritten, read on your own risk)
 
 #Basic syntax:
 
-## Code example
-Let's start with some code. In the link below you can see a rewritten version of getGmail() function from Magneto http://pastebin.com/zwiu2Rnd
-
-# Ideas
-Everything is an array in JSON (I'm considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8a as suggested by Nikolay).
-Since everything is an array and they can go quite deep, we are trying to eliminate the depth as much as possible (since the deeper is goes, the harder it is to maintain).
+## Ideas
+Everything is an array in JSON.
+Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance).
 
 There are two main building blocks of a program. Commands and selectors.
 Commands start with exclamation mark and are followed by parameters.
-General syntax: ['!commandName', par1, par2, par3]
+General syntax: ['!commandName', par1, par2, par3,...]
 E.g. ['!concat', "Hello", " ", "World"]
-or ['!eq', ["div.menu", '!children', '!length']]
+or ['!empty', ["div.menu", '!children', '!length']]
 
 jQuery selectors have a very similar syntax:
-[selector, chaining command, chaining command,....]
+[selector, command, command,....]
 E.g. ["div.menu", '!capitalize', ["!replace", "awesome", ""]] 
+Notice: sometimes a command does't have any additional parameters. In that case we don't have to denote it as a separate array, but making it just a string is enough (as we can see in "!capitalize" command). 
 
-Plus we have one more thing: 
-There is a subobject PREPROCESS in the main object. This object is mainly used as a storage for temporary variables - so that it improves the readability. Plus, can be used for additional actions like mouse-click events (sometimes one needs to click of a specific element, to load some additional DOM elements that need to be parsed.
+Plus, we have one more thing: 
+In the main object there is a 
+There is a sub-object PREPROCESS in the main object. This object is mainly used as a storage for temporary variables - so that it improves the readability. Plus, can be used for additional actions like mouse-click events (sometimes one needs to click of a specific element, to load some additional DOM elements that need to be parsed.
