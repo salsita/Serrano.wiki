@@ -38,7 +38,7 @@ Sometimes we need to make more complex data manipulation, so these features shou
 There are only a few: <=, <, ===, !==, empty and nonEmpty.
 We can call them "le", "lt", "eq", "neq","empty", "nempty" respectively.
  
-### Simple if-else statements
+### Simple if-else branches
 Without the explicit elseif statement. Takes a condition and branches.
   
 ### filter()
@@ -87,7 +87,10 @@ I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8
 
 ## Ideas
 Everything is an array in JSON.
-Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance).
+Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance). So whenever the array would contain only one element, we can alternatively write use only this one element.
+
+E.g. instead of ["contacts", ["lowercase"]] we can write ["contacts", "lowercase"].
+
 
 There are two main building blocks of a program. **Commands** and **selectors**.
 
@@ -99,6 +102,27 @@ General syntax: ['!commandName', par1, par2, par3,...]
 E.g. ['!concat', "Hello", " ", "World"]
 
 or ['!empty', ["div.menu", '!children', '!length']]
+
+**List of commands with their syntax:**
+
+1. Conditions <, <=, ===,!==, empty, nonEmpty
+the first four take two arguments, tha other take one argument.
+
+E.g. ['!lt', "div users age", 18].
+
+Notice this is an shortened syntax to  ['!lt', ["div users age"], [18]].
+
+2. Branches.
+Syntax:
+[condition, if-body, else-body]
+
+Possible exception (still considering it): since we know the number of arguments each condition statements takes, we can lower the bracketdepth by ommiting them.
+
+E.g. instead of [['!lt', "div users age", 18, ["setVal", "tmp_x", "underage"], ["setVal", "tmp_x", "adult"]]
+we can write
+
+['!lt', "div users age", 18, ["setVal", "tmp_x", "underage"], ["setVal", "tmp_x", "adult"]]
+
 
 ### Selectors
 jQuery selectors have a very similar syntax:
