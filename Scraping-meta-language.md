@@ -118,7 +118,7 @@ Syntax:
 
 Possible exception (still considering it): since we know the number of arguments each condition statements takes, we can lower the bracketdepth by ommiting them.
 
-E.g. instead of [['!lt', "div users age", 18, ["setVal", "tmp_x", "underage"], ["setVal", "tmp_x", "adult"]]
+E.g. instead of [ ['!lt', "div users age", 18, ["setVal", "tmp_x", "underage"], ["setVal", "tmp_x", "adult"]]
 we can write
 
 ['!lt', "div users age", 18, ["setVal", "tmp_x", "underage"], ["setVal", "tmp_x", "adult"]]
