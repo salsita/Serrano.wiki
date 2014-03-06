@@ -10,7 +10,7 @@ There is a number of things such language must be able to handle to be usable at
 These things include:
 ### Data extraction from DOM 
 One of the most important operations this language needs to do is data extraction from web.
-In SSL, we decided to use  jQuery under the hood, so we have full CSS selector support + some additional selectors added by jQuery.
+In SSL, we decided to use  jQuery under the hood, so we have full CSS selector support + some additional selectors added by jQuery. Using advanced capabilities of jQuery selectors is **strongly** encouraged even though some operations could be done using simple jQuery selectors + additional preprocessing.
 
 ### Function chaining 
 Chaining keeps the code short and easy to read, so we believe this should be one of the core features, especially since we don't want to use assignment operator when not needed.
