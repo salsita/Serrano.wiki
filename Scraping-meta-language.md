@@ -72,16 +72,16 @@ The first one is to extend the architecture of the SSL and add some other featur
 Another way is to rethink the design from the ground and make it more expressive by default.
 One of the ways to do this to use coffeescriptish syntax instead of JSON and then to "compile it". The problem of this approach is that it can be harder to implement and would make the SSL somewhat less lightweight.
 
-# Quick examples (may be a little out-of-date. Still, you should get the rough idea from them)
+
+#Syntax:
+
+## Quick examples (may be a little out-of-date. Still, you should get the rough idea from them)
 pre-alpha version of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
 
 I know, it looks pretty much like Scheme :)
 
 Another code. In the link below you can see a rewritten version of getGmail() function from Magneto http://pastebin.com/zwiu2Rnd
 I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8a as suggested by Nikolay.
-
-#Syntax:
-
 ## Ideas
 Everything is an array in JSON.
 Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance). So whenever the array would contain only one element, we can alternatively write use only this one element.
