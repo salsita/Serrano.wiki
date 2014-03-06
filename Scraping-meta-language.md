@@ -10,7 +10,7 @@ There is a number of things such language must be able to handle to be usable at
 These things include:
 ### Data extraction from DOM 
 One of the most important operations this language needs to do is data extraction from web.
-In SSL, we decided to use  jQuery under the hood, so we have full CSS selector support + some additional selectors added by jQUery.
+In SSL, we decided to use  jQuery under the hood, so we have full CSS selector support + some additional selectors added by jQuery.
 
 ### Function chaining 
 Chaining keeps the code short and easy to read, so we believe this should be one of the core features, especially since we don't want to use assignment operator when not needed.
@@ -83,7 +83,7 @@ I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8
 
 (beware: raw material below,needs to be rewritten, read on your own risk)
 
-#Basic syntax:
+#Syntax:
 
 ## Ideas
 Everything is an array in JSON.
@@ -103,7 +103,7 @@ or ['!empty', ["div.menu", '!children', '!length']]
 ### Selectors
 jQuery selectors have a very similar syntax:
 
-[selector, command, command,....]
+[jQuery selector, command, command,....]
 
 E.g. ["div.menu", '!capitalize', ["!replace", "awesome", ""]] 
 
