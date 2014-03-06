@@ -113,6 +113,30 @@ Notice this is an shortened syntax to ` ['!lt', ["div users age"], [18]]`.
 Syntax:
 `[condition, if-body, else-body]`
 
+3. Arithmetics
+JS code:
+`var length = ((toHour - fromHour) * 3600 + (toMin - fromMin) * 60) * 1000;`
+can be rewritten as:
+
+`{`
+
+    TMP : {
+
+        delta_hours: ["-", ["getVal", "toHour"], ["getVal", "fromHour"]],
+
+        delta_hours_sec: ["*", ["getVal", "delta_hours"], 3600],
+
+        delta_mins:  ["-", ["getVal", "toMin"], ["getVal", "fromMin"]],
+
+        delta_mins_sec :["*", ["getVal", "deltaMins"], 60],
+
+    }
+
+    length: ["*", 1000, ["+", ["getVal", "delta_hours_sec"], ["getVal", "delta_mins_sec"]]]
+
+`}`
+
+
 Possible exception (still considering it): since we know the number of arguments each condition statements takes, we can lower the bracketdepth by ommiting them.
 
 E.g. instead of `[['!lt', "div users age", 18, ["!setVal", "tmp_x", "underage"], ["!setVal", "tmp_x", "adult"]]`
