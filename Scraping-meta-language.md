@@ -1,23 +1,26 @@
 # Motivation & philosophy
-The Serrano Scraping Language (SSL) is a domain specific language designed to be very **lightweight** (meaning easy to write in and hopefully also easy to write a compiler for), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS.
- Another goal was to make it **"non-procedural"**, meaning that there is no assignment operator except for the direct assignment in the output data structure. The goal is **not** to design a robust touring-complete language with hundreds of features but an easy-to-use language that can deal with most common problems in a nice way.
+The Serrano Scraping Language (SSL) is a domain specific language designed to be **lightweight** (meaning easy to write in and hopefully also easy to compile), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS.
+ Another goal was to make it **in-place** and **"non-procedural"-like**, i.e. that the instructions are written in a structure that itself suggests the format of the output. The goal is **not** to design a robust touring-complete language with hundreds of features and capabilities similar to programming languages but an easy-to-use language that can deal with most common problems in a nice way.
  
-# Features
+# Language structure & features
 Programs in SSL will be written in JSON (to be easy to process&compile) and compiled into javascript by javascript.
 
 ## Basic features
 There is a number of things such language must be able to handle to be usable at least at the basic level.
 These things include:
 ### Data extraction from DOM 
-This is an obvious one. SSL uses jQuery under the hood, so we have full jQuery selector support included.
+One of the most important operations this language needs to do is data extraction from web.
+In SSL, we decided to use  jQuery under the hood, so we have full CSS selector support + some additional selectors added by jQUery.
 
 ### Function chaining 
-Chaining keeps the code short and since we have no primary assignment operator (=), this is the only way to obtain more complex things and processing data.
+Chaining keeps the code short and easy to read, so we believe this should be one of the core features, especially since we don't want to use assignment operator when not needed.
 
 ### Small subset of basic functions
- Basic text processing: concat, tolowercase, touppercase, replace, match, length,...
+The emphasis is on the word **basic**. These functions are **not** necessarily equivalents to javascript functions with the same name. Functions such as ajaxget/ajaxpost can **not** get a function as an input parameter, etc.
+
+ Basic text processing: concat, tolowercase, touppercase,capitalize, replace, match, length,...
  
- Basic typecasting: toString, toInt,...
+ Basic typecasting: toString, toInt, toArray,...
 
  Basic ajaxwork: ajaxget, ajaxpost, ...
 
@@ -31,29 +34,36 @@ The language should be able to distinguish whether is a chaining function called
 ## Advanced features
 Sometimes we need to make more complex data manipulation, so these features should help it.
 
+### Simple conditions
+There are only a few: <=, <, ===, !==, empty and nonEmpty.
+We can call them "le", "lt", "eq", "neq","empty", "nempty" respectively.
+ 
 ### Simple if-else statements
-Without the explicit elseif statement, allowing only <=, <, ===, !=, empty, !empty
-We can call them "le", "lt", "eq", "neq","empty", "nempty" respectively. 
+Without the explicit elseif statement. Takes a condition and branches.
   
 ### filter()
-Takes a condition as an argument. Returns filtered array.
+Takes a condition. Returns filtered array.
+
+### Simple arithmetics
+Operations like additions, extraction, multiplication and division supported.
 
 ### "Assignment" operator
-We do not support a primary assignment operator as known in procedural languages. 
-However, we allow to assign values to properties of the structure via functions getVal,setVal and delVal.
+We want to minimize the use of an assignment operator.
+However, in more robusts scripts, the code without some assignment operator would be very painful to read and write, so we allow to assign values to properties of the structure via functions getVal,setVal and delVal.
 
 ### Unlimited depth of a structure 
 Although using flat structure is encouraged (for simplicity reasons).
 
 #Drawbacks 
 This approach has several drawbacks than are important to consider.
-First, since the language is designed mainly scraping, and **simple** text processing, is may be quite hard to do some complex stuff with it. Including: parsing date and time from all the formats.
+First, since the language is designed mainly for scraping, and **simple** text processing, is may be quite hard to do some complex stuff with it. Including: parsing date and time from all the formats.
+And example of a site where parsing is (almost) impossible without custom external javascript functions is Facebook 
 
-Also, as SSL is non-procedural-like, there is no **explicit** for and while loop (but still, they can be used implicitly when chaining) and there is no recursion which cuts down on the expressive power of the language.
+Also, because SSL is non-procedural-like, there is no **explicit** for and while loop (but still, they can be used implicitly when chaining) and there is no recursion which cuts down on the expressive power of the language. But since this is quite an uncommon operation, we believe this won't make SSL less applicable.
 
-Plus, there is no custom function definition which means no recursion and no need for functions like map() and reduce().
+Plus, there is no custom function definition which further means no recursion and no need for functions like map() and reduce().
 
-In addition, polish notation is used and that may be little hard to read/write.
+On the top of that, polish notation is used and that may be little hard to read/write.
 
 # Dealing with the drawbacks
 There are several ways of dealing with them. 
