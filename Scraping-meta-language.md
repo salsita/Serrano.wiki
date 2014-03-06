@@ -101,5 +101,4 @@ E.g. ["div.menu", '!capitalize', ["!replace", "awesome", ""]]
 Notice: sometimes a command does't have any additional parameters. In that case we don't have to denote it as a separate array, but making it just a string is enough (as we can see in "!capitalize" command). 
 
 Plus, we have one more thing: 
-In the main object there is a 
-There is a sub-object PREPROCESS in the main object. This object is mainly used as a storage for temporary variables - so that it improves the readability. Plus, can be used for additional actions like mouse-click events (sometimes one needs to click of a specific element, to load some additional DOM elements that need to be parsed.
+In the main object there is a subobject TMP used for temporary data. This is a part where you do all the preprocessing(firing off click() events on certain elements so that some other elements will load) and assignments. 
