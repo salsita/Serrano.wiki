@@ -147,6 +147,8 @@ can be rewritten as:
 
 `}`
 
+Note: In the future releases we may include mathjs-like expression evaluation library so that the whole expression can be rewritten into: 
+`length: ["matheval", "((${1} - ${2}) * 3600 + (${3} - ${4}) * 60) * 1000", ["getVal", "toHour"],["getVal", "fromHour"],["getVal", "toMin"],["getVal", "fromMin"]]`
 
 ### Selectors
 jQuery selectors have a very similar syntax:
