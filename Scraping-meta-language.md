@@ -109,6 +109,7 @@ the first four take two arguments, tha other take one argument.
 E.g. `['!lt', "div users age", 18]`.
 
 Notice this is an shortened syntax to ` ['!lt', ["div users age"], [18]]`.
+Notice2: if one of the arguments is int/float then the engine will try to convert the other argument to that too.
 
 2. Branches.
 
