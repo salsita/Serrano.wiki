@@ -16,32 +16,32 @@ In SSL, we decided to use  jQuery under the hood, so we have full CSS selector s
 Chaining keeps the code short and easy to read, so we believe this should be one of the core features, especially since we don't want to use assignment operator when not needed.
 
 ### Small subset of basic functions
-The emphasis is on the word **basic**. These functions are **not** necessarily equivalents to javascript functions with the same name. Functions such as ajaxget/ajaxpost can **not** get a function as an input parameter, etc.
+The emphasis is on the word **basic**. These functions are **not** necessarily equivalents to javascript functions with the same name. Functions such as `ajaxget`/`ajaxpost` can **not** get a function as an input parameter, etc.
 
- Basic text processing: concat, tolowercase, touppercase,capitalize, replace, match, length,...
+ Basic text processing: `concat`, `tolowercase`, `touppercase`,`capitalize`, `replace`, `match`, `length`,...
  
- Basic typecasting: toString, toInt, toArray,...
+ Basic typecasting: `toString`, `toInt`, `toArray`,...
 
- Basic ajaxwork: ajaxget, ajaxpost, ...
+ Basic ajaxwork: `ajaxget`, `ajaxpost`, ...
 
- Basic arithmetic operations like "+", "-", "*", "/".
+ Basic arithmetic operations like `+`, `-`, `*`, `/`.
 
- Array operations: getAt(), merge, mergeSet(merge&remove duplicities)
+ Array operations: `getAt`, `merge`, `mergeSet`(merge&remove duplicities)
 
-### Built-in each() (implicit iteration)
-The language should be able to distinguish whether is a chaining function called on a simple object or an array of objects and behave accordingly (when called on an array, call each() in the background)
+### Built-in `each()` (implicit iteration)
+The language should be able to distinguish whether is a chaining function called on a simple object or an array of objects and behave accordingly (when called on an array, call `each()` in the background)
 
 ## Advanced features
 Sometimes we need to make more complex data manipulation, so these features should help it.
 
 ### Simple conditions
 There are only a few: <=, <, ===, !==, empty and nonEmpty.
-We can call them "le", "lt", "eq", "neq","empty", "nempty" respectively.
+We can call them `le`, `lt`, `eq`, `neq`, `empty`, `nempty` respectively.
  
 ### Simple if-else branches
 Without the explicit elseif statement. Takes a condition and branches.
   
-### filter()
+### `filter()`
 Takes a condition. Returns filtered array.
 
 ### Simple arithmetics
@@ -49,7 +49,7 @@ Operations like additions, extraction, multiplication and division supported.
 
 ### "Assignment" operator
 We want to minimize the use of an assignment operator.
-However, in more robusts scripts, the code without some assignment operator would be very painful to read and write, so we allow to assign values to properties of the structure via functions getVal,setVal and delVal.
+However, in more robusts scripts, the code without some assignment operator would be very painful to read and write, so we allow to assign values to properties of the structure via functions `getVal`, `setVal` and `delVal`.
 
 ### Nested structure
 Although using flat structure is encouraged (for simplicity reasons), one may still need multidimensional objects, so they are supported.
@@ -61,7 +61,7 @@ And example of a site where parsing is (almost) impossible without custom extern
 
 Also, because SSL is non-procedural-like, there is no **explicit** for and while loop (but still, they can be used implicitly when chaining) and there is no recursion which cuts down on the expressive power of the language. But since this is quite an uncommon operation, we believe this won't make SSL less applicable.
 
-Plus, there is no custom function definition which further means no recursion and no need for functions like map() and reduce().
+Plus, there is no custom function definition which further means no recursion and no need for functions like `map()` and `reduce()`.
 
 On the top of that, polish notation is used and that may be little hard to read/write.
 
@@ -80,16 +80,13 @@ I know, it looks pretty much like Scheme :)
 Another code. In the link below you can see a rewritten version of getGmail() function from Magneto http://pastebin.com/zwiu2Rnd
 I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8a as suggested by Nikolay.
 
-
-(beware: raw material below,needs to be rewritten, read on your own risk)
-
 #Syntax:
 
 ## Ideas
 Everything is an array in JSON.
 Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance). So whenever the array would contain only one element, we can alternatively write use only this one element.
 
-E.g. instead of ["contacts", ["lowercase"]] we can write ["contacts", "lowercase"].
+E.g. instead of `["contacts", ["lowercase"]]` we can write `["contacts", "lowercase"]`.
 
 
 There are two main building blocks of a program. **Commands** and **selectors**.
@@ -97,24 +94,24 @@ There are two main building blocks of a program. **Commands** and **selectors**.
 ### Commands
 Commands start with exclamation mark and are followed by parameters.
 
-General syntax: ['!commandName', par1, par2, par3,...]
+General syntax: `['!commandName', par1, par2, par3,...]`
 
-E.g. ['!concat', "Hello", " ", "World"]
+E.g. `['!concat', "Hello", " ", "World"]`
 
-or ['!empty', ["div.menu", '!children', '!length']]
+or `['!empty', ["div.menu", '!children', '!length']]`
 
 **List of commands with their syntax:**
 
 1. Conditions <, <=, ===,!==, empty, nonEmpty
 the first four take two arguments, tha other take one argument.
 
-E.g. ['!lt', "div users age", 18].
+E.g. `['!lt', "div users age", 18]`.
 
-Notice this is an shortened syntax to  ['!lt', ["div users age"], [18]].
+Notice this is an shortened syntax to ` ['!lt', ["div users age"], [18]]`.
 
 2. Branches.
 Syntax:
-[condition, if-body, else-body]
+`[condition, if-body, else-body]`
 
 Possible exception (still considering it): since we know the number of arguments each condition statements takes, we can lower the bracketdepth by ommiting them.
 
@@ -127,12 +124,12 @@ we can write
 ### Selectors
 jQuery selectors have a very similar syntax:
 
-[jQuery selector, command, command,....]
+`[jQuery selector, command, command,....]`
 
-E.g. ["div.menu", '!capitalize', ["!replace", "awesome", ""]] 
+E.g. `["div.menu", '!capitalize', ["!replace", "awesome", ""]] `
 
 Notice: sometimes a command does't have any additional parameters.
 In that case we don't have to denote it as a separate array, but we can pass it a string (as we can see in "!capitalize" command). 
 
 Plus, we have one more thing: 
-In the main object there is a subobject TMP used for temporary data. This is a part where you do all the preprocessing (firing off click() events on certain elements so that some other elements will load) and assignments to temporary variables. 
+In the main object there is a subobject TMP used for temporary data. This is a part where you do all the preprocessing (firing off `click()` events on certain elements so that some other elements will load) and assignments to temporary variables. 
