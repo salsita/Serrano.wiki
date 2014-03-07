@@ -76,13 +76,22 @@ One of the ways to do this to use coffeescriptish syntax instead of JSON and the
 
 #Syntax:
 
-## Quick examples (may be a little out-of-date. Still, you should get the rough idea from them)
-pre-alpha version of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
+## Quick examples & ideas for pondering
+**!!!** (may be a little out-of-date. Do not take those this chapter seriosly. Still, you should get the rough idea from them)
+
+pre-alpha version OUT-OF-DATE!!! of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
 
 I know, it looks pretty much like Scheme :)
 
+The SSL does not support custom functions, so we have some problems with replicating the map(), forEach() and each() from javascript let alone when "this" is used in them.
+ However, there is a kind-of-proof, that even the tough-looking code can be rewritten in a simple and elegant manner - http://pastebin.com/zPp3EpST
+
+Custom function example(rewritten cleanupSel() form Magneto): http://pastebin.com/49dXRF6T however, this also became out of date, about 10 minutes ago - one needs to distinguish between arguments of the function and the structure it is chained into.
+
 Another code. In the link below you can see a rewritten version of getGmail() function from Magneto http://pastebin.com/zwiu2Rnd
 I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8a as suggested by Nikolay.
+
+http://pastebin.com/49dXRF6T - 
 ## Ideas
 Everything is an array in JSON.
 Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance). So whenever the array would contain only one element, we can alternatively write use only this one element.
