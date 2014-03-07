@@ -116,9 +116,9 @@ or `['!empty', ["div.menu", '!children', '!length']]`
 
 **List of commands with their syntax:**
 
-1. Conditions <, <=, ===,!==, empty, nonEmpty
+1. Conditions `!le`, `!lt`, `!eq`, `!neq`, `!empty` and `!nempty`,
 
-the first four take two arguments, tha other take one argument.
+the first four take two arguments, the other take one argument.
 
 E.g. `['!lt', "div users age", 18]`.
 
