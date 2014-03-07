@@ -133,7 +133,7 @@ can be rewritten as:
 
 `{`
 
-    TMP : {
+    _TMP : {
 
         delta_hours: ["-", ["getVal", "toHour"], ["getVal", "fromHour"]],
 
@@ -163,4 +163,4 @@ Notice: sometimes a command does't have any additional parameters.
 In that case we don't have to denote it as a separate array, but we can pass it a string (as we can see in "!capitalize" command). 
 
 Plus, we have one more thing: 
-In the main object there is a subobject TMP used for temporary data. This is a part where you do all the preprocessing (firing off `!click()` events on certain elements so that some other elements will load) and assignments to temporary variables. 
+In the main object there is a subobject _TMP used for temporary data. This is a part where you do all the preprocessing (firing off `!click()` events on certain elements so that some other elements will load) and assignments to temporary variables. 
