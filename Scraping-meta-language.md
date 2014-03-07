@@ -79,9 +79,10 @@ One of the ways to do this to use coffeescriptish syntax instead of JSON and the
 
 
 #Syntax:
+Below is a description of how a language is supposed to look like.
 
 ## Quick examples & ideas for pondering
-**!!!** (may be a little out-of-date. Do not take those this chapter seriously. Still, you should get the rough idea from them)
+**Attention!!!** (may be a little out-of-date. Do not take those this subchapter very seriously. Still, you should not skip it)
 
 pre-alpha version OUT-OF-DATE!!! of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
 
@@ -95,10 +96,9 @@ Custom function example(rewritten cleanupSel() form Magneto): http://pastebin.co
 Another code. In the link below you can see a rewritten version of getGmail() function from Magneto http://pastebin.com/zwiu2Rnd
 I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8a as suggested by Nikolay.
 
-http://pastebin.com/49dXRF6T - 
 ## Ideas
 Everything is an array in JSON.
-Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readibility and hardens maintanance). So whenever the array would contain only one element, we can alternatively write use only this one element.
+Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readability and hardens maintenance). So whenever the array would contain only one element, we can alternatively write use only this one element.
 
 E.g. instead of `["contacts", ["!lowercase"]]` we can write `["contacts", "!lowercase"]`.
 
