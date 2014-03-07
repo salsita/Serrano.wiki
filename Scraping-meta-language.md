@@ -27,7 +27,7 @@ The emphasis is on the word **basic**. These functions are **not** necessarily e
 
  Basic arithmetic operations like `+`, `-`, `*`, `/`.
 
- Array operations: `!getAt`, `!merge`, `!mergeSet`(merge&remove duplicities)
+ Array operations: `!getAt`, `!merge`, `!union`(set operation. merges&removes duplicities)
 
 ### Built-in `each()` (implicit iteration)
 The language should be able to distinguish whether is a chaining function called on a simple object or an array of objects and behave accordingly (when called on an array, call `each()` in the background)
@@ -37,13 +37,13 @@ Sometimes we need to make more complex data manipulation, so these features shou
 
 ### Simple conditions
 There are only a few: <=, <, ===, !==, empty and nonEmpty.
-We can call them `!le`, `!lt`, `!eq`, `!neq`, `!empty`, `!nempty` respectively.
+We can call them `!le`, `!lt`, `!eq`, `!neq`, `!empty` and `!nempty`, respectively.
  
 ### Simple if-else branches
 Without the explicit elseif statement. Takes a condition and branches.
   
 ### `!filter()`
-Takes a condition. Returns filtered array.
+Takes a condition. Returns a filtered array.
 
 ### Simple arithmetics
 Operations like additions, extraction, multiplication and division supported.
@@ -56,9 +56,9 @@ However, in more robusts scripts, the code without some assignment operator woul
 Although using flat structure is encouraged (for simplicity reasons), one may still need multidimensional objects, so they are supported.
 
 #Drawbacks 
-This approach has several drawbacks than are important to consider.
+SSL has several drawbacks than are important to consider.
 First, since the language is designed mainly for scraping, and **simple** text processing, is may be quite hard to do some complex stuff with it. Including: parsing date and time from all the formats.
-And example of a site where parsing is (almost) impossible without custom external javascript functions is Facebook 
+And example of a site where parsing is (almost) impossible without custom external javascript functions is Facebook. 
 
 Also, because SSL is non-procedural-like, there is no **explicit** for and while loop (but still, they can be used implicitly when chaining) and there is no recursion which cuts down on the expressive power of the language. But since this is quite an uncommon operation, we believe this won't make SSL less applicable.
 
@@ -68,7 +68,11 @@ On the top of that, polish notation is used and that may be little hard to read/
 
 # Dealing with the drawbacks
 There are several ways of dealing with them. 
-The first one is to extend the architecture of the SSL and add some other features, such as custom function definition, and extend the basic set of functions (add those that are really hard to write in SSL). 
+The first one is to extend the architecture of the SSL and add some other features, such as custom function definition, and extend the basic set of functions (add those that are really hard to write in SSL). Hard-wiring functions makes the language less flexible, but makes it more expressive. Nevertheless, in some cases this is almost sure to happen since we have some serious problems with parsing date&time.
+
+Second way is to extend the design of the language. For example add support custom functions()
+ However, in that case the language would be more robust and harder to implement. In any case,
+I wrote a demo in the Quick examples for custom function syntax.
 
 Another way is to rethink the design from the ground and make it more expressive by default.
 One of the ways to do this to use coffeescriptish syntax instead of JSON and then to "compile it". The problem of this approach is that it can be harder to implement and would make the SSL somewhat less lightweight.
@@ -77,7 +81,7 @@ One of the ways to do this to use coffeescriptish syntax instead of JSON and the
 #Syntax:
 
 ## Quick examples & ideas for pondering
-**!!!** (may be a little out-of-date. Do not take those this chapter seriosly. Still, you should get the rough idea from them)
+**!!!** (may be a little out-of-date. Do not take those this chapter seriously. Still, you should get the rough idea from them)
 
 pre-alpha version OUT-OF-DATE!!! of the SSL is at https://drive.google.com/a/salsitasoft.com/file/d/0B1tq-P8E2EQKSzJiTTFTbGtKRFA2UzNJQTRERnFGTUZHT3ZJ/edit?usp=sharing
 
