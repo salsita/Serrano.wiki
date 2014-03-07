@@ -1,5 +1,6 @@
-# Motivation & philosophy
-The Serrano Scraping Language (SSL) is a domain specific language designed to be **lightweight** (meaning easy to write in and hopefully also easy to compile), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS.
+# Goals & philosophy
+The Serrano Scraping Language (SSL) is a domain specific language designed to be **lightweight** (meaning easy to write in and hopefully also easy to compile), **concise**(easy tasks should require little code), yet powerful enough to parse and preprocess data from **most** websites without any external JS. 
+The main goal in mind it to make a language that would be easier to use than javascript for scraping and preprocessing.
  Another goal was to make it **in-place** and **"non-procedural"-like**, i.e. that the instructions are written in a structure that itself suggests the format of the output. The goal is **not** to design a robust touring-complete language with hundreds of features and capabilities similar to programming languages but an easy-to-use language that can deal with most common problems in a nice way.
  
 # Language structure & features
