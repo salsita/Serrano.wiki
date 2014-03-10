@@ -96,6 +96,8 @@ Custom function example(rewritten cleanupSel() form Magneto): http://pastebin.co
 Another code. In the link below you can see a rewritten version of getGmail() function from Magneto http://pastebin.com/zwiu2Rnd
 I'm also considering to use coffeescriptish syntax - http://pastebin.com/NmZJuu8a as suggested by Nikolay.
 
+As for coffeescriptish syntax - on the similar note: I thought of rewriting it into javascriptish syntax and using jison parser (the same is used in coffeescript to compile into javascript) - sample code http://pastebin.com/wKV3M469
+
 ## Ideas
 Everything is an array in JSON.
 Because arrays can be nested, we are trying to eliminate the depth as much as possible (since depth worsens readability and hardens maintenance). So whenever the array would contain only one element, we can alternatively write use only this one element.
