@@ -138,6 +138,7 @@ we can write
 
 `['!lt', "div users age", 18, ["!setVal", "tmp_x", "underage"], ["!setVal", "tmp_x", "adult"]]`
 
+Note: one expression/idea is written in one command only! It means that in branch - we can write **only one command** in the if-body and else-body! Paradoxically it seems to be sufficient... 
 3. Arithmetics
 
 JS code:
