@@ -117,6 +117,9 @@ E.g. `['!concat', "Hello", " ", "World"]`
 or `['!empty', ["div.menu", '!children', '!length']]`
 
 **List of commands with their syntax:**
+1. Basic datatypes `s` for string, `i` for int and `d` for double
+we have the basic set of unary functions that return the basic types.
+`['s', "Some string"]` returns "Some string", `['i', "69"]` returns 69 and `["d", 7.9]` returns 7.9 
 
 1. Conditions `!le`, `!lt`, `!eq`, `!neq`, `!empty` and `!nempty`,
 
