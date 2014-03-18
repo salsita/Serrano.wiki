@@ -12,6 +12,31 @@ Our programs and browser extensions often times need to support data-scraping fr
 
 ## Scraping instruction
 
+Scraping instruction `scrap-instr` defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. The first item of that array is either selector `sel`, command `cmd`, or condition `cnd` (that can be treated as special commands, too).
+
+Selector is jQuery selector (i.e. a string) that specifies initial set of HTML elements, on which the subsequent commands will be executed.
+
+Each command can take zero to many/unlimited number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested instructions. The nested instructions are then encoded as nested array in the instruction sequence.
+
+In order to ease reading of the syntax, we include support for command- (and condition-) chaining. Chain-able commands take implicit argument that is result of previous commands in the same chain. E.g. if first command takes two arguments and produces a result, then if in the definition array there are more than two arguments, the third argument is considered to be a new command, that takes the result of previous command as its first implicit input (and can of course have more explicit arguments, that will be taken from the array as usual). The chaining is, of course, not possible for functions that take unspecified number of input arguments (as there is no mean how to say what is the last (explicit) argument of the command).
+
+Each command should work on single value. When it happens that explicit or implicit input argument is an array, the operation will be performed on each item of the array individually  (i.e. all commands use implicit `forEach` loop).
+
+Below is formal language definition of the scraping unit:
+
+
+### Supported conditions
+
+#### Existence tests
+
+#### Emptiness tests
+
+#### Comparisons
+
+### Supported commands
+
+#### 
+
 ## Scraping unit
 
 ## Scraping document
