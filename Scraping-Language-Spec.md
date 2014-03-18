@@ -2,6 +2,14 @@ The text below is an attempt to take the original ideas from [here](https://gith
 
 ## Introduction
 
+For syntax of the scraping metalanguage we decided to use JSON, since we write interpreter of the metalanguage in JavaScript, and with JSON we don't need to implement dedicated parser for JSON. (Nested) objects, arrays, strings, numbers, ... all come for free as part of JSON notation / parser.
+
+The smallest piece of scraping code in this document is called [instruction](#scraping-instruction). The instruction is a guideline for extracting single piece of data from examined page, this piece of data will be the returned value.
+
+We usually want to scrape more pieces of data from single examined page at once, and get them back to processing JavaScript code as a structured object with its properties set according to the scraping instructions. Therefore we need a way how to group the scraping instructions into higher logical [units](#scraping-unit), that allow us to specify the structure of the returned object. Due to the fact, that many pages nowadays use AJAX requests to fill in data in the page, we may need to wait for some element in the page to appear before we start executing the scraping instructions for given page. So part of the scraping unit is also an option for defining what to wait for and how long. The returned value of scraping routine is not a data object directly, but a promise. Finally, many times we find handy to use temporary variables for storing values, that we then re-use in scraping instructions many times, or based on which we branch scraping code. For performance reasons and for better code readability, we decided to make working with the temporary variables part of the scraping unit definitions.
+
+Our programs and browser extensions often times need to support data-scraping from several pages. Therefore we need some way how to organise all the per-site scraping units into scraping [documents](#scraping-document). The scraping documents are mapping between supported sites / domains to scraping units (that define what to do on given site / page).
+
 ## Scraping instruction
 
 ## Scraping unit
