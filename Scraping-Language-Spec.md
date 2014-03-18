@@ -59,11 +59,27 @@ Below is formal language definition of the scraping instruction:
 
 ### Supported conditions
 
+Conditions are special commands that return boolean value (`true` or `false`) and have fixed number of parameters. The conditions are used either in code branching, or for filtering (see [commands](#supported-commands)). Conditions are ***not*** chain-able commands!
+
 #### Existence tests
 
-#### Emptiness tests
+Existence tests are: `exists`, `!exists`, `empty`, `!empty`. All of them take one `<arg1>` parameter.
+
+Command `exists` returns `true` iff equivalent `(arg !== undefined && arg !== null)` JavaScript test returns `true`. Command `!exists` is the negation of the `exists` command.  
+
+Command `empty` returns `true` iff equivalent `!!! TODO !!!` JavaScript test returns `true`. Command `!empty` is the negation of the `empty` command.
 
 #### Comparisons
+
+Comparisons tests are: `lt`, `le`, `gt`, `ge`, `eq`, `!eq`. All of them take two `<arg1>` parameters.
+
+When the commands are evaluated to `true` (corresponding JavaScript tests):
+* `lt`: `(arg1 < arg2)`,
+* `le`: `(arg1 <= arg2)`,
+* `gt`: `(arg1 > arg2)`,
+* `ge`: `(arg1 >= arg2)`,
+* `eq`: `(arg1 == arg2)`,
+* `!eq`: `(arg1 != arg2)`
 
 ### Supported commands
 
