@@ -12,18 +12,50 @@ Our programs and browser extensions often times need to support data-scraping fr
 
 ## Scraping instruction
 
-Scraping instruction `scrap-instr` defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. The first item of that array is either selector `sel`, command `cmd`, or condition `cnd` (that can be treated as special commands, too).
+Scraping instruction defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. The first item of that array is either selector, command, or condition (that can be treated as special commands, too).
 
 Selector is jQuery selector (i.e. a string) that specifies initial set of HTML elements, on which the subsequent commands will be executed.
 
 Each command can take zero to many/unlimited number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested instructions. The nested instructions are then encoded as nested array in the instruction sequence.
 
-In order to ease reading of the syntax, we include support for command- (and condition-) chaining. Chain-able commands take implicit argument that is result of previous commands in the same chain. E.g. if first command takes two arguments and produces a result, then if in the definition array there are more than two arguments, the third argument is considered to be a new command, that takes the result of previous command as its first implicit input (and can of course have more explicit arguments, that will be taken from the array as usual). The chaining is, of course, not possible for functions that take unspecified number of input arguments (as there is no mean how to say what is the last (explicit) argument of the command).
+In order to ease reading of the syntax, we include support for command- (and condition-) chaining. Chain-able commands take implicit argument that is result of previous commands in the same chain. E.g. if first command takes two arguments and produces a result, then if in the definition array there are more than two arguments, the third argument is considered to be a new command, that takes the result of previous command as its first implicit input (and can of course have more explicit arguments, that will be taken from the array as usual). The chaining is, of course, not possible for functions that take unspecified number of input arguments (as there is no mean how to say what is the last argument of the command).
 
 Each command should work on single value. When it happens that explicit or implicit input argument is an array, the operation will be performed on each item of the array individually  (i.e. all commands use implicit `forEach` loop).
 
-Below is formal language definition of the scraping unit:
+Below is formal language definition of the scraping instruction:
 
+    scrap-instr = <instr>             // scraping instruction is single instruction
+    
+    instr = '[' (<sel>|<cmd>) ']'     // instruction is an array with (processed) selector or with command
+    
+    sel = <sel-str> [ ',' <cmd> ]     // selector is a selector string (jQuery str),
+                                      //   optionally followed with a comma and a chained command
+    
+    sel-str = string                  // selector string is a plain JavaScript string,
+                                      //   interpreted as jQuery selector
+    
+    cmd = <cmd-name> [ ',' <cmd-tail> ]     // command is composed from a command name and optionally
+                                            //   with arguments and/or chained command
+    
+    cmd-name = string                 // command name is a plain JavaScript string, used in lookup table
+
+    cmd-tail = (
+                 <args> |             // each command may have arguments (each command knows how many)
+                 <cmd>  |             // in case it doesn't have args, it can still be followed
+                                      //   with a chained command
+                 <args> ',' <cmd>     // and even if it has (fixed-number of) arguments,
+                                      //   it can still be followed with a chained command
+               )
+    
+    args = <arg1> [ ',' <args> ]      // any number of command arguments, separated with commas
+
+    arg1 = (                          // each command knows how many arguments it supports and what
+                                      //   are their respective types.
+                                      // supported types of command argument are:
+             string |                 //   plain JavaScript string,
+             number |                 //   integer or float,
+             <instr>                  //   result of nested instruction chain
+           )  
 
 ### Supported conditions
 
