@@ -118,7 +118,7 @@ Command `!setVal` stores provided `<arg1>` value (first explicit argument / impl
 
 Command `!getVal` returns value previously stored with `!setVal`. Command `!getVal` is ***not*** chain-able, when used in the middle of the command chain, result value of previous commands of that chain will be dropped and replaced with return value of `!getVal` command! Command `!getVal` takes one (explicit) parameter, it is the name of the variable, value of which we want to get. Type of this name argument is always plain `string`. If there is no such variable available, the return value is `undefined`.
 
-Example:
+Examples:
 
     [ "!setVal", 0, "zero" ]      // instruction with single command that stores value 0 under name zero,
                                   //   the returned value of this command is 0,
@@ -135,25 +135,55 @@ Example:
 
 Command `!prop` is used for accessing object property of given name. The command takes two arguments: first one is either of `<sel-str>` or `<instr>` type and defines on which (set of) object(s) we'll be selecting the property from; second argument is of plain `string` type and defines property name. The first argument can be implicit when the `!prop` command is chained. Implicit `forEach` loop rule applies here in case the first argument is array-like object. If requested property doesn't exist, the returned value is `undefined`.
 
-Example:
+Examples:
 
-    [ "!prop", ".myClass", "nodeType" ]   // instruction with single command extracting "noteType" property
-                                          //   from all objects with "myClass" class
-    [ ".myClass", "!prop", "nodeType" ]   // same, infix syntax
+    [ "!prop", ".myClass", "innerHTML" ]   // instruction with single command extracting "innerHTML" property
+                                           //   from all objects with "myClass" class
+    [ ".myClass", "!prop", "innerHTML" ]   // same, infix syntax
     
-    [ ..., "!prop", "nodeType", ... ]     // chained
+    [ ..., "!prop", "innerHTML", ... ]     // chained
     
-    [ "!prop", [ ... ], "nodeType", ...]  // explicit <instr> argument (prefix chaining)
+    [ "!prop", [ ... ], "innerHTML", ...]  // explicit <instr> argument (prefix chaining)
 
 #### Invoking object methods
 
+Similar to accessing object properties, we want to be able to invoke arbitrary methods on provided (set of) object(s). When working with jQuery object sets, many functions one can invoke on the objects don't take any input arguments. On the other hand, we want to be able to invoke functions that do have arguments. For this reason, we have two commands here: `!call` simply invokes method with provided name (with no arguments), while `!apply` take extra `array` argument that holds the method input arguments.
+
+The `!call` command takes `<sel-str>` or `<instr>` argument defining where to invoke the method, and `string` argument defining the name of the method to be invoked there.  If given method does not exist on specified object, the returning value is `undefined`. Otherwise the returning value is what the invoked method returns.
+
+The `!apply` command has one more argument compared to `!call`. Its type is `array` and items of this array are all passed as input arguments to the invoked method. The `!call` command is in fact the same as `!apply` with extra argument set to empty array `[]`.
+
+Chaining and implicit `forEach` rules apply.
+
+Examples:
+
+    [ "!call", ".myClass", "toString" ]    // invoking toString() method on all elements with "myClass" class
+    [ ".myClass", "!call", "toString" ]    // same
+    
+
+
 #### Filtering
+
+`!filter`
 
 #### Code branching
 
+`!if`  
+`!if`, `!else`
+
 #### Result (array) reduction
 
+`!length`
+`!first`  
+`!last`  
+`!at`
+
 #### Textual operations
+
+`!join`  
+`!lower`  
+`!upper`  
+`!trim`
 
 ## Scraping unit
 
