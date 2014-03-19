@@ -67,7 +67,7 @@ Existence tests are: `!exists`, `!nexists`, `!empty`, `!nempty`. All of them tak
 
 Test `!exists` returns `true` iff equivalent `(arg !== undefined && arg !== null)` JavaScript test returns `true`. Command `!nexists` is the negation of the `!exists` condition.  
 
-Test `!empty` returns `true` iff equivalent `0 === Object.keys(arg)` JavaScript test returns `true`. Condition `!nempty` is the negation of the `!empty` condition.
+Test `!empty` returns `true` iff equivalent `(0 === Object.keys(arg))` JavaScript test returns `true`. Condition `!nempty` is the negation of the `!empty` condition.
 
 #### Comparisons
 
@@ -80,6 +80,12 @@ When the commands are evaluated to `true` (corresponding JavaScript tests):
 * `!ge`: `(arg1 >= arg2)`,
 * `!eq`: `(arg1 == arg2)`,
 * `!neq`: `(arg1 != arg2)`
+
+#### Complex conditions
+
+You can combine any number of existence conditions and comparison tests using `!and` or `!or` operators. These operators are (in terms of our language specification) `<cmd>` commands with two arguments. Both the operators are chain-able, to allow infix syntax. If infix syntax used, the operators are evaluated from left to right, there is no special operator precedence! To define evaluating ordering, use prefix notation. Both operators take two arguments, these arguments are either elementary condition (i.e. `<instr>` type), or partial result of condition combination (`true` or `false`).
+
+Operator `!and` has the same behavior as Javascript `&&` operator, `!or` is equivalent to `||`.
 
 ### Supported commands
 
