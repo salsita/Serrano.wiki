@@ -97,13 +97,49 @@ Operator `!and` has the same behavior as Javascript `&&` operator, `!or` is equi
 
     "!and", [ 0, "!lt", 1 ], [ 3, "!gt", 2 ]    // ((0 < 1) && (3 > 2))
     [ "!lt", 0, 1 ], "!and", [ "!gt", 3, 2 ]    // equivalent, just different notation
+    [ 0, "!lt", 1 ], "!and", [ 3, "!gt", 2 ]    // equivalent, just different notation
     
     "!and", [ 0, "!lt", 1 ], [ 3, "!gt", 2 ], "!or", [ 5, "!eq", 5 ]   // (((0 < 1) && (3 > 2)) || (5 == 5))
     [ 0, "!lt", 1 ], "!and", [ 3, "!gt", 2 ], "!or", [ "!eq", 5, 5 ]   // again, equivalent
 
 ### Supported commands
 
-#### 
+All commands described in this section are (in terms of the scraping language specification) of `<cmd>` type.
+
+All commands are chain-able, if not explicitly stated otherwise. That means that if the command takes *n* arguments (and it is ***not*** the first command of the instruction (sub-)chain), then the first one may be supplied in form of return value of previous command(s). If that's the case, then the number of arguments that follow the command name is reduced to *n-1*.
+
+If the command is expected to work on a basic type (e.g. simple string), but an array-like object is provided as input parameter (e.g. using command chaining described above), the operation will be applied to all elements of that array individually, using `forEach` approach implicitly.
+
+#### Setting and getting temporary values
+
+There are two commands for working with temporary variables: `!setVal` and `!getVal`.
+
+Command `!setVal` stores provided `<arg1>` value (first explicit argument / implicit (when chained)) under provided name (second explicit argument / first explicit argument (when chained)). The name argument is of `string` type. If the name was already used (i.e. temporary variable with that name already exists), its value is updated with new value. Returning value of `!setVal` command is the stored value, that can be used for following chained command.
+
+Command `!getVal` returns value previously stored with `!setVal`. Command `!getVal` is ***not*** chain-able, when used in the middle of the command chain, result value of previous commands of that chain will be dropped and replaced with return value of `!getVal` command! Command `!getVal` takes one (explicit) parameter, it is the name of the variable, value of which we want to get. Type of this name argument is always plain `string`. If there is no such variable available, the return value is `undefined`.
+
+Example:
+
+    [ "!setVal", 0, "zero" ]      // instruction with single command that stores value 0 under name zero,
+                                  //   the returned value of this command is 0,
+                                  //   there can be chained command using this returned value further
+    
+    [ ..., "!setVal", "val" ]     // setVal is now not the first command in the chain, so it stores the result
+                                  //   of previous command chain under name val;
+                                  //   again, this command may be followed with another chained command
+    
+    [ "!getVal", "val", ... ]     // instruction starting with command getting the value of previously stored
+                                  //   variable val, possibly followed with another chained command
+
+#### Accessing object properties
+
+#### Filtering
+
+#### Code branching
+
+#### Result (array) reduction
+
+#### Textual operations
 
 ## Scraping unit
 
@@ -112,3 +148,4 @@ Operator `!and` has the same behavior as Javascript `&&` operator, `!or` is equi
 ## Scraping document
 
 `TODO`
+
