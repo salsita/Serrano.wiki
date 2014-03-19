@@ -112,7 +112,7 @@ If the command is expected to work on a basic type (e.g. simple string), but an 
 
 #### Setting and getting temporary values
 
-There are two commands for working with temporary variables: `!setVal` and `!getVal`.
+There are two commands for working with temporary variables: `!setVal` and `!getVal`. For these commands the implicit `forEach` looping rule is ***not*** applied.
 
 Command `!setVal` stores provided `<arg1>` value (first explicit argument / implicit (when chained)) under provided name (second explicit argument / first explicit argument (when chained)). The name argument is of `string` type. If the name was already used (i.e. temporary variable with that name already exists), its value is updated with new value. Returning value of `!setVal` command is the stored value, that can be used for following chained command.
 
@@ -132,6 +132,20 @@ Example:
                                   //   variable val, possibly followed with another chained command
 
 #### Accessing object properties
+
+Command `!prop` is used for accessing object property of given name. The command takes two arguments: first one is either of `<sel-str>` or `<instr>` type and defines on which (set of) object(s) we'll be selecting the property from; second argument is of plain `string` type and defines property name. The first argument can be implicit when the `!prop` command is chained. Implicit `forEach` loop rule applies here in case the first argument is array-like object. If requested property doesn't exist, the returned value is `undefined`.
+
+Example:
+
+    [ "!prop", ".myClass", "nodeType" ]   // instruction with single command extracting "noteType" property
+                                          //   from all objects with "myClass" class
+    [ ".myClass", "!prop", "nodeType" ]   // same, infix syntax
+    
+    [ ..., "!prop", "nodeType", ... ]     // chained
+    
+    [ "!prop", [ ... ], "nodeType", ...]  // explicit <instr> argument (prefix chaining)
+
+#### Invoking object methods
 
 #### Filtering
 
