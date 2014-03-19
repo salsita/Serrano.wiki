@@ -65,9 +65,9 @@ Conditions are special `<instr>` sub-instructions that return boolean value (`tr
 
 Existence tests are: `!exists`, `!nexists`, `!empty`, `!nempty`. All of them take one `<arg1>` parameter.
 
-Test `!exists` returns `true` iff equivalent `(arg !== undefined && arg !== null)` JavaScript test returns `true`. Command `!nexists` is the negation of the `!exists` condition.  
+Test `!exists` returns `true` iff equivalent `(arg !== undefined && arg !== null)` JavaScript test returns `true`. Command `!nexists` is the negation of the `!exists` condition. Note that we work with jQuery selectors here, so until you select specific item from the array jQuery returns, you'll probably need use `!nempty` test for checking if the element defined with jQuery selector exists or not.
 
-Test `!empty` returns `true` iff equivalent `(0 === Object.keys(arg))` JavaScript test returns `true`. Condition `!nempty` is the negation of the `!empty` condition.
+Test `!empty` returns `true` iff equivalent `('length' in Object.keys(arg) ? 0 === arg.length : 0 === Object.keys(arg))` JavaScript test returns `true`. Condition `!nempty` is the negation of the `!empty` condition.
 
 #### Comparisons
 
@@ -87,10 +87,28 @@ You can combine any number of existence conditions and comparison tests using `!
 
 Operator `!and` has the same behavior as Javascript `&&` operator, `!or` is equivalent to `||`.
 
+#### Examples
+
+    [ "!nempty", ".myClass" ]   // checks if there is some element with `myClass` class
+    [ ".myClass", "!nempty" ]   // equivalent
+    
+    [ "!lt", 0, 1 ]             // (0 < 1) test
+    [ 0, "!lt", 1 ]             // infix notation
+
+    "!and", [ 0, "!lt", 1 ], [ 3, "!gt", 2 ]    // ((0 < 1) && (3 > 2))
+    [ "!lt", 0, 1 ], "!and", [ "!gt", 3, 2 ]    // equivalent, just different notation
+    
+    "!and", [ 0, "!lt", 1 ], [ 3, "!gt", 2 ], "!or", [ 5, "!eq", 5 ]   // (((0 < 1) && (3 > 2)) || (5 == 5))
+    [ 0, "!lt", 1 ], "!and", [ 3, "!gt", 2 ], "!or", [ "!eq", 5, 5 ]   // again, equivalent
+
 ### Supported commands
 
 #### 
 
 ## Scraping unit
 
+`TODO`
+
 ## Scraping document
+
+`TODO`
