@@ -151,7 +151,7 @@ Similar to accessing object properties, we want to be able to invoke arbitrary m
 
 The `!call` command takes `<sel-str>` or `<instr>` argument defining where to invoke the method, and `string` argument defining the name of the method to be invoked there.  If given method does not exist on specified object, the returning value is `undefined`. Otherwise the returning value is what the invoked method returns.
 
-The `!apply` command has one more argument compared to `!call`. Its type is `array` and items of this array are all passed as input arguments to the invoked method. The `!call` command is in fact the same as `!apply` with extra argument set to empty array `[]`.
+The `!apply` command has one more argument compared to `!call`. Its type is `array` and items of this array are all passed as input arguments to the invoked method. The `!call` command is in fact the same as `!apply` with extra argument set to empty array `[]`. Please note, that the extra `array` argument is really an `array` argument and is ***not*** interpreted (evaluated) as `<instr>` argument!
 
 Chaining and implicit `forEach` rules apply.
 
@@ -160,7 +160,9 @@ Examples:
     [ "!call", ".myClass", "toString" ]    // invoking toString() method on all elements with "myClass" class
     [ ".myClass", "!call", "toString" ]    // same
     
-
+    [ ..., "!apply", "substr", [ 1 ] ]     // assuming we have an array of strings from previous operation,
+                                           //   here invoking (on each string) substr() method,
+                                           //   passing 1 as the only input argument to substr() method
 
 #### Filtering
 
@@ -173,7 +175,7 @@ Examples:
 
 #### Result (array) reduction
 
-`!length`
+`!length`  
 `!first`  
 `!last`  
 `!at`
@@ -183,7 +185,10 @@ Examples:
 `!join`  
 `!lower`  
 `!upper`  
-`!trim`
+`!trim`  
+`!split`  
+`!substr`  
+`!replace`
 
 ## Scraping unit
 
