@@ -26,34 +26,32 @@ Below is formal language definition of the scraping instruction:
 
     scrap-instr = <instr>             // scraping instruction is single instruction
     
-    instr = '[' (<sel>|<cmd>) [ ',' <chained-cmds> ] ']'
-                                      // instruction is an array with (processed) selector or with command,
+    instr = '[' ( <sel> | <cmd> ) [ ',' <chained-cmds> ] ']'
+                                      // instruction is an array with (processed) selector / command,
                                       //   optionally followed with chained commands
     
     sel = string                      // selector is a (decorated) jQuery selector string
     
-    cmd = <cmd-name> [ ',' <cmd-tail> ]     // command is composed from command name, optionally followed
-                                            //   with arguments and/or chained command
+    cmd = <cmd-name> | ('[' <cmd-name> [ ',' <args> ] ']')
+                                      // command is either represented with its name only, or it is
+                                      //   an array with command name, optionally followed with arguments
     
     cmd-name = '!' + string           // command name is a plain JavaScript string (that starts
-                                      //   with exclamation mark), used in lookup table
-
-    cmd-tail = (
-                 <args> |             // each command may have arguments (each command knows how many)
-                 <cmd>  |             // in case it doesn't have args, it can still be followed
-                                      //   with a chained command
-                 <args> ',' <cmd>     // and even if it has (fixed-number of) arguments,
-                                      //   it can still be followed with a chained command
-               )
+                                      //   with exclamation mark), used in command lookup table
     
     args = <arg1> [ ',' <args> ]      // any number of command arguments, separated with commas
 
     arg1 = (                          // supported types of command argument are:
              string |                 //   plain string,
              number |                 //   integer or float,
-             object |                 //   nested object (useful for `options` parameters),
+             object |                 //   nested object (useful for "options" parameters),
+             array  |                 //   nested array (the interpreter must know that the array argument
+                                      //     should not be treated as <instr> type (i.e. evaluated))
              <instr>                  //   result of nested instruction chain (nested array, in fact)
            )
+    
+    chained-cmds = <cmd> [ ',' <chained-cmds> ]
+                                      // chained commands are any number of comma separated <cmd> commands
 
 ### Conditions
 
