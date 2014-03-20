@@ -12,27 +12,25 @@ Our programs and browser extensions often times need to support data-scraping fr
 
 ## Scraping instruction
 
-Scraping instruction defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. The first item of that array is either selector or command.
+Scraping instruction defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. It starts with either command or selector (that is shortcut for command selecting specified elements from document DOM). Then it may be followed with chained commands.
 
 Selector is jQuery selector (i.e. a string) that specifies initial set of HTML elements, on which the subsequent commands will be executed.
 
-Each command can take zero to many/unlimited number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested instructions. The nested instructions are then encoded as nested array in the instruction sequence.
+Each command has its name and can take zero to many (unspecified) number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested instructions. The nested instructions are then encoded as nested array in the instruction sequence.
 
-In order to ease reading of the scraping instructions, we include support for command chaining. Chain-able commands take implicit argument that is result of previous commands in the same chain. E.g. if first command takes two arguments and produces a result, then if in the definition array there are more than two arguments, the third argument is considered to be new command, that takes the result of previous command as its first implicit input (and can of course may have more explicit arguments, that will be taken from the array as usual). The chaining is, of course, not possible for functions that take unspecified number of input arguments (as there is no mean how to say what is the last argument of the command).
+In order to ease reading of the scraping instructions, we include support for command chaining. Unless we state explicitly otherwise, all the commands are chain-able. If there exists result of previous commands in the chain, next command will take this result as its first argument, and may take more explicit arguments as needed.
 
-Each command should work on single value. When it happens that explicit or implicit input argument is an array, the operation will be performed on each item of the array individually  (i.e. all commands use implicit `forEach` loop).
+Each command should work on single value. When it happens that explicit or implicit input argument is an array-like object, the operation will be performed on each item of the array individually  (i.e. all commands use implicit `forEach` loop).  Unless we state explicitly otherwise, all the commands support implicit `forEach` looping.
 
 Below is formal language definition of the scraping instruction:
 
     scrap-instr = <instr>             // scraping instruction is single instruction
     
-    instr = '[' (<sel>|<cmd>) ']'     // instruction is an array with (processed) selector or with command
+    instr = '[' (<sel>|<cmd>) [ ',' <chained-cmds> ] ']'
+                                      // instruction is an array with (processed) selector or with command,
+                                      //   optionally followed with chained commands
     
-    sel = <sel-str> [ ',' <cmd> ]     // selector is a selector string (jQuery str),
-                                      //   optionally followed with a comma and a chained command
-    
-    sel-str = string                  // selector string is a plain JavaScript string,
-                                      //   interpreted as jQuery selector
+    sel = string                      // selector is a (decorated) jQuery selector string
     
     cmd = <cmd-name> [ ',' <cmd-tail> ]     // command is composed from command name, optionally followed
                                             //   with arguments and/or chained command
