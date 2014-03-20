@@ -53,6 +53,16 @@ Below is formal language definition of the scraping instruction:
     chained-cmds = <cmd> [ ',' <chained-cmds> ]
                                       // chained commands are any number of comma separated <cmd> commands
 
+### Selectors
+
+Whenever first item of the `<instr>` array (main or nested) is a plain string, it can be either command name or selector. If it starts with exclamation mark ***and*** this function name is found in the function lookup table, it is treated as function invocation. In all other cases the string is treated as jQuery selector string.
+
+For convenience we added some jQuery selector decorators that allow short syntax fox commonly used (selector, command, ...) groups. Please refer to the [Supported commands](#supported-commands) section for better understanding of the groups.
+
+#### Decorator `=`
+
+Selector that starts with equal sign, i.e. the instruction looks like this: `[ "=selector", ... ]`, is treated as: `[ "selector", [ "!call", "text" ], ... ]`. That is selecting the specified element and invoking `text()` method on the jQuery result.
+
 ### Conditions
 
 Conditions are special `<instr>` sub-instructions that return boolean value (`true` or `false`) and have fixed number of parameters. The conditions are used either in code branching, or for filtering (see [commands](#supported-commands)).  Conditions commands are chain-able, so that you can write `[arg1, "!lt", arg2]` to express that you test `(arg1 < arg2)`, instead of having to use prefix notation `["!lt", arg1, arg2]`. So, actually, you can choose what syntax you like better.
