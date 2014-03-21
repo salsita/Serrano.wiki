@@ -182,20 +182,20 @@ Examples:
     [ "!call", [ ".myClass" ], "toString", "inner" ]
                                                // invoking toString on all elements in jQuery result object
     
-    [ ..., "!apply", "substr", [ 1 ] ]     // assuming we have an array of strings from previous operation,
-                                           //   here invoking (on each string) substr() method,
-                                           //   passing 1 as the only input argument to substr() method
+    [ ..., [ "!apply", "substr", [ 1 ] ] ]     // assuming we have an array of strings from previous operation,
+                                               //   here invoking (on each string) substr() method,
+                                               //   passing 1 as the only input argument to substr() method
     
-    [ ..., "!apply", "substr", [ 1 ], "inner" ]
-                                           // enforcing invocation of substr() method on inner elements
-
-#### Filtering
-
-`!filter`
+    [ ..., [ "!apply", "substr", [ 1 ], "inner" ] ]
+                                               // enforcing invocation of substr() method on inner elements
 
 #### Code branching
 
 `!if`
+
+#### Filtering
+
+`!filter`
 
 #### Result (array) reduction
 
