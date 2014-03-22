@@ -221,13 +221,37 @@ Example:
     [ "!pick", [ "!getVal", "names" ], [ "!indices", [ "!getVal", "ages" ], [ "!ge", 18 ] ] ]
                     // see the text above for explanation of this example ...
 
-#### Result (array) reduction
+#### Array reduction
 
-`!length`  
-`!at`  
-`!first`  
-`!last`
+Often times we don't want to know each individual item of the resulting array, but the number of items in the array. Command `!length` is reducing the array-like object (provided as its only `<arg1>` argument) to number representing the number of items in this array. If the argument is not array-like object (does not have `length` property), the returned value is `0`. Please note that `!length` command is only there for convenience, we could achieve the same with `... [ "!prop", "length" ]` with proper `!if` casing for non array-like objects.
 
+Examples:
+
+    [ "!length", [ "~li .name" ] ]   // returns number of <li> items with "name" class found
+    [ "~li .name", "!length" ]       // ... same
+
+Sometimes we are interested only in certain single item from the returned array. If we know the index of the item (or we are able to calculate it), we can use the `!at` command that is equivalent to `[]` array operator in JavaScript with the difference that we support negative indices. Positive indices (starting with 0 for the first item) count the items from the beginning of the array, while negative count them backwards from the end of the array (starting with -1 for the last item).
+
+Examples:
+
+    [ "!at", [ "~li .name" ],  1 ]    // the second item from the array returned by the selector
+    [ "~li .name", [ "!at", -2 ] ]    // last but one item from the returned array
+
+There are two convenient commands for accessing first and last items in the arrays: `!first` and `!last`.
+
+Examples:
+
+    [ "!first", [ "~li .name" ] ]     // first item, shortcut for [ "!at", [ "~li .name" ], 0 ]
+    [ "~li .name", "!last" ]          // last item,  shortcut for [ "~li .name", [ "!at", -1 ] ]
+
+One last command for array reductions is the `!pick` command. It is tightly coupled with `!indices` filtering command, so for explanation and examples, please see the [filtering section](#filtering).
+
+#### Arithmetics
+
+`!+`  
+`!-`  
+`!*`  
+`!/`
 
 #### Textual operations
 
