@@ -69,7 +69,7 @@ Selector that starts with tilda sign, i.e. the instruction looks like this: `[ "
 
 ### Conditions
 
-Conditions are special `<cmd>` commands that return boolean value (`true` or `false`). The conditions are used either in code branching, or for filtering (see [commands](#supported-commands)). In code branching the condition is fully evaluated before the interpreter decides which code branch to use (see `!if` command), for filtering the condition is evaluated as part of the filtering process on each filtered item (i.e. not in advance). 
+Conditions are special `<cmd>` commands that return boolean value (`true` or `false`). The conditions are used as arguments either in code branching, or in filtering (see [commands](#supported-commands)). In code branching the condition is fully evaluated before the interpreter decides which code branch to use (see `!if` command), for filtering the condition is evaluated as part of the filtering process on each filtered item (i.e. not in advance). 
 
 #### Existence tests
 
@@ -191,7 +191,15 @@ Examples:
 
 #### Code branching
 
-`!if`
+For code branching we use `!if` command, that has two or three arguments. The first argument is [condition](#conditions), that is resolved and its return value determines what is the returning value of the whole `!if` command. In case the the condition is resolved to `true`, the returning value is the value of the second argument (of `<arg1>` type). In case the condition is resolved to `false` value, the the returning value of the whole `!if` is the third argument (also of `<arg1>` type) if this argument is provided, or `undefined` otherwise.
+
+Examples:
+
+    [ "!if", [ ".myClass", "!exists" ], "The item exists!" ]    // returns the string if the item exists,
+                                                                //   the result is `undefined` otherwise
+    
+    [ "!if", [ ".myClass", "!exists" ], "The item exists!", "Oh no, it does not exist." ]
+                                                                // returns one of the two strings
 
 #### Filtering
 
@@ -221,4 +229,3 @@ Examples:
 ## Scraping document
 
 `TODO`
-
