@@ -191,7 +191,7 @@ Examples:
 
 #### Code branching
 
-For code branching we use `!if` command, that has two or three arguments. The first argument is [condition](#conditions), that is resolved and its return value determines what is the returning value of the whole `!if` command. In case the the condition is resolved to `true`, the returning value is the value of the second argument (of `<arg1>` type). In case the condition is resolved to `false` value, the the returning value of the whole `!if` is the third argument (also of `<arg1>` type) if this argument is provided, or `undefined` otherwise.
+For code branching we use `!if` command, that has two or three arguments. The first argument is [condition](#conditions), that is resolved and its return value determines what is the returning value of the whole `!if` command. In case the the condition is resolved to `true`, the returning value is the value of the second argument (of `<arg1>` type). In case the condition is resolved to `false` value, the returning value of the whole `!if` is the third argument (also of `<arg1>` type) if this argument is provided, or `undefined` otherwise.
 
 Examples:
 
@@ -203,14 +203,31 @@ Examples:
 
 #### Filtering
 
-`!filter`
+Filtering is a means for reducing array of results to only items that pass some filtering criterion. For this purpose we define `!filter` command that takes the array-like `<arg1>` argument and on each item of the array it evaluates ***partial*** [condition](#conditions) that comes as the second argument to `!filter` command.
+
+By ***partial*** condition we mean that all the elementary conditions (existence tests and comparisons) that are part of the main `!filter` condition take one (explicit) argument less, their first argument is always (implicit, it is) the item of the examined array.
+
+Examples:
+
+    [ "!filter", [ "~li .age" ], [ "!ge", 18 ] ]    // will pass only items with age set to 18 and more
+    [ "~li .age", [ "!filter", [ "!ge", 18 ] ] ]    // same, just different syntax
+
+Because the power of the conditions is very limited (examines the items themselves, not their properties), we introduce one more command that is helpful for filtering: `!indices`. It has the same signature as the `!filter` command, but this time, it does not return array of items that pass the filtering criterion, but it returns array of ***indices*** of the items that passed instead. This array, when used as argument to `!pick` command, can select items from ***different*** array, but from the same indices.
+
+What it is good for? Imagine you have list of (name/age) pairs on your page. You want to scrape the names of persons whose age was 18 already. Assume you scraped two arrays: `names` and `ages`. Now using `!indices` command you get indices of items in `ages` array that are greater than or equal to 18. Using this indices array, you `!pick` corresponding names from the `names` array, as you were interested in names.
+
+Example:
+
+    [ "!pick", [ "!getVal", "names" ], [ "!indices", [ "!getVal", "ages" ], [ "!ge", 18 ] ] ]
+                    // see the text above for explanation of this example ...
 
 #### Result (array) reduction
 
 `!length`  
+`!at`  
 `!first`  
-`!last`  
-`!at`
+`!last`
+
 
 #### Textual operations
 
