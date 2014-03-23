@@ -237,7 +237,7 @@ Sometimes we are interested only in certain single item from the returned array.
     [ "!at", [ "~li .name" ],  1 ]    // the second item from the array returned by the selector
     [ "~li .name", [ "!at", -2 ] ]    // last but one item from the returned array
 
-There are two convenient commands for accessing first and last items in the arrays: `!first` and `!last`.
+There are two convenience commands for accessing first and last items in the arrays: `!first` and `!last`.
 
 **Examples:**
 
@@ -248,9 +248,9 @@ One last command for array reductions is the `!pick` command. It is tightly coup
 
 #### Arithmetics
 
-There are four basic arithmetic operations (commands) supported in our scraping language: `!+`, `!-`, `!*`, and `!/`. All of them take two arguments. Each of them is either a number, or array of numbers.
+There are four basic arithmetic operations (commands) supported in our scraping language: `!+`, `!-`, `!*`, and `!/`. All of them take two arguments. Each of them is either a number, or an array of numbers.
 
-If both the arguments are plain numbers, the result is also number, representing the result of the operation. If left argument is an array-like object and right argument is a number, the result is array holding results of the operation applied on each item of the left array and the single number as the right argument. The same logic is applied if left argument a number and right argument is an array-like object: the result is array holding results of the operation applied on the single number and on each item of the right array sequentially. If both the arguments are array-like objects, and are of the same lengths, the operations is sequentially applied on corresponding pairs of the items from the arrays. If the arrays are ***not*** of the same lengths, the result is `NaN`. The `NaN` value will be also returned each time the any of the (inner) arithmetic operation is applied on non-numeric arguments.
+If both the arguments are plain numbers, the result is also number, representing the result of the operation. If left argument is an array-like object and right argument is a number, the result is array holding results of the operation applied on each item of the left array and the single number as the right argument. The same logic is applied if left argument a number and right argument is an array-like object: the result is array holding results of the operation applied on the single number and on each item of the right array sequentially. If both the arguments are array-like objects, and are of the same lengths, the operations is sequentially applied on corresponding pairs of the items from the arrays. If the arrays are ***not*** of the same lengths, the result is `NaN`. The `NaN` value will be also returned each time any of the (inner) arithmetic operation is applied on non-numeric arguments.
 
 **Examples:**
 
@@ -293,7 +293,7 @@ Command `!sum` reduces numeric array-like object into single numeric scalar. It 
     
     [ "!/", [ "!sum", [ "!getVal", "data" ] ], [ "!length", [ "!getVal", "data" ] ] ]    // 2.8333
 
-Command `!avg` reduces numeric array-like object into single numeric scalar representing average value of the items from the array. It is added only for convenience, the average could have been calculated even without this extra command, as illustrated in the example above.
+Command `!avg` reduces numeric array-like object into single numeric scalar representing the average value of the items from the array. It is added only for convenience, the average could have been calculated even without this extra command, as illustrated in the example above.
 
 **Examples:**
 
@@ -308,13 +308,13 @@ Command `!avg` reduces numeric array-like object into single numeric scalar repr
 
 #### For more convenience
 
-In the sections above we already listed several commands (`!any`, `!all`, `!call`, `!first`, `!last`, `!avg`) that we added for shorter syntax and more convenient usage of the scraping language. In this section we add a few more commands, the functionality of which would be accessible using `!call` or `!apply` commands on `Array` or `String` underlaying objects. But since we expect the usage of the commands defined here rather frequent, we make them (explicit) part of the language.
+In the sections above we already listed several commands (`!any`, `!all`, `!call`, `!length`, `!first`, `!last`, `!avg`) that we added for shorter syntax and more convenient usage of the scraping language. In this section we add a few more commands, the functionality of which would be accessible using `!call` or `!apply` commands on `Array` or `String` underlaying objects. But since we expect the usage of the commands defined here rather frequent, we make them (explicit) part of the language.
 
-There is also one important difference between the convenient form and its `!apply` equivalent you should be aware of: while you can provide only array of literals (non-interpreted values) to `!apply`, you can provide `<arg1>` values to their convenience equivalents, which gives them a little more power (you can "calculate" the passed arguments).
+There is also one important difference between the convenience form and its `!apply` equivalent you should be aware of: while you can provide only array of literals (non-interpreted values) to `!apply`, you can provide `<arg1>` values to their convenience equivalents, which gives them a little more power (you can "calculate" the passed arguments).
 
 Command `!concat` takes any number of array-like objects and turn them into single array holding all the argument arrays merged together. Example: `[ "!concat", [ "~.group1" ], [ "~.group2" ], [ "~.group3" ] ]`.
 
-Command `!splice` removes items from an array `arr`. The underlaying JavaScript `splice` returns modifies the array in place and returns the removed object.  This is something we do ***not*** do.  We return the modified array instead. The `!splice` command takes two numerical arguments: `index`, and `howmany`. Negative value means the index is calculated from the end of the array backwards (with `-1` for the last item). `[ "!splice", arr, index, howmany ]` returns the array `arr` after JavaScript code `arr.splice(index, howmany)` is executed.
+Command `!splice` removes items from an array `arr`. The underlaying JavaScript `splice` modifies the array in place and returns the removed items.  This is something we do ***not*** do.  We return the modified array instead. The `!splice` command takes two numerical arguments: `index`, and `howmany`. Negative `index` value means the index is calculated from the end of the array backwards (with `-1` for the last item). `[ "!splice", arr, index, howmany ]` returns the array `arr` after JavaScript code `arr.splice(index, howmany)` is executed.
 
 Command `!join` turns array-like object into single string. It takes array-like object `obj` and a `string` separator `sep`. `[ "!join", obj, sep ]` is equivalent to `[ "!apply", obj, "join", [ sep ] ]`.
 
