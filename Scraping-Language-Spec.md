@@ -248,10 +248,63 @@ One last command for array reductions is the `!pick` command. It is tightly coup
 
 #### Arithmetics
 
-`!+`  
-`!-`  
-`!*`  
-`!/`
+There are four basic arithmetic operations (commands) supported in our scraping language: `!+`, `!-`, `!*`, and `!/`. All of them take two arguments. Each of them is either a number, or array of numbers.
+
+If both the arguments are plain numbers, the result is also number, representing the result of the operation. If left argument is an array-like object and right argument is a number, the result is array holding results of the operation applied on each item of the left array and the single number as the right argument. The same logic is applied if left argument a number and right argument is an array-like object: the result is array holding results of the operation applied on the single number and on each item of the right array sequentially. If both the arguments are array-like objects, and are of the same lengths, the operations is sequentially applied on corresponding pairs of the items from the arrays. If the arrays are ***not*** of the same lengths, the result is `NaN`. The `NaN` value will be also returned each time the any of the (inner) arithmetic operation is applied on non-numeric arguments.
+
+Examples:
+
+    // scalars
+    
+    [ "!+", 3, 5 ]     // 8
+    [ "!-", 3, 5 ]     // -3
+    [ "!*", 3, 5 ]     // 15
+    [ "!/", 3, 5 ]     // 0.6
+    
+    // array + scalar
+    
+    // assume "data" holds array [ 1, -1, 2, 5, 3, 7 ]
+    
+    [ "!+", [ "!getVal", "data" ], 5 ]   // [ 6, 4, 7, 10, 8, 12 ]
+    [ "!*", [ "!getVal", "data" ], 5 ]   // [ 5, -5, 10, 25, 15, 35 ]
+    
+    [ "!-", 5, [ "!getVal", "data" ] ]   // [ 4, 6, 3, 0, 2, -2 ]
+    [ "!/", 5, [ "!getVal", "data" ] ]   // [ 5, -5, 2.5, 1, 1.6667, 0.7143 ]
+    
+    // array + array
+    
+    [ "!*", [ "!getVal", "data" ], [ "!getVal", "data" ] ]    // [ 1, 1, 4, 25, 9, 49 ]
+    [ "!/", [ "!getVal", "data" ], [ "!getVal", "data" ] ]    // [ 1, 1, 1, 1, 1, 1 ]
+
+    // assume "tmp" holds array [ 0, 1 ]
+
+    [ "!+", [ "!getVal", "data" ], [ "!getVal", "tmp" ] ]     // NaN
+
+Command `!sum` reduces numeric array-like object into single numeric scalar. It simply iterates through the array and sums up all the items.
+
+Examples:
+
+    // assume "data" holds array [ 1, -1, 2, 5, 3, 7 ]
+    
+    [ "!sum", [ "!getVal", "data" ] ]    // 17
+    [ [ "!getVal", "data" ], "!sum" ]    // same, just different syntax
+    
+    // used for calculating average
+    
+    [ "!/", [ "!sum", [ "!getVal", "data" ] ], [ "!length", [ "!getVal", "data" ] ] ]    // 2.8333
+
+Command `!avg` reduces numeric array-like object into single numeric scalar representing average value of the items from the array. It is added only for convenience, the average could have been calculated even without this extra command, as illustrated in the example above.
+
+Examples:
+
+    // assume "data" holds array [ 1, -1, 2, 5, 3, 7 ]
+    
+    [ "!avg", [ "!getVal", "data" ] ]    // 2.8333
+    
+    // filtering above-the-average values
+    
+    [ "!setVal", [ "!avg", [ "!getVal", "data" ] ], "avg" ]                       // storing the average
+    [ [ "!getVal", "data" ], [ "!filter", [ "!gt", [ "!getVal", "avg" ] ] ] ]     // [ 5, 3, 7 ]
 
 #### Textual operations
 
