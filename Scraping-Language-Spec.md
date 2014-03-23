@@ -97,7 +97,7 @@ You can combine any number of existence conditions and comparison tests using `!
 
 Operator `!and` has the same behavior as Javascript `&&` operator, `!or` is equivalent to `||`. Operator `!any` on *arg1*, *arg2*, ..., *argN* returns the same value as corresponding JavaScript `(arg1 || arg2 || ... || argN)` would, while operator `!all` returns the same as `(arg1 && arg2 && ... && argN)` JavaScript test would  return.
 
-#### Examples
+**Examples:**
 
     [ "!nempty", [ ".myClass" ] ]   // checks if there is some element with `myClass` class
     [ ".myClass", "!nempty" ]       // equivalent
@@ -124,7 +124,7 @@ Command `!setVal` takes two `<arg1>` arguments, stores the value of the first ar
 
 Command `!getVal` returns value previously stored with `!setVal`. Command `!getVal` takes one `<arg1>` parameter (should be of `string` type), it is the name of the variable, value of which we want to get. If there is no such variable available, the return value is `undefined`.
 
-Examples:
+**Examples:**
 
     [ "!setVal", 0, "zero" ]      // instruction with single command that stores value 0 under name "zero",
                                   //   the returned value of this command is 0,
@@ -141,7 +141,7 @@ Examples:
 
 When jQuery selector is used for selecting some objects from DOM, the returned value is array-like object that has some methods defined. Often times we want to process the returned objects in true `array` fashion. For this purpose, we have `!arr` command that takes one `<arg1>` argument which should be jQuery return object, and convert it into true JavaScript `array` type.
 
-Examples:
+**Examples:**
 
     [ "li .age", "!arr", ... ]    // converts jQuery return object into true array object
     [ "~li .age", ... ]           // selector decorator for the same
@@ -150,7 +150,7 @@ Examples:
 
 Command `!prop` is used for accessing object property of given name. The command takes two arguments: first one defines on which (set of) object(s) we'll be selecting the property from; second argument is of plain `string` type and defines the property name. If requested property doesn't exist, the returned value is `undefined`.
 
-Examples:
+**Examples:**
 
     [ "!prop", [ ".myClass" ], "innerHTML" ]   // instruction with single command extracting "innerHTML" property
                                                //   from all objects with "myClass" class
@@ -174,7 +174,7 @@ The `!apply` command has one more argument compared to `!call`. Its type is `arr
 
 Sometimes it can happen that the method we want to invoke on array-like object exists on the main object as well as on all its elements (e.g. the `toString` method). In case we prefer invoking the method on inner elements, it is sufficient to pass one more ***truthy*** extra argument (accepted both by `!call` and `!apply` commands). This extra argument changes the invocation rule of the commands so that they don't attempt to invoke the method on the passed object, but start invoking it directly on the inner elements.
 
-Examples:
+**Examples:**
 
     [ "!call", [ ".myClass" ], "toString" ]    // invoking toString() on jQuery result object
     [ ".myClass", [ "!call", "toString" ] ]    // same
@@ -193,7 +193,7 @@ Examples:
 
 For code branching we use `!if` command, that has two or three arguments. The first argument is [condition](#conditions), that is resolved and its return value determines what is the returning value of the whole `!if` command. In case the the condition is resolved to `true`, the returning value is the value of the second argument (of `<arg1>` type). In case the condition is resolved to `false` value, the returning value of the whole `!if` is the third argument (also of `<arg1>` type) if this argument is provided, or `undefined` otherwise.
 
-Examples:
+**Examples:**
 
     [ "!if", [ ".myClass", "!exists" ], "The item exists!" ]    // returns the string if the item exists,
                                                                 //   the result is `undefined` otherwise
@@ -207,7 +207,7 @@ Filtering is a means for reducing array of results to only items that pass some 
 
 By ***partial*** condition we mean that all the elementary conditions (existence tests and comparisons) that are part of the main `!filter` condition take one (explicit) argument less, their first argument is always (implicit, it is) the item of the examined array.
 
-Examples:
+**Examples:**
 
     [ "!filter", [ "~li .age" ], [ "!ge", 18 ] ]    // will pass only items with age set to 18 and more
     [ "~li .age", [ "!filter", [ "!ge", 18 ] ] ]    // same, just different syntax
@@ -216,7 +216,7 @@ Because the power of the conditions is very limited (examines the items themselv
 
 What it is good for? Imagine you have list of (name/age) pairs on your page. You want to scrape the names of persons whose age was 18 already. Assume you scraped two arrays: `names` and `ages`. Now using `!indices` command you get indices of items in `ages` array that are greater than or equal to 18. Using this indices array, you `!pick` corresponding names from the `names` array, as you were interested in names.
 
-Example:
+**Example:**
 
     [ "!pick", [ "!getVal", "names" ], [ "!indices", [ "!getVal", "ages" ], [ "!ge", 18 ] ] ]
                     // see the text above for explanation of this example ...
@@ -225,21 +225,21 @@ Example:
 
 Often times we don't want to know each individual item of the resulting array, but the number of items in the array. Command `!length` is reducing the array-like object (provided as its only `<arg1>` argument) to number representing the number of items in this array. If the argument is not array-like object (does not have `length` property), the returned value is `0`. Please note that `!length` command is only there for convenience, we could achieve the same with `... [ "!prop", "length" ]` with proper `!if` casing for non array-like objects.
 
-Examples:
+**Examples:**
 
     [ "!length", [ "~li .name" ] ]   // returns number of <li> items with "name" class found
     [ "~li .name", "!length" ]       // ... same
 
 Sometimes we are interested only in certain single item from the returned array. If we know the index of the item (or we are able to calculate it), we can use the `!at` command that is equivalent to `[]` array operator in JavaScript with the difference that we support negative indices. Positive indices (starting with 0 for the first item) count the items from the beginning of the array, while negative count them backwards from the end of the array (starting with -1 for the last item).
 
-Examples:
+**Examples:**
 
     [ "!at", [ "~li .name" ],  1 ]    // the second item from the array returned by the selector
     [ "~li .name", [ "!at", -2 ] ]    // last but one item from the returned array
 
 There are two convenient commands for accessing first and last items in the arrays: `!first` and `!last`.
 
-Examples:
+**Examples:**
 
     [ "!first", [ "~li .name" ] ]     // first item, shortcut for [ "!at", [ "~li .name" ], 0 ]
     [ "~li .name", "!last" ]          // last item,  shortcut for [ "~li .name", [ "!at", -1 ] ]
@@ -252,7 +252,7 @@ There are four basic arithmetic operations (commands) supported in our scraping 
 
 If both the arguments are plain numbers, the result is also number, representing the result of the operation. If left argument is an array-like object and right argument is a number, the result is array holding results of the operation applied on each item of the left array and the single number as the right argument. The same logic is applied if left argument a number and right argument is an array-like object: the result is array holding results of the operation applied on the single number and on each item of the right array sequentially. If both the arguments are array-like objects, and are of the same lengths, the operations is sequentially applied on corresponding pairs of the items from the arrays. If the arrays are ***not*** of the same lengths, the result is `NaN`. The `NaN` value will be also returned each time the any of the (inner) arithmetic operation is applied on non-numeric arguments.
 
-Examples:
+**Examples:**
 
     // scalars
     
@@ -282,7 +282,7 @@ Examples:
 
 Command `!sum` reduces numeric array-like object into single numeric scalar. It simply iterates through the array and sums up all the items.
 
-Examples:
+**Examples:**
 
     // assume "data" holds array [ 1, -1, 2, 5, 3, 7 ]
     
@@ -295,7 +295,7 @@ Examples:
 
 Command `!avg` reduces numeric array-like object into single numeric scalar representing average value of the items from the array. It is added only for convenience, the average could have been calculated even without this extra command, as illustrated in the example above.
 
-Examples:
+**Examples:**
 
     // assume "data" holds array [ 1, -1, 2, 5, 3, 7 ]
     
