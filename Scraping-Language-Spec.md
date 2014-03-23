@@ -65,7 +65,7 @@ Selector that starts with equal sign, i.e. the instruction looks like this: `[ "
 
 #### Decorator `~`
 
-Selector that starts with tilda sign, i.e. the instruction looks like this: `[ "~selector", ... ]`, is treated as: `[ "selector", "!arr", ... ]`. That is converting the jQuery return object into true `array` object.
+Selector that starts with tilde sign, i.e. the instruction looks like this: `[ "~selector", ... ]`, is treated as: `[ "selector", "!arr", ... ]`. That is converting the jQuery return object into true `array` object.
 
 ### Conditions
 
@@ -306,15 +306,29 @@ Examples:
     [ "!setVal", [ "!avg", [ "!getVal", "data" ] ], "avg" ]                       // storing the average
     [ [ "!getVal", "data" ], [ "!filter", [ "!gt", [ "!getVal", "avg" ] ] ] ]     // [ 5, 3, 7 ]
 
-#### Textual operations
+#### For more convenience
 
-`!join`  
-`!lower`  
-`!upper`  
-`!trim`  
-`!split`  
-`!substr`  
-`!replace`
+In the sections above we already listed several commands (`!any`, `!all`, `!call`, `!first`, `!last`, `!avg`) that we added for shorter syntax and more convenient usage of the scraping language. In this section we add a few more commands, the functionality of which would be accessible using `!call` or `!apply` commands on `Array` or `String` underlaying objects. But since we expect the usage of the commands defined here rather frequent, we make them (explicit) part of the language.
+
+There is also one important difference between the convenient form and its `!apply` equivalent you should be aware of: while you can provide only array of literals (non-interpreted values) to `!apply`, you can provide `<arg1>` values to their convenience equivalents, which gives them a little more power (you can "calculate" the passed arguments).
+
+Command `!concat` takes any number of array-like objects and turn them into single array holding all the argument arrays merged together. Example: `[ "!concat", [ "~.group1" ], [ "~.group2" ], [ "~.group3" ] ]`.
+
+Command `!splice` removes items from an array `arr`. The underlaying JavaScript `splice` returns modifies the array in place and returns the removed object.  This is something we do ***not*** do.  We return the modified array instead. The `!splice` command takes two numerical arguments: `index`, and `howmany`. Negative value means the index is calculated from the end of the array backwards (with `-1` for the last item). `[ "!splice", arr, index, howmany ]` returns the array `arr` after JavaScript code `arr.splice(index, howmany)` is executed.
+
+Command `!join` turns array-like object into single string. It takes array-like object `obj` and a `string` separator `sep`. `[ "!join", obj, sep ]` is equivalent to `[ "!apply", obj, "join", [ sep ] ]`.
+
+Command `!lower` converts provided string `str` to lower case. `[ "!lower", str ]` is equivalent to `[ "!call", str, "toLowerCase" ]`.
+
+Command `!upper` converts provided string `str` to upper case. `[ "!upper", str ]` is equivalent to `[ "!call", str, "toUpperCase" ]`.
+
+Command `!trim` trims provided string `str`. `[ "!trim", str ]` is equivalent to `[ "!call", str, "trim" ]`.
+
+Command `!split` splits provided string `str` into string parts based on provided string separator `sep`. `[ "!trim", str, sep ]` is equivalent `[ "!apply", str, [ "split", sep ] ]`.
+
+Command `!substr` extracts substring from provided string `str`. It takes (numeric) argument `start` and optionally second (numeric) argument `length`. `[ "!substr", str, start ]` is equivalent to `[ "!apply", str, "substr", [ start ] ]`. `[ "!substr", str, start, length ]` is equivalent to `[ "!apply", str, "substr", [ start, length ] ]`.
+
+Command `!replace` searches a string `str` for a specified string value `searchval`, and returns a new string where the specified values are replaced with provided `newval` string values. `[ "!replace", str, searchval, newval ]` is equivalent to `[ "!apply", str, "replace", [ searchval, newval ] ]`.
 
 ## Scraping unit
 
