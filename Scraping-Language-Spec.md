@@ -14,7 +14,7 @@ Our programs and browser extensions often times need to support data-scraping fr
 
 Scraping instruction defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. It starts with either command or selector (that is shortcut for command selecting specified elements from document DOM). Then it may be followed with chained commands.
 
-Selector is jQuery selector (i.e. a string) that specifies initial set of HTML elements, on which the subsequent commands will be executed.
+Selector is jQuery selector (i.e. a string) that specifies initial set of HTML elements, on which the subsequent commands will be executed. Plain selector starts with dollar sign `$`, we support also "decorated" selectors (starting with equal sign `=`, or tilde sign `~`) that are shortcuts for extra chained processing commands executed on initial result from selecting command. For more, see [selectors](#selectors).
 
 Each command has its name and can take zero to many (unspecified) number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested instructions. The nested instructions are then encoded as nested array in the instruction sequence.
 
@@ -30,7 +30,7 @@ Below is formal language definition of the scraping instruction:
                                       // instruction is an array with (processed) selector / command,
                                       //   optionally followed with chained commands
     
-    sel = string                      // selector is a (decorated) jQuery selector string
+    sel = ('$'|'~'|'=') + string      // selector is a jQuery selector string
     
     cmd = <cmd-name> | ('[' <cmd-name> [ ',' <args> ] ']')
                                       // command is either represented with its name only, or it is
@@ -55,17 +55,19 @@ Below is formal language definition of the scraping instruction:
 
 ### Selectors
 
-Whenever first item of the `<instr>` array (main or nested) is a plain string, it can be either command name or selector. If it starts with exclamation mark ***and*** this function name is found in the function lookup table, it is treated as function invocation. In all other cases the string is treated as jQuery selector string.
+Whenever first item of the `<instr>` array (main or nested) is a plain string, it can be either command name or selector. If it starts with dollar sign `$`, equal sign `=`, or tilde sign `~`, it is treated as jQuery selector string.
 
-For convenience we added some jQuery selector decorators that allow short syntax fox commonly used (selector, command, ...) groups. Please refer to the [commands](#supported-commands) section for better understanding of the groups.
+In case it starts with dollar sign `$`, it is plain selector, that is used for collecting all elements from DOM that match that selector.  I.e. `$<sel>` is evaluated as request for selecting all the elements with that `<sel>` jQuery selector.  E.g. `$.myClass` will collect elements with `myClass` class.
+
+For convenience we added two jQuery selector decorators (`=` and `~`) that allow short syntax fox commonly used (selector, command, ...) groups. Please refer to the [commands](#supported-commands) section for better understanding of the groups.
 
 #### Decorator `=`
 
-Selector that starts with equal sign, i.e. the instruction looks like this: `[ "=selector", ... ]`, is treated as: `[ "selector", [ "!call", "text" ], ... ]`. That is selecting the specified element and invoking `text()` method on the jQuery result.
+Selector that starts with equal sign, i.e. the instruction looks like this: `[ "=selector", ... ]`, is treated as: `[ "$selector", [ "!call", "text" ], ... ]`. That is selecting the specified element and invoking `text()` method on the jQuery result.
 
 #### Decorator `~`
 
-Selector that starts with tilde sign, i.e. the instruction looks like this: `[ "~selector", ... ]`, is treated as: `[ "selector", "!arr", ... ]`. That is converting the jQuery return object into true `array` object.
+Selector that starts with tilde sign, i.e. the instruction looks like this: `[ "~selector", ... ]`, is treated as: `[ "$selector", "!arr", ... ]`. That is converting the jQuery return object into true `array` object.
 
 ### Conditions
 
@@ -99,18 +101,20 @@ Operator `!and` has the same behavior as Javascript `&&` operator, `!or` is equi
 
 **Examples:**
 
-    [ "!nempty", [ ".myClass" ] ]   // checks if there is some element with `myClass` class
-    [ ".myClass", "!nempty" ]       // equivalent
+    [ "!nempty", [ "$.myClass" ] ]   // checks if there is some element with `myClass` class
+    [ "$.myClass", "!nempty" ]       // equivalent
     
-    [ "!lt", 0, 1 ]                 // (0 < 1) test
+    [ "!lt", 0, 1 ]                  // (0 < 1) test
 
     [ "!and", [ "!lt", 0, 1 ], [ "!gt", 3, 2 ] ]   // ((0 < 1) && (3 > 2))
-    [ "!or", [ ".myClass", "!nempty" ], [ "!neq", "hello", "world" ] ]
+    [ "!or", [ "$.myClass", "!nempty" ], [ "!neq", "hello", "world" ] ]
     
     [ "!any", [ "!lt", 1, 0 ], [ "!lt", 2, 1 ], [ "!lt", 3, 4 ] ]
     [ "!all", [ "!lt", 1, 0 ], [ "!lt", 2, 1 ], [ "!lt", 3, 4 ] ]
 
 ### Supported commands
+
+Whenever first item of the `<instr>` array (main or nested) is a plain string, it can be either command name or selector. If it starts with exclamation mark, it is treated as function invocation.
 
 As mentioned above, all commands are chain-able, if not explicitly stated otherwise. That means that if the command takes *n* arguments (and it is ***not*** the first command of the instruction), then the first one may be supplied in form of return value of previous command(s). If that's the case, then the number of arguments that follow the command name is reduced to *n-1*.
 
@@ -143,8 +147,8 @@ When jQuery selector is used for selecting some objects from DOM, the returned v
 
 **Examples:**
 
-    [ "li .age", "!arr", ... ]    // converts jQuery return object into true array object
-    [ "~li .age", ... ]           // selector decorator for the same
+    [ "$li .age", "!arr", ... ]    // converts jQuery return object into true array object
+    [ "~li .age", ... ]            // selector decorator for the same
 
 #### Accessing object properties
 
@@ -152,11 +156,11 @@ Command `!prop` is used for accessing object property of given name. The command
 
 **Examples:**
 
-    [ "!prop", [ ".myClass" ], "innerHTML" ]   // instruction with single command extracting "innerHTML" property
-                                               //   from all objects with "myClass" class
-    [ ".myClass", [ "!prop", "innerHTML" ] ]   // same
+    [ "!prop", [ "$.myClass" ], "innerHTML" ]   // instruction with single command extracting "innerHTML" property
+                                                //   from all objects with "myClass" class
+    [ "$.myClass", [ "!prop", "innerHTML" ] ]   // same
     
-    [ ..., "!prop", "innerHTML", ... ]         // chained variant
+    [ ..., [ "!prop", "innerHTML" ], ... ]      // chained variant
 
 #### Invoking object methods
 
@@ -176,18 +180,18 @@ Sometimes it can happen that the method we want to invoke on array-like object e
 
 **Examples:**
 
-    [ "!call", [ ".myClass" ], "toString" ]    // invoking toString() on jQuery result object
-    [ ".myClass", [ "!call", "toString" ] ]    // same
+    [ "!call", [ "$.myClass" ], "toString" ]    // invoking toString() on jQuery result object
+    [ "$.myClass", [ "!call", "toString" ] ]    // same
     
-    [ "!call", [ ".myClass" ], "toString", "inner" ]
-                                               // invoking toString on all elements in jQuery result object
+    [ "!call", [ "$.myClass" ], "toString", "inner" ]
+                                                // invoking toString on all elements in jQuery result object
     
-    [ ..., [ "!apply", "substr", [ 1 ] ] ]     // assuming we have an array of strings from previous operation,
-                                               //   here invoking (on each string) substr() method,
-                                               //   passing 1 as the only input argument to substr() method
+    [ ..., [ "!apply", "substr", [ 1 ] ] ]      // assuming we have an array of strings from previous operation,
+                                                //   here invoking (on each string) substr() method,
+                                                //   passing 1 as the only input argument to substr() method
     
     [ ..., [ "!apply", "substr", [ 1 ], "inner" ] ]
-                                               // enforcing invocation of substr() method on inner elements
+                                                // enforcing invocation of substr() method on inner elements
 
 #### Code branching
 
@@ -195,11 +199,11 @@ For code branching we use `!if` command, that has two or three arguments. The fi
 
 **Examples:**
 
-    [ "!if", [ ".myClass", "!exists" ], "The item exists!" ]    // returns the string if the item exists,
-                                                                //   the result is `undefined` otherwise
+    [ "!if", [ "$.myClass", "!exists" ], "The item exists!" ]    // returns the string if the item exists,
+                                                                 //   the result is `undefined` otherwise
     
-    [ "!if", [ ".myClass", "!exists" ], "The item exists!", "Oh no, it does not exist." ]
-                                                                // returns one of the two strings
+    [ "!if", [ "$.myClass", "!exists" ], "The item exists!", "Oh no, it does not exist." ]
+                                                                 // returns one of the two strings
 
 #### Filtering
 
