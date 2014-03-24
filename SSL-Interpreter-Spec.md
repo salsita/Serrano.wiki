@@ -7,8 +7,8 @@ First, before anything else happens, all the syntactic sugars in the expression 
 Transformations are following:
 * `['~selector', ...]` -> `['$selector', '!arr', ... ]`
 * `['=selector', ... ]` -> `['$selector', [ '!call', 'text' ], ... ]`
-* `['$_selector_',...]` -> `[['!jQuery', '_selector_'], ,...]`
-* `[..., '!_commandWithoutArguments_', ...]` -> `[..., ['!_commandWithoutArguments_'], ...]`
+* `['$selecto_',...]` -> `[['!jQuery', 'selector'], ,...]`
+* `[..., '!commandWithoutArguments', ...]` -> `[..., ['!commandWithoutArguments'], ...]`
 
 Notice: sometimes a part of a code has to be transformed twice.
 
