@@ -71,7 +71,7 @@ Selector that starts with tilde sign, i.e. the instruction looks like this: `[ "
 
 ### Conditions
 
-Conditions are special `<cmd>` commands that return boolean value (`true` or `false`). The conditions are used as arguments either in code branching, or in filtering (see [commands](#supported-commands)). In code branching the condition is fully evaluated before the interpreter decides which code branch to use (see `!if` command), for filtering the condition is evaluated as part of the filtering process on each filtered item (i.e. not in advance). 
+Conditions are special `<cmd>` commands that return boolean value (`true` or `false`). The conditions are used on their own (as commands returning `true` or `false`, or as arguments either in code branching, or in filtering (see [commands](#supported-commands)). In code branching the condition is fully evaluated before the interpreter decides which code branch to use (see `!if` command), for filtering the condition is evaluated as part of the filtering process on each filtered item (i.e. not in advance). 
 
 #### Existence tests
 
@@ -112,6 +112,17 @@ Operator `!and` has the same behavior as Javascript `&&` operator, `!or` is equi
     [ "!any", [ "!lt", 1, 0 ], [ "!lt", 2, 1 ], [ "!lt", 3, 4 ] ]
     [ "!all", [ "!lt", 1, 0 ], [ "!lt", 2, 1 ], [ "!lt", 3, 4 ] ]
 
+#### Selector augmenting optional argument
+
+When filtering some complex objects based on values of their properties, it can be handy if you can select (and filter) the whole objects, while the conditions would be executed on their properties, rather than on the objects themselves. E.g. imagine you have some list of people, listing their names, ages, and addresses, and you want to filter people over age of 30 living in Prague. While this is possible with `!setVal`, `!getVal` `!indices`, and `!at` commands, it is clumsy and hard to read.
+
+We decided to introduce one extra ***optional second*** argument to all (basic) conditions (i.e. to existence tests and comparisons). First argument is always the (possibly array-like) object on which we run the condition.  This second argument, if provided, is of `string` type and represents plain selector string (i.e. it must start with `$`), that is first applied on the tested object / item.  If this optional second argument is provided, all the remaining arguments are of course shifted one position to the right.
+
+**Examples:**
+
+    [ "~.person", [ "!filter", [ "!and", [ "!ge", "$.age", 30 ], [ "!eq", "$.address .city", "Prague" ] ] ] ]
+    // in the resulting array we get people over age of 30 living in Prague
+
 ### Supported commands
 
 Whenever first item of the `<instr>` array (main or nested) is a plain string, it can be either command name or selector. If it starts with exclamation mark, it is treated as function invocation.
@@ -141,14 +152,20 @@ Command `!getVal` returns value previously stored with `!setVal`. Command `!getV
     [ "!getVal", "val", ... ]     // instruction starting with command getting the value of previously stored
                                   //   variable "val", possibly followed with another chained command
 
-#### Converting jQuery return object into true array
+#### Converting objects into true array
 
-When jQuery selector is used for selecting some objects from DOM, the returned value is array-like object that has some methods defined. Often times we want to process the returned objects in true `array` fashion. For this purpose, we have `!arr` command that takes one `<arg1>` argument which should be jQuery return object, and convert it into true JavaScript `array` type.
+When jQuery selector is used for selecting some objects from DOM, the returned value is array-like object that has some methods defined. Often times we want to process the returned objects in true `array` fashion. For this purpose, we have `!arr` command that takes one `<arg1>` argument which is converted it into true JavaScript `array` type.
+
+The `!arr` command supports not only converting jQuery array-like objects, you can use it also for converting single values into `array` with one item in it: the argument you passed to the `!arr` command.
+
+To sum up: when used on jQuery return object, or any other array-like object, the command converts it into true `array`. When used on single values, it creates `array` with that argument as the only item of the created array. Warning: plain `string` is also array-like object!
 
 **Examples:**
 
     [ "$li .age", "!arr", ... ]    // converts jQuery return object into true array object
     [ "~li .age", ... ]            // selector decorator for the same
+    
+    [ "!arr", 1 ]                  // returns array [ 1 ]
 
 #### Accessing object properties
 
@@ -216,30 +233,34 @@ By ***partial*** condition we mean that all the elementary conditions (existence
     [ "!filter", [ "~li .age" ], [ "!ge", 18 ] ]    // will pass only items with age set to 18 and more
     [ "~li .age", [ "!filter", [ "!ge", 18 ] ] ]    // same, just different syntax
 
-Because the power of the conditions is very limited (examines the items themselves, not their properties), we introduce one more command that is helpful for filtering: `!indices`. It has the same signature as the `!filter` command, but this time, it does not return array of items that pass the filtering criterion, but it returns array of ***indices*** of the items that passed instead. This array, when used as argument to `!pick` command, can select items from ***different*** array, but from the same indices.
+More complex filtering can be done using advanced condition technique leveraging optional second sub-selector string. However, this still may not be sufficient in cases where you want to filter items based on some totally unrelated criterion. For that purpose we introduce one more command that will help in these (hopefully rare) cases: `!indices`. It has the same signature as the `!filter` command, but this time, it does not return array of items that pass the filtering criterion, but instead it returns array of ***indices*** of the items that passed the criterion. This array, when used as argument to `!at` command, can select items from ***different*** array, but from the same indices.
 
-What it is good for? Imagine you have list of (name/age) pairs on your page. You want to scrape the names of persons whose age was 18 already. Assume you scraped two arrays: `names` and `ages`. Now using `!indices` command you get indices of items in `ages` array that are greater than or equal to 18. Using this indices array, you `!pick` corresponding names from the `names` array, as you were interested in names.
+What it is good for? Imagine you have list of (name/age) pairs on your page. The name/age information is stored separately on the page, so you cannot leverage the condition sub-selectors technique. You want to scrape the names of persons whose age was 18 already. Assume you scraped two independent arrays: `names` and `ages` (the items of which are corresponding to each other: n-th values from the arrays talk about the same person). Now using `!indices` command you get indices of items in `ages` array that are greater than or equal to 18. Using this indices array, you `!at` corresponding names from the `names` array, as you were interested in names.
 
 **Example:**
 
-    [ "!pick", [ "!getVal", "names" ], [ "!indices", [ "!getVal", "ages" ], [ "!ge", 18 ] ] ]
+    [ "!at", [ "!getVal", "names" ], [ "!indices", [ "!getVal", "ages" ], [ "!ge", 18 ] ] ]
                     // see the text above for explanation of this example ...
 
 #### Array reduction
 
-Often times we don't want to know each individual item of the resulting array, but the number of items in the array. Command `!length` is reducing the array-like object (provided as its only `<arg1>` argument) to number representing the number of items in this array. If the argument is not array-like object (does not have `length` property), the returned value is `0`. Please note that `!length` command is only there for convenience, we could achieve the same with `... [ "!prop", "length" ]` with proper `!if` casing for non array-like objects.
+Often times we don't want to know each individual item of the resulting array, but the number of items in the array. Command `!len` is convenience shortcut for `... [ "!prop", "length" ]`.
 
 **Examples:**
 
-    [ "!length", [ "~li .name" ] ]   // returns number of <li> items with "name" class found
-    [ "~li .name", "!length" ]       // ... same
+    [ "!len", [ "~li .name" ] ]   // returns number of <li> items with "name" class found
+    [ "~li .name", "!len" ]       // ... same
 
-Sometimes we are interested only in certain single item from the returned array. If we know the index of the item (or we are able to calculate it), we can use the `!at` command that is equivalent to `[]` array operator in JavaScript with the difference that we support negative indices. Positive indices (starting with 0 for the first item) count the items from the beginning of the array, while negative count them backwards from the end of the array (starting with -1 for the last item).
+Sometimes we are interested only in certain item(s) from the returned array. If we know the index (indices) of the item(s) (or we are able to calculate it), we can use the `!at` command that is equivalent to `[]` array operator in JavaScript with the difference that we support negative indices. Positive indices (starting with 0 for the first item) count the items from the beginning of the array, while negative count them backwards from the end of the array (starting with -1 for the last item). If the argument is single numeric value, the item (value) at provided index is returned, if the argument is array, the returned value is also array with items picked from provided indices.
 
 **Examples:**
 
     [ "!at", [ "~li .name" ],  1 ]    // the second item from the array returned by the selector
     [ "~li .name", [ "!at", -2 ] ]    // last but one item from the returned array
+    
+    [ "!at", [ "~li .name" ], [ "~li .age", [ "!indices", [ "!ge", 18 ] ] ] ]
+                                      // return array of names whose indices are taken from different array
+                                      //   using !indices command
 
 There are two convenience commands for accessing first and last items in the arrays: `!first` and `!last`.
 
@@ -247,8 +268,6 @@ There are two convenience commands for accessing first and last items in the arr
 
     [ "!first", [ "~li .name" ] ]     // first item, shortcut for [ "!at", [ "~li .name" ], 0 ]
     [ "~li .name", "!last" ]          // last item,  shortcut for [ "~li .name", [ "!at", -1 ] ]
-
-One last command for array reductions is the `!pick` command. It is tightly coupled with `!indices` filtering command, so for explanation and examples, please see the [filtering section](#filtering).
 
 #### Arithmetics
 
@@ -295,7 +314,7 @@ Command `!sum` reduces numeric array-like object into single numeric scalar. It 
     
     // used for calculating average
     
-    [ "!/", [ "!sum", [ "!getVal", "data" ] ], [ "!length", [ "!getVal", "data" ] ] ]    // 2.8333
+    [ "!/", [ "!sum", [ "!getVal", "data" ] ], [ "!len", [ "!getVal", "data" ] ] ]    // 2.8333
 
 Command `!avg` reduces numeric array-like object into single numeric scalar representing the average value of the items from the array. It is added only for convenience, the average could have been calculated even without this extra command, as illustrated in the example above.
 
@@ -312,7 +331,7 @@ Command `!avg` reduces numeric array-like object into single numeric scalar repr
 
 #### For more convenience
 
-In the sections above we already listed several commands (`!any`, `!all`, `!call`, `!length`, `!first`, `!last`, `!avg`) that we added for shorter syntax and more convenient usage of the scraping language. In this section we add a few more commands, the functionality of which would be accessible using `!call` or `!apply` commands on `Array` or `String` underlaying objects. But since we expect the usage of the commands defined here rather frequent, we make them (explicit) part of the language.
+In the sections above we already listed several commands (`!any`, `!all`, `!call`, `!len`, `!first`, `!last`, `!avg`) that we added for shorter syntax and more convenient usage of the scraping language. In this section we add a few more commands, the functionality of which would be accessible using `!call` or `!apply` commands on `Array` or `String` underlaying objects. But since we expect the usage of the commands defined here rather frequent, we make them (explicit) part of the language.
 
 There is also one important difference between the convenience form and its `!apply` equivalent you should be aware of: while you can provide only array of literals (non-interpreted values) to `!apply`, you can provide `<arg1>` values to their convenience equivalents, which gives them a little more power (you can "calculate" the passed arguments).
 
