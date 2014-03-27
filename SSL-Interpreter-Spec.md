@@ -25,15 +25,21 @@ So these replacements are there for demonstration purposes only and we can make 
 
 
 # Interpreting
-With some level of ignorance of details we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first value of the following command (unless it's undefined).
+With some level of ignorance of details we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). Actually it's not that easy (although pretty close to that) because there command directives some into play.
 
 ## Command directives
 Every command has a few explicit directives that help compiler make syntactic check a preprocess arguments to them in a suitable way.
 These directives are:
 
-* countArguments (number of arguments a function takes. In the same way as numbers of pages to e printed, e.g. "1,3,5-7,9")
+* countArguments (default 1)
 * forEachable (default true)
 * rawArguments (default []) (array of orders of arguments that should not be evaluated, but passed as-are.
+
+Parameter countArguments denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9".
+
+Sometimes the first argument of an object is an array of objects. In this case, most of the functions don't want to take that array and work with it per se - they prefer that argument to be forEached so that they always get only one element of the array at a time.
+
+And also in some cases we want to supply the function with an array of arguments that is **not** to pre interpreted. In those cases we have to denote the position of arguments that are not to be processed.
 
 
 Once we have transformed everything into commands, the interpretation is fairly easy.
