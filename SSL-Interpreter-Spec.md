@@ -78,7 +78,6 @@ Then skip the directive, leave a console log and process the next one.
 # Commands
 As stated above, each command corresponds with one function.
 
-## List of commands
 Commands are shown in examples in [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec). Below is a more formal list of them with their arguments and 
 
 ### Example notation: 
@@ -89,6 +88,7 @@ this function notation means that the argument first argument is foreachable and
 this function notation means that function _bar_ takes an unlimined number of arguments
 
 
+## Basic commands
 ###  mixed getVal(forEachable keys)
 returns an item or an array of items that correspond to the keys.
 
@@ -96,15 +96,14 @@ returns an item or an array of items that correspond to the keys.
 sets a value _value_ to item with key _key_. If the key does not exist, create new key.
 returns the value
 
-### concat(array1,...)
+
+## Array manipulation
+len, at, first, last 
+* concat(array1,...)
 takes unspecified number of arrays and merges them together.
 
-
-# Array manipulation
-len, at, first, last 
-
-## Aggregation functions
+### Aggregation functions
 sum, avg, min, max
 
-# String manipulation
+## String manipulation
 replace, join, split, trim, lower, upper
