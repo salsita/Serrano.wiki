@@ -10,6 +10,8 @@ Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/S
 # Syntactic sugar
 Using [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) is a way of writing more readable code  - it's kind of shortcut for a longer language construction.
 
+Note: _by definition_ the use of syntactic sugar is optional and both sugar and the construction it will be transformed into DO conform to the grammar. **discuss this with roman, but I believe this is reasonable**
+
 First, before anything else happens, all the [Syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) in the expression is transformed into a command.
 
 Transformations are following:
@@ -21,14 +23,14 @@ Transformations are following:
 Notice: if the engine did exactly these replacements, we would need  more steps in some cases
 (e.g. `['~selector', ...]` -> `['$selector','!arr', ... ]` -> `[['!jQuery', 'selector'], '!arr' ,...]` ->
 `[['!jQuery', 'selector'], '!arr',...]` -> `[['!jQuery', 'selector'], ['!arr'],...]`).
-So these replacements are there for demonstration purposes only and we can make it faster by immediate replacement into the final form.
+So these replacements are there for demonstration purposes only and we can make it faster by immediate replacement into the final form in one step.
 
 
 # Interpreting
 With some level of ignorance of details we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). Actually it's not that easy (although pretty close to that) because there command directives some into play.
 
-## Command directives
-Every command has a few explicit directives that help compiler make syntactic check a preprocess arguments to them in a suitable way.
+## Function signatures
+Every command corresponds to a function and has a few explicit directives that help compiler make syntactic check a preprocess arguments to them in a suitable way.
 These directives are:
 
 * countArguments (default 1)
@@ -45,9 +47,15 @@ And also in some cases we want to supply the function with an array of arguments
 Once we have transformed everything into commands, the interpretation is fairly easy.
 
 
-Input: expression := `[command1, command2, command3,...]`
-**Algorithm:**
+
+## Algorithm
+Input: `expression := [command1, command2, command3,...]`
+
 firstArgument = undefined
 command = expression.shift()
+
 while (expression is not empty)
     if (firstArgument)
+        // blabhblahblah `TODO` finish
+
+## 
