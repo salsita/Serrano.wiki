@@ -4,7 +4,7 @@ The text below describes how the SSL interpreter works, plus in the end, documen
 The intepreter works in two steps. First, it replaces all the syntactic sugar with its command equivalents 
 
 Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec), everything is a command, under the hood. A command has a head and a body.
-`['!commname', arg1, ...]`. Expression is an array of commands (under the hood!), i.e.  `[command, command, ...]`
+`['!commname', arg1, ...]`. Instruction is an array of commands (under the hood!), i.e.  `[command, command, ...]`
 
 # Syntactic sugar
 First, before anything else happens, all the syntactic sugars in the expression are transformed into the command.
