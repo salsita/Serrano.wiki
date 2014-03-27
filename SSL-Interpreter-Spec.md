@@ -96,3 +96,15 @@ returns an item or an array of items that correspond to the keys.
 sets a value _value_ to item with key _key_. If the key does not exist, create new key.
 returns the value
 
+### concat(array1,...)
+takes unspecified number of arrays and merges them together.
+
+
+# Array manipulation
+len, at, first, last 
+
+## Aggregation functions
+sum, avg, min, max
+
+# String manipulation
+replace, join, split, trim, lower, upper
