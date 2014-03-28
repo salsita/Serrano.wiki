@@ -23,6 +23,7 @@ Transformations are following:
 
 # Interpreting
 Notice, that after syntactic sugar replacement, the grammar has been reduced significantly to this:
+
     scrap-instr = <instr>             // scraping instruction is single instruction
     instr = '[' ( <sel> | <cmd> ) [ ',' <chained-cmds> ] ']'
 
