@@ -1,7 +1,7 @@
 The text below describes how the SSL interpreter processes and interprets the code. 
 Then is describes the errors that may arise and in the end it documents all the commmands with their precise arguments.
 
-# Introduction
+# Overview
 The interpreter works in two steps. First, it  [transforms](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#1-syntactic-sugar-replacement) all the selectors and shortcuts into their command equivalents.
 Then, it simply [interprets](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#2-interpretation) the instructions. 
 
@@ -30,8 +30,11 @@ Now we don't need the term selector anymore and the intruction is defined this w
 
 The rest of the grammar is the same. 
 
+Notice: now an instruction in a simple array of commands.
+
 # 2. Interpretation
-Notice: now an instruction in a simple array of commands. 
+After we managed to simplify the grammar, we can start interpreting it.
+First `TODO` we have to explain some concepts -> chaining, command2function correspondence,function interpretation
 
 ##  Chaining
 We say that a pair of commands in an instruction is _chained_ iff the commands are right next to each other.
@@ -65,7 +68,7 @@ Is implemented as an object and looks like this:
     };
 
 
-### Function signatures
+### Function signature
 Every function and has a _signature_  that helps compiler perform syntactic check and preprocess arguments to it in a suitable way.
 
 For now, in function signature, you can define 3 properties:
