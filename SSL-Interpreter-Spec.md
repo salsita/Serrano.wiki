@@ -22,10 +22,13 @@ Transformations are following:
 
 
 # Interpreting
-Notice, that after syntactic sugar replacement, the grammar has been reduced significantly to this:
+Notice, that after syntactic sugar replacement, the [scraping language grammar](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-instruction) has been reduced.
 
-    scrap-instr = <instr>             // scraping instruction is single instruction
-    instr = '[' ( <sel> | <cmd> ) [ ',' <chained-cmds> ] ']'
+Now we don't need the word selector any more and the intruction is defined this way:
+
+    instr = '[' <cmd> [ ',' <chained-cmds> ] ']'
+
+The rest of the grammar is the same.
 
 
 With some level of ignorance of details we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). Actually, it's not that easy (although pretty close to that) because there command directives some into play.
