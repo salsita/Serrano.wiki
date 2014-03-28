@@ -32,13 +32,13 @@ The rest of the grammar is the same.
 
 Notice: instruction in an array of commands.
 
-## Algorithm summary
+## Informal algorithm
 With some level of abstraction we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). In fact, it is a little more complicated, but only a little. The interpreter takes the result of the previous command and then looks at the next command. Each command corresponds internally with a function. So the interpreter searches for a function in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions). If the function is not found, throws an error. If it is found, then it looks at the [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
 This signature tell the interpreter some details about how it should be called. Then it calls the function with the parameters and goes on with processing another command...
 
 ## Functions
 As explained above, every command corresponds with a function that is stored in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-lookup-table).
-Every function has a body and a signature. Function body is simply the javascript function body. More important is a [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
+Every function has a [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures) and the function code. Function code is simply the underlying javascript function itself.
 
 ## Function lookup table
 Is implemented as an object and look like this:
@@ -64,7 +64,7 @@ For now, in function signature, you can define 3 properties:
 * forEachable (default true)
 * rawArguments (default []) (array of orders of arguments that should not be evaluated, but passed as-are.
 
-Parameter _argumentCount_ denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-".
+Parameter _argumentCount_ denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-". This is very useful when the compiler performs syntactis analysis so that it instantly known whether function has been called correctly.
 
 A command may return an array. In some cases the following command takes the whole array and does its work with it, but in some cases the command is programmed only for taking a single value argument instead of an array. In this case the corresponding function can optionally inform the interpreter about it and then the interpreter runs the sholw array through an foreach-loop and always passed one item at a time to the function. This behavior can be forced by setting _forEachable_ to true.
 
@@ -89,13 +89,21 @@ An error can occur on multiple levels.
 There is a list of them below. All the errors are handled via writing a log into the javascript console.
 
 1. InvalidJSONError
-The JSON file is invalid.
+_The JSON file is invalid._
+
 Occurs when an interpreter didn't get the JSON file in a correct format. In that case, there is no chance of interpreting anything.
 
 2. WrongArgumentError
-The JSON file is valid, but some expressions are not.
+_The JSON file is valid, but some expressions are not._
+
 I.e. invalid argument has been passed to a command or the number of parameters is invalid.
 Then skip the directive, leave a console log and process the next one.
+
+3. RuntimeError
+_The error occured in the function while processing._
+
+Function throws this error containing an error message.
+
 
 # Commands
 As stated above, each command corresponds with one function.
