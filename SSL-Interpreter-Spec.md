@@ -3,7 +3,7 @@ Then is describes the errors that may arise and in the end it documents all the 
 
 # Introduction
 The interpreter works in two steps. First, it  [transforms](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#1-syntactic-sugar-replacement) all the selectors and shortcuts into their command equivalents.
-Then, it simply [interprets](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#2-interpretatoin) the instructions. 
+Then, it simply [interprets](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#2-interpretation) the instructions. 
 
 Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec), everything, even a selector, is a command, under the hood. A command is an array and has a head (first item in the array) and a body(the rest).
 Typical command look like this: `['!commname', arg1, ...]`. 
