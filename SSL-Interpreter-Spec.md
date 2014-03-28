@@ -1,7 +1,7 @@
 The text below describes how the SSL interpreter works, plus in the end, documents all the commmands with their precise arguments.
 
 # Introduction
-The interpreter works in two steps. First, it transforms all the selectors and shortcuts defined into their command equivalents.
+The interpreter works in two steps. First, it transforms all the selectors and shortcuts into their command equivalents.
 Then, it simply interprets the instructions. 
 
 Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec), everything, even a selector, is a command, under the hood. A command has a head (first item of the array=commname) and a body(the rest).
