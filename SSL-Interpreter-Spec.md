@@ -67,7 +67,12 @@ For now, in function signature, you can define 3 properties:
 
 Parameter _argumentCount_ denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-". This is very useful when the compiler performs syntactis analysis so that it instantly known whether function has been called correctly.
 
-A command may return an array. In some cases the following command takes the whole array and does its work with it, but in some cases the command is programmed only for taking a single value argument instead of an array. In this case the corresponding function can optionally inform the interpreter about it and then the interpreter runs the sholw array through an foreach-loop and always passed one item at a time to the function. This behavior can be forced by setting _forEachable_ to true.
+A command may return an array. In some cases the following command takes the whole array and does its work with it, but in some cases the command is programmed only for taking a single value argument instead of an array. In this case the corresponding function can inform the interpreter about it and then the interpreter runs the whole array through an foreach-loop and always passes one item at a time to the following function. 
+Then it stores the result in a form of array. This behavior can be forced by setting _forEachable_ to true. 
+
+
+
+
 
 And finally, in some cases we want to supply a function with an array of arguments that is **not** to be interpreted. In those cases we have to denote the position of arguments that should be passed raw - without interpreting. This is the _raw_ array is used. 
 
