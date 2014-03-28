@@ -16,33 +16,28 @@ First, before anything else happens, all the [Syntactic sugar](http://en.wikiped
 
 Transformations are following:
 * `['$selector']` -> `['!jQuery', 'selector']`
-* `['~selector', ...]` -> `['$selector', ['!arr'], ... ]`
-* `['=selector', ... ]` -> `['$selector', ['!call', 'text'], ... ]`
-* `['$selector',...]` -> `[['!jQuery', 'selector'],...]`
-* `[..., '!commandWithoutArguments', ...]` -> `[..., ['!commandWithoutArguments'],...]`
+* `['~selector', ...]` -> `[['!jQuery', 'selector'], ['!arr'], ...]`
+* `['=selector', ... ]` -> `[['!jQuery', 'selector'], ['!call', 'text'], ...]`
+* `['$selector', ...]` -> `[['!jQuery', 'selector'],...]`
 
-Notice: if the engine did exactly these replacements, we would need  more steps in some cases
-(e.g. `['~selector', ...]` -> `['$selector',['!arr'], ... ]` -> `[['!jQuery', 'selector'], ['!arr'] ,...]` -> `[['!jQuery', 'selector'], ['!arr'],...]`).
-So these replacements are there for demonstration purposes only and we can make it faster by immediate replacement into the final form in one step.
 
-List of definitive transformations:
-* `['$selector']` -> `['!jQuery', 'selector']`
-* `['~selector', ...]` -> `[['!jQuery', 'selector'], ['!arr'],...]`
-* `['=selector', ... ]` -> `[['!jQuery', 'selector'], ['!call', 'text'], ... ]`
-* `['$selector',...]` -> `[['!jQuery', 'selector'],...]`
-* `[..., '!commandWithoutArguments', ...]` -> `[..., ['!commandWithoutArguments'],...]`
 # Interpreting
-With some level of ignorance of details we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). Actually it's not that easy (although pretty close to that) because there command directives some into play.
+Notice, that after syntactic sugar replacement, the grammar has been reduced significantly to this:
+    scrap-instr = <instr>             // scraping instruction is single instruction
+    instr = '[' ( <sel> | <cmd> ) [ ',' <chained-cmds> ] ']'
+
+
+With some level of ignorance of details we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). Actually, it's not that easy (although pretty close to that) because there command directives some into play.
 
 ## Function signatures
 Every command corresponds to a function and has a few explicit directives that help compiler make syntactic check a preprocess arguments to them in a suitable way.
 These directives are:
 
-* countArguments (default 1)
+* argc (default 1)
 * forEachable (default true)
 * rawArguments (default []) (array of orders of arguments that should not be evaluated, but passed as-are.
 
-Parameter countArguments denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9".
+Parameter argc denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-".
 
 Sometimes the first argument of an object is an array of objects. In this case, most of the functions don't want to take that array and work with it per se - they prefer that argument to be forEached so that they always get only one element of the array at a time.
 
