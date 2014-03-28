@@ -37,18 +37,34 @@ With some level of abstraction we can say that the commands are processed one af
 This signature tell the interpreter some details about how it should be called. Then it calls the function with the parameters and goes on with processing another command...
 
 ## Functions
-As explained above, every command corresponds with a function that is stored in a _function lookup table_.
-Every function has a body and a signature.
+As explained above, every command corresponds with a function that is stored in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-lookup-table).
+Every function has a body and a signature. Function body is simply the javascript function body. More important is a [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
+
+## Function lookup table
+Is implemented as an object and look like this:
+
+    functions = {
+        'functionName' : {
+             'argumentCount': '1-3,5',
+             'forEachable': true,
+             'raw': [2],
+             'code': function(){
+             // this is the function code
+             }
+        },
+        'functionName2': { ... }
+    };
+
 
 ## Function signatures
 Every function and has a _signature_  that helps compiler perform syntactic check and preprocess arguments to it in a suitable way.
 
 For now, in function signature, you can define 3 properties:
-* argc (default 1)
+* argumentCount (default 1)
 * forEachable (default true)
 * rawArguments (default []) (array of orders of arguments that should not be evaluated, but passed as-are.
 
-Parameter argc denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-".
+Parameter _argumentCount_ denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-".
 
 A command may return an array. In some cases the following command takes the whole array and does its work with it, but in some cases the command is programmed only for taking a single value argument instead of an array. In this case the corresponding function can optionally inform the interpreter about it and then the interpreter runs the sholw array through an foreach-loop and always passed one item at a time to the function. This behavior can be forced by setting _forEachable_ to true.
 
@@ -56,7 +72,7 @@ And finally, in some cases we want to supply a function with an array of argumen
 
 
 
-## Algorithm
+## Formal algorithm
 **Question for roman: should I write the whole algorithm there? I guess it's about 30-40 lines in pseudocode**
 
     Input: `expression := [command1, command2, command3,...]`
