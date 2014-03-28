@@ -38,12 +38,14 @@ First `TODO` we have to explain some concepts -> chaining, command2function corr
 
 ##  Chaining
 We say that a pair of commands in an instruction is _chained_ iff the commands are right next to each other.
-We denote it `<command1, command2>`. We can also say that `command1` is chained with `command2`. Command to the left is called the _previous_ command and command that is to the right is called the _following_ command. In this pair, `command1` is the previous command and `command2` is the next command.
+We denote it `<command1, command2>`. We can also say that `command1` is chained with `command2`. Command to the left is called the _previous_ command and command that is to the right is called the _following_ command. In this pair, `command1` is the previous command and `command2` is the next command. 
+We can also extend the meaning and say that an instruction is an _array of chained commands_.
 
 Eg. in an instruction `instr := [cmd1,cmd2, cmd3]` there is a chained pair `<cmd1, cmd2>`, and also` <cmd2, cmd3>`, but `<cmd1, cmd3>` is **not** a chained pair.
 
-What the interpreter does is that it takes a pair of chained commands, evaluates the previous command and then supplies the first argument of the following command with the return value of the first command.
-This first command is also called _implicit argument_.
+
+What the interpreter does is that it takes chained commands, one after another, evaluates the previous command and then supplies the first argument of the following command with the return value of the first command (plus, naturally, appends all the original arguments of the command).
+This first argument is also called _implicit argument_.
 
 In fact, it is a little more complicated, but only a little. The interpreter takes the result of the previous command and then looks at the next command. Each command corresponds internally with a function. So the interpreter searches for a function in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions). If the function is not found, throws an error. If it is found, then it looks at the [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
 This signature tells the interpreter some details about how it should be called. Then it calls the function with the parameters and goes on with processing another command...
