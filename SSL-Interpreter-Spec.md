@@ -2,13 +2,14 @@ The text below describes how the SSL interpreter processes and interprets the co
 Then is describes the errors that may arise and in the end it documents all the commmands with their precise arguments.
 
 # Introduction
-The interpreter works in two steps. First, it transforms all the selectors and shortcuts into their command equivalents.
-Then, it simply interprets the instructions. 
+The interpreter works in two steps. First, it  [transforms](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#1-syntactic-sugar-replacement) all the selectors and shortcuts into their command equivalents.
+Then, it simply [interprets](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#2-interpretatoin) the instructions. 
 
-Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec), everything, even a selector, is a command, under the hood. A command has a head (first item of the array=commname) and a body(the rest).
-`['!commname', arg1, ...]`. Instruction is an array of commands (under the hood!), i.e.  `[command, command, ...]`. 
+Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec), everything, even a selector, is a command, under the hood. A command is an array and has a head (first item in the array) and a body(the rest).
+Typical command look like this: `['!commname', arg1, ...]`. 
+Instruction is an array of commands (under the hood!), i.e.  `[command, command, ...]`. 
 
-# Syntactic sugar
+# 1. Syntactic sugar replacement
 Using [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) is a way of writing more readable code  - it's a kind of shortcut for a longer language construction.
 
 Note: _by definition_ the use of syntactic sugar is optional and both sugar and the construction it will be transformed into DO conform to the grammar. **discuss this with roman, but I believe this is reasonable**
@@ -22,16 +23,16 @@ Transformations are following:
 * `['$selector', ...]` -> `[['!jQuery', 'selector'],...]`
 
 
-# Interpreting
+# 2. Interpretation
 Notice, that after syntactic sugar replacement, the [scraping language grammar](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-instruction) has been reduced.
 
-Now we don't need the word selector any more and the intruction is defined this way:
+Now we don't need the term selector anymore and the intruction is defined this way:
 
     instr = '[' <cmd> [ ',' <chained-cmds> ] ']'
 
 The rest of the grammar is the same. 
 
-Notice: instruction in an array of commands.
+Notice: now an instruction in a simple array of commands.
 
 ## Informal algorithm
 With some level of abstraction we can say that the commands in an instruction are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). This first argument is also called _implicit argument_. In fact, it is a little more complicated, but only a little. The interpreter takes the result of the previous command and then looks at the next command. Each command corresponds internally with a function. So the interpreter searches for a function in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions). If the function is not found, throws an error. If it is found, then it looks at the [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
