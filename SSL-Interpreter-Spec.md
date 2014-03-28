@@ -77,10 +77,12 @@ in some cases we need to redistribute the same implicit argument into multiple a
 An example of this is:
 `[["getVal", "x"],[ "!and", [ "!lt", 5], [ "!gt", 2]]] // returns true iff 2 < x < 5 `
 in this case the command _and_ needs to call two next commands and pass the the value of x.
-It can be done in with a function evalCommand().
+It can be done in with a function evalCommand(). 
 
-### Functions evalCommand()and evalInstruction()
-This functions should be used with extreme caution - like the actual eval() in in javascript should.
+### Functions evalCommand() and evalInstruction()
+This helper functions can be called by other functions, but do not have a corresponding command.
+They should be used with extreme caution - like the actual eval() in in javascript should.
+
 Syntax is this:
 
     evalCommand(implicitArgument, command)
