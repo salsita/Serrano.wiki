@@ -1,10 +1,10 @@
 The text below describes how the SSL interpreter works, plus in the end, documents all the commmands with their precise arguments.
 
 # Interpreter
-The interpreter works in two steps. First, it replaces all the syntactic sugar with its command equivalents.
-Then, it interprets the instructions. 
+The interpreter works in two steps. First, it transformes all the selectors and shortcuts defined into their command equivalents.
+Then, it simply interprets the instructions. 
 
-Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec), everything is a command, under the hood. A command has a head (first item of the array=commname) and a body(the rest).
+Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec), everything, even a selector, is a command, under the hood. A command has a head (first item of the array=commname) and a body(the rest).
 `['!commname', arg1, ...]`. Instruction is an array of commands (under the hood!), i.e.  `[command, command, ...]`. 
 
 # Syntactic sugar
@@ -15,22 +15,22 @@ Note: _by definition_ the use of syntactic sugar is optional and both sugar and 
 First, before anything else happens, all the [Syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) in the expression is transformed into a command.
 
 Transformations are following:
-* `['~selector', ...]` -> `['$selector', '!arr', ... ]`
+* `['$selector']` -> `['!jQuery', 'selector']`
+* `['~selector', ...]` -> `['$selector', ['!arr'], ... ]`
 * `['=selector', ... ]` -> `['$selector', ['!call', 'text'], ... ]`
 * `['$selector',...]` -> `[['!jQuery', 'selector'],...]`
 * `[..., '!commandWithoutArguments', ...]` -> `[..., ['!commandWithoutArguments'],...]`
 
 Notice: if the engine did exactly these replacements, we would need  more steps in some cases
-(e.g. `['~selector', ...]` -> `['$selector','!arr', ... ]` -> `[['!jQuery', 'selector'], '!arr' ,...]` ->
-`[['!jQuery', 'selector'], '!arr',...]` -> `[['!jQuery', 'selector'], ['!arr'],...]`).
+(e.g. `['~selector', ...]` -> `['$selector',['!arr'], ... ]` -> `[['!jQuery', 'selector'], ['!arr'] ,...]` -> `[['!jQuery', 'selector'], ['!arr'],...]`).
 So these replacements are there for demonstration purposes only and we can make it faster by immediate replacement into the final form in one step.
 
 List of definitive transformations:
+* `['$selector']` -> `['!jQuery', 'selector']`
 * `['~selector', ...]` -> `[['!jQuery', 'selector'], ['!arr'],...]`
 * `['=selector', ... ]` -> `[['!jQuery', 'selector'], ['!call', 'text'], ... ]`
 * `['$selector',...]` -> `[['!jQuery', 'selector'],...]`
 * `[..., '!commandWithoutArguments', ...]` -> `[..., ['!commandWithoutArguments'],...]`
-
 # Interpreting
 With some level of ignorance of details we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). Actually it's not that easy (although pretty close to that) because there command directives some into play.
 
