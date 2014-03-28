@@ -34,7 +34,7 @@ The rest of the grammar is the same.
 Notice: instruction in an array of commands.
 
 ## Informal algorithm
-With some level of abstraction we can say that the commands in an instruction are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). In fact, it is a little more complicated, but only a little. The interpreter takes the result of the previous command and then looks at the next command. Each command corresponds internally with a function. So the interpreter searches for a function in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions). If the function is not found, throws an error. If it is found, then it looks at the [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
+With some level of abstraction we can say that the commands in an instruction are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). This first argument is also called _implicit argument_. In fact, it is a little more complicated, but only a little. The interpreter takes the result of the previous command and then looks at the next command. Each command corresponds internally with a function. So the interpreter searches for a function in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions). If the function is not found, throws an error. If it is found, then it looks at the [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
 This signature tells the interpreter some details about how it should be called. Then it calls the function with the parameters and goes on with processing another command...
 
 ## Functions
@@ -70,11 +70,25 @@ Parameter _argumentCount_ denotes a number of arguments a function takes. In the
 A command may return an array. In some cases the following command takes the whole array and does its work with it, but in some cases the command is programmed only for taking a single value argument instead of an array. In this case the corresponding function can inform the interpreter about it and then the interpreter runs the whole array through an foreach-loop and always passes one item at a time to the following function. 
 Then it stores the result in a form of array. This behavior can be forced by setting _forEachable_ to true. 
 
-
-
-
-
 And finally, in some cases we want to supply a function with an array of arguments that is **not** to be interpreted. In those cases we have to denote the position of arguments that should be passed raw - without interpreting. This is the _raw_ array is used. 
+
+## Implicit argument redistribution
+in some cases we need to redistribute the same implicit argument into multiple arguments.
+An example of this is:
+`[["getVal", "x"],[ "!and", [ "!lt", 5], [ "!gt", 2]]] // returns true iff 2 < x < 5 `
+in this case the command _and_ needs to call two next commands and pass the the value of x.
+It can be done in with a function evalCommand().
+
+### Functions evalCommand()and evalInstruction()
+This functions should be used with extreme caution - like the actual eval() in in javascript should.
+Syntax is this:
+
+    evalCommand(implicitArgument, command)
+    evalInstruction(instruction)
+
+example usage:
+
+    evalCommand(x,["!lt", 10]);
 
 
 # Errors
@@ -89,14 +103,13 @@ Occurs when an interpreter didn't get the JSON file in a correct format. In that
 _Function does not exist._
 Occurs when the interpreter calls a function that is not implemented.
 
-2. WrongArgumentError
+3. WrongArgumentError
 _The JSON file is valid, but some expressions are not._
 I.e. invalid argument has been passed to a command or the number of parameters is invalid.
 Then skip the directive, leave a console log and process the next one.
 
-3. RuntimeError
+4. RuntimeError
 _The error occured in the function while processing._
-
 Function throws this error containing an error message.
 
 
