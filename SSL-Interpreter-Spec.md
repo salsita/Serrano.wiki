@@ -34,15 +34,15 @@ The rest of the grammar is the same.
 Notice: instruction in an array of commands.
 
 ## Informal algorithm
-With some level of abstraction we can say that the commands are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). In fact, it is a little more complicated, but only a little. The interpreter takes the result of the previous command and then looks at the next command. Each command corresponds internally with a function. So the interpreter searches for a function in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions). If the function is not found, throws an error. If it is found, then it looks at the [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
-This signature tell the interpreter some details about how it should be called. Then it calls the function with the parameters and goes on with processing another command...
+With some level of abstraction we can say that the commands in an instruction are processed one after another in a chain and the return value of the previous command is supplied as the first argument of the following command (unless it's undefined). In fact, it is a little more complicated, but only a little. The interpreter takes the result of the previous command and then looks at the next command. Each command corresponds internally with a function. So the interpreter searches for a function in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions). If the function is not found, throws an error. If it is found, then it looks at the [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures).
+This signature tells the interpreter some details about how it should be called. Then it calls the function with the parameters and goes on with processing another command...
 
 ## Functions
 As explained above, every command corresponds with a function that is stored in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-lookup-table).
 Every function has a [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures) and the function code. Function code is simply the underlying javascript function itself.
 
 ### Function lookup table
-Is implemented as an object and look like this:
+Is implemented as an object and looks like this:
 
     functions = {
         'functionName' : {
@@ -83,12 +83,14 @@ There is a list of them below. All the errors are handled via writing a log into
 
 1. InvalidJSONError
 _The JSON file is invalid._
-
 Occurs when an interpreter didn't get the JSON file in a correct format. In that case, there is no chance of interpreting anything.
+
+2. NotImplementedError
+_Function does not exist._
+Occurs when the interpreter calls a function that is not implemented.
 
 2. WrongArgumentError
 _The JSON file is valid, but some expressions are not._
-
 I.e. invalid argument has been passed to a command or the number of parameters is invalid.
 Then skip the directive, leave a console log and process the next one.
 
