@@ -1,4 +1,5 @@
-The text below describes how the SSL interpreter works, plus in the end, documents all the commmands with their precise arguments.
+The text below describes how the SSL interpreter processes and interprets the code. 
+Then is describes the errors that may arise and in the end it documents all the commmands with their precise arguments.
 
 # Introduction
 The interpreter works in two steps. First, it transforms all the selectors and shortcuts into their command equivalents.
@@ -40,7 +41,7 @@ This signature tell the interpreter some details about how it should be called. 
 As explained above, every command corresponds with a function that is stored in a [function lookup table](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-lookup-table).
 Every function has a [function signature](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#function-signatures) and the function code. Function code is simply the underlying javascript function itself.
 
-## Function lookup table
+### Function lookup table
 Is implemented as an object and look like this:
 
     functions = {
@@ -56,7 +57,7 @@ Is implemented as an object and look like this:
     };
 
 
-## Function signatures
+### Function signatures
 Every function and has a _signature_  that helps compiler perform syntactic check and preprocess arguments to it in a suitable way.
 
 For now, in function signature, you can define 3 properties:
@@ -70,19 +71,6 @@ A command may return an array. In some cases the following command takes the who
 
 And finally, in some cases we want to supply a function with an array of arguments that is **not** to be interpreted. In those cases we have to denote the position of arguments that should be passed raw - without interpreting. This is the _raw_ array is used. 
 
-
-
-## Formal algorithm
-**Question for roman: should I write the whole algorithm there? I guess it's about 30-40 lines in pseudocode**
-
-    Input: `expression := [command1, command2, command3,...]`
-
-    firstArgument = undefined
-    command = expression.shift()
-
-    while (expression is not empty)
-        if (firstArgument)
-        // blabhblahblah `TODO` finish
 
 # Errors
 An error can occur on multiple levels. 
