@@ -29,12 +29,11 @@ Notice: now an instruction in a simple array of commands.
 
 # 2. Interpretation
 After we managed to simplify the grammar, we can start interpreting it.
-
-For that, we have to explain some key concepts: command chaining, command-to-function correspondence and function interpretation.
+For that, we have to explain a few key concepts: command[chaining](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#chaining),[command-to-function correspondence](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions)  and function interpretation.
 
 ##  Chaining
 We say that a pair of commands in an instruction is _chained_ iff the commands are right next to each other.
-We denote it `<command1, command2>`. We can also say that `command1` is chained with `command2`. Command to the left is called the _previous_ command and command that is to the right is called the _following_ command. In this pair, `command1` is the previous command and `command2` is the next command. 
+We denote it `<command1, command2>`. We can also say that `command1` is chained with `command2`. Command to the left is called the _previous_ command and command that is to the right is called the _following_ command. In this pair, `command1` is the previous command and `command2` is the following command. 
 We can also extend the meaning and say that an instruction is an _array of chained commands_.
 
 Eg. in an instruction `instr := [cmd1,cmd2, cmd3]` there is a chained pair `<cmd1, cmd2>`, and also` <cmd2, cmd3>`, but `<cmd1, cmd3>` is **not** a chained pair.
