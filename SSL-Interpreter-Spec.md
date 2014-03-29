@@ -2,19 +2,14 @@ The text below describes how the SSL interpreter processes and interprets the co
 Then is describes the errors that may arise and in the end it documents all the commmands with their precise arguments.
 
 # Overview
-The interpreter works in two steps. First, it  [transforms](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#1-syntactic-sugar-replacement) all the selectors and shortcuts into their command equivalents.
+The interpreter works in two steps. First, it  [transforms](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#1-grammar-simplification) all the selectors and various shortcuts into their command equivalents. The goal of this step is to simplify the grammar and unify the interpretation.
+
 Then, it simply [interprets](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#2-interpretation) the instructions. 
 
-Remember: as stated in the [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec), everything, even a selector, is a command, under the hood. A command is an array and has a head (first item in the array) and a body(the rest).
-Typical command look like this: `['!commname', arg1, ...]`. 
-Instruction is an array of commands (under the hood!), i.e.  `[command, command, ...]`. 
+# 1. Grammar simplification
+[Syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) is a construction that makes the code shorter and more readable. The use of syntactic sugar is optional and both sugar and the construction it will be transformed into DO conform to the grammar of the language. **Note: i think it's easier than making separate grammar for this step**
 
-# 1. Syntactic sugar replacement
-Using [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) is a way of writing more readable code  - it's a kind of shortcut for a longer language construction.
-
-Note: _by definition_ the use of syntactic sugar is optional and both sugar and the construction it will be transformed into DO conform to the grammar. **discuss this with roman, but I believe this is reasonable**
-
-First, before anything else happens, all the [Syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) in the expression is transformed into a command.
+It this step we need to transform all the selectors and other shortcuts (that are just a syntactic sugar) into commands. 
 
 Transformations are following:
 * `['$selector']` -> `['!jQuery', 'selector']`
@@ -34,7 +29,8 @@ Notice: now an instruction in a simple array of commands.
 
 # 2. Interpretation
 After we managed to simplify the grammar, we can start interpreting it.
-First `TODO` we have to explain some concepts -> chaining, command2function correspondence,function interpretation
+
+For that, we have to explain some key concepts: command chaining, command-to-function correspondence and function interpretation.
 
 ##  Chaining
 We say that a pair of commands in an instruction is _chained_ iff the commands are right next to each other.
