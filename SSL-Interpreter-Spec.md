@@ -143,7 +143,7 @@ returns an item or an array of items that correspond to the keys.
 * `setVal(key, value)`
 sets a value _value_ to item with key _key_. If the key does not exist, create new key.
 returns the value
-**question: how do I set CONST to an array, or an int??? discuss w Roman. Guess it need to be passed raw**
+** Question: how do I set a value to an array, or an int???(used in examples of ssl spec) discuss w Roman. Guess it need to be passed raw. **
 
 ## Array manipulation
 len, at, first, last 
