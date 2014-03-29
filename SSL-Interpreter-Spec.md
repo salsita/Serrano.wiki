@@ -143,7 +143,7 @@ returns an item or an array of items that correspond to the keys.
 * `setVal(key, value)`
 sets a value _value_ to item with key _key_. If the key does not exist, create new key.
 returns the value
-
+**question: how do I set CONST to an array, or an int??? discuss w Roman. Guess it need to be passed raw**
 
 ## Array manipulation
 len, at, first, last 
@@ -161,11 +161,14 @@ replace, join, split, trim, lower, upper
 ### lt, le, gt, ge.
 Let's use the shortcut "cmp" for all those options. We have two variants.
 
-* cmp(raw leftValue, raw rightValue)
-* cmp(selector, raw leftValue, raw rightValue)
+* `cmp(raw leftValue, raw rightValue)`
+* `cmp(selector, raw leftValue, raw rightValue)`
 
 ### and, or, all, any
 
-### filter, apply and call
+### filter
+
+## Unsorted
+### apply and call
 * `filter(foreachable expression, raw condition)`. Notice that the filter function needs to take the expression
 
