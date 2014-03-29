@@ -29,7 +29,7 @@ Notice: now an instruction in a simple array of commands.
 
 # 2. Interpretation
 After we managed to simplify the grammar, we can start interpreting it.
-For that, we have to explain a few key concepts: command[chaining](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#chaining),[command-to-function correspondence](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions)  and function interpretation.
+For that, we have to explain a few key concepts: command [chaining](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#chaining), [command-to-function correspondence](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#functions)  and function interpretation.
 
 ##  Chaining
 We say that a pair of commands in an instruction is _chained_ iff the commands are right next to each other.
@@ -80,7 +80,7 @@ Then it stores the result in a form of array. This behavior can be forced by set
 And finally, in some cases we want to supply a function with an array of arguments that is **not** to be interpreted. In those cases we have to denote the position of arguments that should be passed raw - without interpreting. This is the _raw_ array is used. 
 
 ## Implicit argument redistribution
-in some cases we need to redistribute the same implicit argument into multiple commands.
+In some cases we need to redistribute the same implicit argument into multiple commands.
 An example of this is:
 `[["getVal", "x"],[ "!and", [ "!lt", 5], [ "!gt", 2]]] // returns true iff 2 < x < 5 `
 in this case the command _and_ needs to call two next commands and pass the the value of x.
@@ -137,10 +137,10 @@ this function notation means that function _bar_ takes an unlimined number of ar
 
 
 ## Basic commands
-###  mixed getVal(forEachable keys)
+*  `getVal(forEachable keys)`
 returns an item or an array of items that correspond to the keys.
 
-### setVal(key, value)
+* `setVal(key, value)`
 sets a value _value_ to item with key _key_. If the key does not exist, create new key.
 returns the value
 
@@ -155,3 +155,17 @@ sum, avg, min, max
 
 ## String manipulation
 replace, join, split, trim, lower, upper
+
+## Conditions and condition-related commands
+
+### lt, le, gt, ge.
+Let's use the shortcut "cmp" for all those options. We have two variants.
+
+* cmp(raw leftValue, raw rightValue)
+* cmp(selector, raw leftValue, raw rightValue)
+
+### and, or, all, any
+
+### filter, apply and call
+* `filter(foreachable expression, raw condition)`. Notice that the filter function needs to take the expression
+
