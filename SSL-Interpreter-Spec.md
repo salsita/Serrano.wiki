@@ -7,7 +7,7 @@ The interpreter works in two steps. First, it  [transforms](https://github.com/s
 Then, it simply [interprets](https://github.com/salsita/Serrano/wiki/SSL-Interpreter-Spec#2-interpretation) the instructions. 
 
 # 1. Grammar simplification
-[Syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) is a construction that makes the code shorter and more readable. The use of syntactic sugar is optional and both sugar and the construction it will be transformed into DO conform to the grammar of the language. **Note: i think it's easier than making separate grammar for this step**
+[Syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) is a construction that makes the code shorter and more readable. The use of syntactic sugar is optional and both sugar and the construction it will be transformed into DO conform to the grammar of the language. **Note: i think it's easier than making separate grammar for this step, discuss with Roman**
 
 It this step we need to transform all the selectors and other shortcuts (that are just a syntactic sugar) into commands. 
 
@@ -38,7 +38,6 @@ We can also extend the meaning and say that an instruction is an _array of chain
 
 Eg. in an instruction `instr := [cmd1,cmd2, cmd3]` there is a chained pair `<cmd1, cmd2>`, and also` <cmd2, cmd3>`, but `<cmd1, cmd3>` is **not** a chained pair.
 
-
 What the interpreter does is that it takes chained commands, one after another, evaluates the previous command and then supplies the first argument of the following command with the return value of the first command (plus, naturally, appends all the original arguments of the command).
 This first argument is also called _implicit argument_.
 
@@ -66,29 +65,29 @@ Is implemented as an object and looks like this:
 
 
 ### Function signature
-Every function and has a _signature_  that helps compiler perform syntactic check and preprocess arguments to it in a suitable way.
+Every function and has a _signature_  that helps compiler perform syntactic check and prepare arguments in a suitable way. Helpful view is that a function signature is a command property.
 
 For now, in function signature, you can define 3 properties:
 * argumentCount (default 1)
 * forEachable (default true)
-* rawArguments (default []) (array of orders of arguments that should not be evaluated, but passed as-are.
+* rawArguments (default [])
 
-Parameter _argumentCount_ denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-". This is very useful when the compiler performs syntactis analysis so that it instantly known whether function has been called correctly.
+Parameter _argumentCount_ denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-". This is very useful when the compiler performs syntactic analysis so that it instantly knowns whether the function has been called correctly.
 
-A command may return an array. In some cases the following command takes the whole array and does its work with it, but in some cases the command is programmed only for taking a single value argument instead of an array. In this case the corresponding function can inform the interpreter about it and then the interpreter runs the whole array through an foreach-loop and always passes one item at a time to the following function. 
+When interpreting chained commands, the previous command may return an array. In some cases the following command takes the whole array and does its work with it, but in some cases the command is programmed only for taking a single value argument instead of the whole array. In this case, the corresponding function can inform the interpreter about it and then the interpreter runs the whole array through a foreach-loop and always passes one item at the time to the following function. 
 Then it stores the result in a form of array. This behavior can be forced by setting _forEachable_ to true. 
 
 And finally, in some cases we want to supply a function with an array of arguments that is **not** to be interpreted. In those cases we have to denote the position of arguments that should be passed raw - without interpreting. This is the _raw_ array is used. 
 
 ## Implicit argument redistribution
-in some cases we need to redistribute the same implicit argument into multiple arguments.
+in some cases we need to redistribute the same implicit argument into multiple commands.
 An example of this is:
 `[["getVal", "x"],[ "!and", [ "!lt", 5], [ "!gt", 2]]] // returns true iff 2 < x < 5 `
 in this case the command _and_ needs to call two next commands and pass the the value of x.
 It can be done in with a function evalCommand(). 
 
 ### Functions evalCommand() and evalInstruction()
-This helper functions can be called by other functions, but do not have a corresponding command.
+These helper functions can be called by other functions, but do not have a corresponding command.
 They should be used with extreme caution - like the actual eval() in in javascript should.
 
 Syntax is this:
@@ -116,7 +115,7 @@ Occurs when the interpreter calls a function that is not implemented.
 3. WrongArgumentError
 _The JSON file is valid, but some expressions are not._
 I.e. invalid argument has been passed to a command or the number of parameters is invalid.
-Then skip the directive, leave a console log and process the next one.
+Then skip the scraping instruction, leave a console log and process the next one.
 
 4. RuntimeError
 _The error occured in the function while processing._
@@ -127,6 +126,7 @@ Function throws this error containing an error message.
 As stated above, each command corresponds with one function.
 
 Commands are shown in examples in [Scraping Language Spec](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec). Below is a more formal list of them with their arguments and 
+TODO: filter, apply, etc
 
 ### Example notation: 
 `functionName(forEachable arg1, raw arg2, arg3)`
