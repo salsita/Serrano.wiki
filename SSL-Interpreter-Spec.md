@@ -170,16 +170,19 @@ replace, join, split, trim, lower, upper, len
 
 ## Conditions and condition-related commands
 
-### lt, le, gt, ge.
+### Conditions(lt, le, gt, ge)
 Let's use the shortcut "cmp" for all those options. We have two variants.
 * `cmp(raw leftValue, raw rightValue)`
 * `cmp(selector, raw leftValue, raw rightValue)`
 
-### and, or, all, any
+### Existence tests
+
+### Logical operators (and, or, all, any)
 Functions (mathematically speaking, logical operators) `and` and `all` are the same and we have two names for them just for programmer convenience.
 Same applies for the `or`/`any` function pair.
 Let's use the shortcut "op" for all those commands.
-**Q on roman: how to denote that the function takes an unlimited number of raw arguments? Idea: use the same syntax as for the number of arguments**
+
+**Q on Roman: how to denote that the function takes an unlimited number of raw arguments? Idea: use the same syntax as for the number of arguments**
 
 * op(raw condition1, raw condition2,...)
 Explanation: conditions are raw because there may be an argument that is passed to the operation (the selector, that is used when conditions take three arguments) and it has to be redistributed among them.
