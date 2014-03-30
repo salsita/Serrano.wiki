@@ -210,4 +210,5 @@ similar to the native javascript method `apply`. Executes a method `method` on a
 * `call(object, method)
 is a shortcut for `apply(object, method, [])`
 
-### len
+### prop(object, property)
+* len is a convenience shortcut for prop(object, 'length')
