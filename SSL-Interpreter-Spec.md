@@ -166,7 +166,10 @@ takes unspecified number of arrays and merges them together.
 * `max(numbers)`
 
 ## String manipulation
-replace, join, split, trim, lower, upper, len
+replace, join, split, trim, lower, upper, len, join, substr
+
+## Arithmetics
++,-,*,/
 
 ## Conditions and condition-related commands
 
@@ -176,6 +179,7 @@ Let's use the shortcut "cmp" for all those options. We have two variants.
 * `cmp(selector, raw leftValue, raw rightValue)`
 
 ### Existence tests
+empty, nempty
 
 ### Logical operators (and, or, all, any)
 Functions (mathematically speaking, logical operators) `and` and `all` are the same and we have two names for them just for programmer convenience.
@@ -191,7 +195,19 @@ Explanation: conditions are raw because there may be an argument that is passed 
 ### filter
 * `filter(foreachable expression, raw condition)`. Notice that the filter function needs to take the expression
 
+### Branching
+* `if(condition, if-body)`
+* `if(condition, if-body, else-body)`
+
+**this may require NOOP command -> what if I want to do several things in the if-body?**
+
 
 ## Unsorted
 ### apply and call
+* `apply(object, method , raw arguments)`
+similar to the native javascript method `apply`. Executes a method `method` on an object `object` with an array of arguments given as `arguments`
 
+* `call(object, method)
+is a shortcut for `apply(object, method, [])`
+
+### len
