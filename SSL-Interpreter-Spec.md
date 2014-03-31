@@ -16,6 +16,7 @@ Transformations are following:
 * `['~selector', ...]` -> `[['!jQuery', 'selector'], ['!arr'], ...]`
 * `['=selector', ... ]` -> `[['!jQuery', 'selector'], ['!call', 'text'], ...]`
 * `['$selector', ...]` -> `[['!jQuery', 'selector'],...]`
+* `[..., command-with-no-explicit-arguments,... ]` -> `[..., [command-with-no-explicit-arguments],... ]` 
 
 Notice, that after syntactic sugar replacement, the [scraping language grammar](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-instruction) has been reduced.
 
@@ -76,7 +77,7 @@ Function signature consists of 3 properties:
 Parameter _argumentCount_ denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-". This is very useful when the compiler performs syntactic analysis so that it instantly knowns whether the function has been called correctly.
 
 When interpreting chained commands, the previous command may return an array. In some cases the following command takes the whole array and does its work with it, but in some cases the command is programmed only for taking a single value argument instead of the whole array. In this case, the corresponding function can inform the interpreter about it and then the interpreter loops through the array with a foreach-loop and always passes one item at-the-time to the following function. 
-Then it stores the result in form of an array. This behavior can be forced by setting _forEachable_ to true. 
+Then it stores the result in form of an array. This behavior is stated by setting _forEachable_ to true (that is the default choice). 
 
 And finally, in some cases we want to supply a function with an array of arguments that is **not** to be interpreted. In those cases we have to denote the position of arguments that should be passed raw - without interpreting. This is when _raw_ array is used. 
 
