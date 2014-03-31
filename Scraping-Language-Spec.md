@@ -4,27 +4,27 @@ The text below is an attempt to take the original ideas from [here](https://gith
 
 For syntax of the scraping metalanguage we decided to use JSON, because we'll write interpreter of the metalanguage in JavaScript, and with JSON we don't need to implement JSON parser. (Nested) objects, arrays, strings, numbers, ... all come for free as part of JSON notation / parser.
 
-The smallest piece of scraping code in this document is called [instruction](#scraping-instruction). The instruction is a guideline for extracting single piece of data from examined page, this piece of data will be the returned value.
+The smallest piece of scraping code in this document is called [scraping directive](#scraping-directive). The directive is a guideline for extracting single piece of data from examined page, this piece of data will be the returned value.
 
-We usually want to scrape more pieces of data from single examined page at once, and get them back to processing JavaScript code as a structured object with its properties set according to the scraping instructions. Therefore we need a way how to group the scraping instructions into higher logical [units](#scraping-unit), that allow us to specify the structure of the returned object. Due to the fact, that many pages nowadays use AJAX requests to fill in data in the page, we may need to wait for some element in the page to appear before we start executing the scraping instructions for given page. So part of the scraping unit is also an option for defining what to wait for and how long. The returned value of scraping routine is not a data object directly, but a promise. Finally, many times we find handy to use temporary variables for storing values, that we then re-use in scraping instructions many times, or based on which we branch the scraping code. For performance reasons and for better code readability, we decided to make working with the temporary variables part of the scraping unit definitions.
+We usually want to scrape more pieces of data from single examined page at once, and get them back to processing JavaScript code as a structured object with its properties set according to the scraping directives. Therefore we need a way how to group the scraping directives into higher logical [units](#scraping-unit), that allow us to specify the structure of the returned object. Due to the fact, that many pages nowadays use AJAX requests to fill in data in the page, we may need to wait for some element in the page to appear before we start executing the scraping directives for given page. So part of the scraping unit is also an option for defining what to wait for and how long. The returned value of scraping routine is not a data object directly, but a promise. Finally, many times we find handy to use temporary variables for storing values, that we then re-use in scraping directives many times, or based on which we branch the scraping code. For performance reasons and for better code readability, we decided to make working with the temporary variables part of the scraping unit definitions.
 
 Our programs and browser extensions often times need to support data-scraping from several pages. Therefore we need some way how to organise all the per-site scraping units into scraping [documents](#scraping-document). The scraping documents are mapping between supported sites / domains to scraping units (that define what to do on given site / page).
 
-## Scraping instruction
+## Scraping directive
 
-Scraping instruction defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. It starts with either command or selector (that is shortcut for command selecting specified elements from document DOM). Then it may be followed with chained commands.
+Scraping directive defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. It starts with either command or selector (that is shortcut for command selecting specified elements from document DOM). Then it may be followed with chained commands.
 
 Selector is jQuery selector (i.e. a string) that specifies initial set of HTML elements, on which the subsequent commands will be executed. Plain selector starts with dollar sign `$`, we support also "decorated" selectors (starting with equal sign `=`, or tilde sign `~`) that are shortcuts for extra chained processing commands executed on initial result from selecting command. For more, see [selectors](#selectors).
 
 Each command has its name and can take zero to many (unspecified) number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested instructions. The nested instructions are then encoded as nested array in the instruction sequence.
 
-In order to ease reading of the scraping instructions, we include support for command chaining. Unless we state explicitly otherwise, all the commands are chain-able. If there exists result of previous commands in the chain, next command will take this result as its first argument, and may take more explicit arguments as needed.
+In order to ease reading of the scraping directives, we include support for command chaining. Unless we state explicitly otherwise, all the commands are chain-able. If there exists result of previous commands in the chain, next command will take this result as its first argument, and may take more explicit arguments as needed.
 
 Each command should work on single value. When it happens that explicit or implicit input argument is an array-like object, the operation will be performed on each item of the array individually  (i.e. all commands use implicit `forEach` loop).  Unless we state explicitly otherwise, all the commands support implicit `forEach` looping.
 
-Below is formal language definition of the scraping instruction:
+Below is formal language definition of the scraping directive:
 
-    scrap-instr = <instr>             // scraping instruction is single instruction
+    scrap-directive = <instr>         // scraping directive is single instruction
     
     instr = '[' ( <sel> | <cmd> ) [ ',' <chained-cmds> ] ']'
                                       // instruction is an array with (processed) selector / command,
