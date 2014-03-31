@@ -148,10 +148,9 @@ sets a value _value_ to item with key _key_. If the key does not exist, create n
 returns the value
 
 ## Array manipulation
-len, at, first, last 
-
-* `arr(raw array)`
-returns the given array. Used for quoting literals.
+`todo` splice
+* `arr(raw arg)`
+Converts jQuery object into array.
 
 * `at(array, index)`
 returns an element that is at the _index_-th place.
@@ -159,8 +158,12 @@ returns an element that is at the _index_-th place.
 * `at(array, indices)` 
 returns array of elements with given indices. **will need manual foreach after all.**
 
-* concat(array1,...)
+* `concat(array1,...)`
 takes unspecified number of arrays and merges them together.
+
+* `first(array)` returns the first item in array. A shortcut for `at(array,0)`.
+
+* `last(array)` returns the last element in array. A shortcut for `at(array, len(array)-1)`
 
 ### Aggregation functions
 
@@ -174,17 +177,29 @@ replace, join, split, trim, lower, upper, len, join, substr
 
 ## Arithmetics
 +,-,*,/
+These functions are quite intuitive. Let's use a shortcut "op" or all these operations.
+
+`op(a, b)` if _a_ and _b_ are scalars, return (a op b). If _a_ is an array and _b_ is a scalar, return an array where i-th place contains (_a_[i] op _b_). If both _a_ and _b_ are arrays, then return an array where i-th place contains (_a_[i] op _b_[i]).
 
 ## Conditions and condition-related commands
 
-### Comparisons (lt, le, gt, ge)
+### Comparisons (lt, le, gt, ge, eq, neq)
 Let's use the shortcut "cmp" for all those options. We have two variants.
 * `cmp(leftValue, rightValue)`
-* `cmp(selector, raw leftValue, raw rightValue)`
+* `cmp(selector, raw leftValueSelector, rightValue)` leftValueSelector is a string that starts with "$" - like a normal selector. `cmp` composes a _newSelector_ from _selector_ and _leftValueSelector_ and invokes 
+`cmp(newSelector, rightValue)`
+ 
+
 **Q: how am I supposed to denote that cmp takes raw 2nd and 3rd argument when getting 3 values while taking no raw arguments when taking 2 values? Posiible solution: everything is taken raw...**
 
 ### Existence tests
-empty, nempty
+empty, nempty, exists, nexists
+
+* `exists(arg)` is equivalent to `(arg !== undefined && arg !== null)`
+* `nexists(arg)` is a shortcut for `exists(arg)`
+
+* `empty(arg)` is equivalent to `('length' in Object.keys(arg) ? 0 === arg.length : 0 === Object.keys(arg))`
+* `nempty(arg)` is a shortcut for `!empty(arg)`
 
 
 ### Logical operators (and, or, all, any)
@@ -198,15 +213,17 @@ Let's use the shortcut "op" for all those commands.
 Explanation: conditions are raw because there may be an argument that is passed to the operation (the selector, that is used when conditions take three arguments) and it has to be redistributed among them.
 
 
-### filter
-* `filter(foreachable expression, raw condition)`. Notice that the filter function needs to take the expression
+### Code branching
+* `if(condition, raw if-body)`
+* `if(condition, raw if-body, raw else-body)`
 
-### Branching
-* `if(condition, if-body)`
-* `if(condition, if-body, else-body)`
+Note: the if-body and else-body need to be raw, because based on the condition only onw of these arguments will be evaluated.
 
 **this may require NOOP command -> what if I want to do several things in the if-body?**
 
+### Filtering
+* `filter(foreachable obj, raw condition)`. The _obj_ needs to be passed as the first argument for _condition_, hence the _condition_ must be raw.
+* `indices(foreachable obj, raw condition)` Very similar to `filter`, only it returns arrays of indices of items that passed the criterion rather then an array of items.
 
 ## Unsorted
 ### apply and call
@@ -216,5 +233,6 @@ similar to the native javascript method `apply`. Executes a method `method` on a
 * `call(object, method)
 is a shortcut for `apply(object, method, [])`
 
-### prop(object, property)
-* len is a convenience shortcut for prop(object, 'length')
+### Accessing object properties
+* `prop(object, property)`
+* `len(object))` is a convenience shortcut for `prop(object, 'length')`
