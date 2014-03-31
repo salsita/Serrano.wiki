@@ -95,9 +95,9 @@ When the commands are evaluated to `true` (corresponding JavaScript tests):
 
 #### Compound conditions
 
-You can combine any number of existence conditions and comparison tests using `!and`, `!or`, `!any` or `!all` operators. The `!and` and `!or` operators are `<cmd>` commands with two `<arg1>` arguments.  The `!any` and `!all` take any number of `<arg1>` parameters.
+You can combine any number of existence conditions and comparison tests using `!and`, `!or`, `!any` or `!all` operators. Commands `!and` and `!all` are interchangeable, and so are `!or` and `!any`. All of them take any number of `<arg1>` parameters.
 
-Operator `!and` has the same behavior as Javascript `&&` operator, `!or` is equivalent to `||`. Operator `!any` on *arg1*, *arg2*, ..., *argN* returns the same value as corresponding JavaScript `(arg1 || arg2 || ... || argN)` would, while operator `!all` returns the same as `(arg1 && arg2 && ... && argN)` JavaScript test would  return.
+Operator `!and` (`!all`) has the same behavior as Javascript `&&` operator, `!or` (`!any`) is equivalent to `||`. Operator `!or` (`!any`) on *arg1*, *arg2*, ..., *argN* returns the same value as corresponding JavaScript `(arg1 || arg2 || ... || argN)` would, while operator `!and` (`!all`) returns the same as `(arg1 && arg2 && ... && argN)` JavaScript test would  return.
 
 **Examples:**
 
