@@ -146,10 +146,13 @@ returns an item or an array of items that correspond to the keys.
 * `setVal(value, key)`
 sets a value _value_ to item with key _key_. If the key does not exist, create new key.
 returns the value
-** Question: notice, I passed it raw. May require further diskussion w Roman. Motivation:how do I set a value to an array, or an int???**
 
 ## Array manipulation
 len, at, first, last 
+
+* `arr(raw array)`
+returns the given array. Used for quoting literals.
+
 * `at(array, index)`
 returns an element that is at the _index_-th place.
 
