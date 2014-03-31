@@ -143,7 +143,7 @@ this function notation means that function _bar_ takes an unlimined number of ar
 *  `getVal(forEachable keys)`
 returns an item or an array of items that correspond to the keys.
 
-* `setVal(key, raw value)`
+* `setVal(value, key)`
 sets a value _value_ to item with key _key_. If the key does not exist, create new key.
 returns the value
 ** Question: notice, I passed it raw. May require further diskussion w Roman. Motivation:how do I set a value to an array, or an int???**
