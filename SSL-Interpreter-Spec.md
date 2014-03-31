@@ -174,13 +174,15 @@ replace, join, split, trim, lower, upper, len, join, substr
 
 ## Conditions and condition-related commands
 
-### Conditions(lt, le, gt, ge)
+### Comparisons (lt, le, gt, ge)
 Let's use the shortcut "cmp" for all those options. We have two variants.
-* `cmp(raw leftValue, raw rightValue)`
+* `cmp(leftValue, rightValue)`
 * `cmp(selector, raw leftValue, raw rightValue)`
+**Q: how am I supposed to denote that cmp takes raw 2nd and 3rd argument when getting 3 values while taking no raw arguments when taking 2 values? Posiible solution: everything is taken raw...**
 
 ### Existence tests
 empty, nempty
+
 
 ### Logical operators (and, or, all, any)
 Functions (mathematically speaking, logical operators) `and` and `all` are the same and we have two names for them just for programmer convenience.
