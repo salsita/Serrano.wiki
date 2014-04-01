@@ -329,6 +329,35 @@ Command `!avg` reduces numeric array-like object into single numeric scalar repr
     [ "!setVal", [ "!avg", [ "!getVal", "data" ] ], "avg" ]                       // storing the average
     [ [ "!getVal", "data" ], [ "!filter", [ "!gt", [ "!getVal", "avg" ] ] ] ]     // [ 5, 3, 7 ]
 
+#### Special commands
+
+In this section we describe commands that do not fit into any other category. So far, we make use only of one such command: `!noop`.
+
+Without this special command, each (nested) instruction could be thought of as sequence of (nested) function calls, e.g.:
+
+    result = fn1(arg1, arg2, fn2(arg3, fn3(arg4, arg5)), arg6, fn4(arg7), arg8)
+
+or, when written in chained form as:
+
+    result = fn(arg1, arg2).method1(arg3).method2(arg4, arg5).method3().method4(arg6)
+
+I.e. without `!noop` the instruction chain was basically single (compound / nested) command.  After some discussion we found that it might be handy to support more independent commands (instruction subchains) as part of the scraping instruction.  For this purpose, we introduce the `!noop` command, that serves as a comma separating independent sub-instructions.  The `!noop` command instructs the interpreter to forget any resulting value it has on its stack and start interpreting next command as if it were the first command in the instruction chain.  The result value of such instruction (i.e. instruction where the `!noop` command is used) is the result of the *last* sub-instruction.  The `!noop` command itself doesn't return anything  (i.e. returns `undefined`), so it should always be followed with some command.
+
+**Example:**
+
+    [
+      [ "!setVal", "flag", false ],
+      "!noop",
+      [ "!if", [ "!lt", 0, 1 ], [ [ "!setVal", "flag", true ], "!noop", [ "$.myClass" ] ], "test failed" ]
+    ]
+
+is scraping instruction (using `!noop` command twice) that could be rewritten as the following code in JavaScript:
+
+    var flag = false,
+        result = (0 < 1) ? (flag = true, jQuery('.myClass')) : "test failed";
+
+The resulting value is either `jQuery('.myClass')` or string `test failed`, depending on the result of the condition (well, in this case the result of the condition is `true`, so the result will be the `jQuery(...)` call).
+
 #### For more convenience
 
 In the sections above we already listed several commands (`!any`, `!all`, `!call`, `!len`, `!first`, `!last`, `!avg`) that we added for shorter syntax and more convenient usage of the scraping language. In this section we add a few more commands, the functionality of which would be accessible using `!call` or `!apply` commands on `Array` or `String` underlaying objects. But since we expect the usage of the commands defined here rather frequent, we make them (explicit) part of the language.
@@ -336,6 +365,8 @@ In the sections above we already listed several commands (`!any`, `!all`, `!call
 There is also one important difference between the convenience form and its `!apply` equivalent you should be aware of: while you can provide only array of literals (non-interpreted values) to `!apply`, you can provide `<arg1>` values to their convenience equivalents, which gives them a little more power (you can "calculate" the passed arguments).
 
 Command `!concat` takes any number of array-like objects and turn them into single array holding all the argument arrays merged together. Example: `[ "!concat", [ "~.group1" ], [ "~.group2" ], [ "~.group3" ] ]`.
+
+Command `!union` has very similar behavior to `!concat`, the only difference is that it removes duplicate items in the resulting array.
 
 Command `!splice` removes items from an array `arr`. The underlaying JavaScript `splice` modifies the array in place and returns the removed items.  This is something we do ***not*** do.  We return the modified array instead. The `!splice` command takes two numerical arguments: `index`, and `howmany`. Negative `index` value means the index is calculated from the end of the array backwards (with `-1` for the last item). `[ "!splice", arr, index, howmany ]` returns the array `arr` after JavaScript code `arr.splice(index, howmany)` is executed.
 
