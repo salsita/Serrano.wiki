@@ -120,6 +120,9 @@ _The JSON file is valid, but some expressions are not._
 I.e. invalid argument has been passed to a command or the number of parameters is invalid.
 Then skip the scraping instruction, leave a console log and process the next one.
 
+4. TypeError
+_JSON contains not expected type._
+Object instead of an array, integer instead of command name,...
 4. RuntimeError
 _The error occured in the function while processing._
 Function throws this error containing an error message. Interpreter goes on with the next instruction.
