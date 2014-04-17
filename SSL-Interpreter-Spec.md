@@ -56,7 +56,7 @@ Is implemented as an object and has the following structure:
         'functionName' : {
              'argumentCount': '1-3,5',
              'forEachable': true,
-             'raw': [2],
+             'rawArguments': [2],
              'code': function(){
              // this is the function code
              }
@@ -73,6 +73,7 @@ Function signature consists of 3 properties:
 * argumentCount (default "1-")
 * forEachable (default True)
 * rawArguments (default [])
+* returnsValue (default true)
 
 Parameter _argumentCount_ denotes a number of arguments a function takes. In the same format we denote to the printer numbers of pages to be printed e.g. "1,3,5-7,9,15-". This is very useful when the compiler performs syntactic analysis so that it instantly knowns whether the function has been called correctly.
 
