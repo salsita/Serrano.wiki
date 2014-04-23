@@ -12,62 +12,70 @@ Our programs and browser extensions often times need to support data-scraping fr
 
 ## Scraping directive
 
-Scraping directive defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. It starts with either command or selector (that is shortcut for command selecting specified elements from document DOM). Then it may be followed with chained commands.
+Scraping directive defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. It it either single command or selector (that is shortcut for command selecting specified elements from document DOM), or it is a sequence of more commands, selectors (we call this sequence an instruction then).
 
 Selector is jQuery selector (i.e. a string) that specifies initial set of HTML elements, on which the subsequent commands will be executed. Plain selector starts with dollar sign `$`, we support also "decorated" selectors (starting with equal sign `=`, or tilde sign `~`) that are shortcuts for extra chained processing commands executed on initial result from selecting command. For more, see [selectors](#selectors).
 
-Each command has its name and can take zero to many (unspecified) number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested instructions. The nested instructions are then encoded as nested array in the instruction sequence.
+Each command has its name and can take zero to many (unspecified) number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested commands or instructions. The nested commands or instructions are then encoded as nested arrays.
 
-In order to ease reading of the scraping directives, we include support for command chaining. Unless we state explicitly otherwise, all the commands are chain-able. If there exists result of previous commands in the chain, next command will take this result as its first argument, and may take more explicit arguments as needed.
+In order to ease reading of the scraping directives, we include support for command chaining into instructions. Unless we state explicitly otherwise, all the commands are chain-able. If there exists result of previous commands in the chain, next command will take this result as its first argument, and may take more explicit arguments as needed.
 
 Each command should work on single value. When it happens that explicit or implicit input argument is an array-like object, the operation will be performed on each item of the array individually  (i.e. all commands use implicit `forEach` loop).  Unless we state explicitly otherwise, all the commands support implicit `forEach` looping.
 
 Below is formal language definition of the scraping directive:
 
-    scrap-directive = <instr>         // scraping directive is single instruction
+    scrap-directive = <sel> | <cmd> | <instr>
+                                     // scraping directive is single selector or command or instruction
     
-    instr = '[' ( <sel> | <cmd> ) [ ',' <chained-cmds> ] ']'
-                                      // instruction is an array with (processed) selector / command,
-                                      //   optionally followed with chained commands
+    instr = '[' ( <sel> | <cmd> ) [ ',' <chained> ] ']'
+                                     // instruction is an array with (processed) selector / command,
+                                     //   optionally followed with chained selectors / commands
     
-    sel = ('$'|'~'|'=') + string      // selector is a jQuery selector string
-    
-    cmd = <cmd-name> | ('[' <cmd-name> [ ',' <args> ] ']')
-                                      // command is either represented with its name only, or it is
-                                      //   an array with command name, optionally followed with arguments
-    
-    cmd-name = '!' + string           // command name is a plain JavaScript string (that starts
-                                      //   with exclamation mark), used in command lookup table
-    
-    args = <arg1> [ ',' <args> ]      // any number of command arguments, separated with commas
+    sel = '[' <sel-name> ']'         // selector is single-item array with selector name
 
-    arg1 = (                          // supported types of command argument are:
-             string |                 //   plain string,
-             number |                 //   integer or float,
-             object |                 //   nested object (useful for "options" parameters),
-             array  |                 //   nested array (the interpreter must know that the array argument
-                                      //     should not be treated as <instr> type (i.e. evaluated))
-             <instr>                  //   result of nested instruction chain (nested array, in fact)
+    sel-name = ( '$' | '~' | '=' ) + string   // selector name is decorated jQuery selector string
+    
+    cmd = '[' <cmd-name> [ ',' <args> ] ']'   // command is an array with command name,
+                                              // optionally followed with arguments
+    
+    cmd-name = '!' + string          // command name is a plain JavaScript string (that starts
+                                     //   with exclamation mark), used in command lookup table
+    
+    args = <arg1> [ ',' <args> ]     // any number of command arguments, separated with commas
+
+    arg1 = (                         // supported types of command argument are:
+             string |                //   plain string,
+             number |                //   integer or float,
+             object |                //   nested object (useful for "options" parameters),
+             array  |                //   nested array (the interpreter must know that the array argument
+                                     //     should not be treated as <cmd> or <instr> types (i.e. evaluated))
+             <sel>  |                //   result of nested sub-selector (nested array, in fact)
+             <cmd>  |                //   result of nested command (nested array)
+             <instr>                 //   result of nested instruction chain (also nested array)
            )
     
-    chained-cmds = <cmd> [ ',' <chained-cmds> ]
-                                      // chained commands are any number of comma separated <cmd> commands
+    chained = ( <sel> | <cmd> ) [ ',' <chained> ]
+                                     // chained items are any number of comma separated selectors or commands
 
 ### Selectors
 
-Whenever first item of the `<instr>` array (main or nested) is a plain string, it can be either command name or selector. If it starts with dollar sign `$`, equal sign `=`, or tilde sign `~`, it is treated as jQuery selector string.
+Selectors are special types of commands that don't have any arguments. Selector names start with either of the following: dollar sign `$`, equal sign `=`, or tilde sign `~`; the reminder of the string is treated as jQuery selector string.
 
 In case it starts with dollar sign `$`, it is plain selector, that is used for collecting all elements from DOM that match that selector.  I.e. `$<sel>` is evaluated as request for selecting all the elements with that `<sel>` jQuery selector.  E.g. `$.myClass` will collect elements with `myClass` class.
 
-For convenience we added two jQuery selector decorators (`=` and `~`) that allow short syntax fox commonly used (selector, command, ...) groups. Please refer to the [commands](#supported-commands) section for better understanding of the groups.
+For convenience we added two jQuery selector decorators (`=` and `~`) that allow short syntax fox commonly used (selector, command) instructions.
 
 #### Decorator `=`
 
-Selector that starts with equal sign, i.e. the instruction looks like this: `[ "=selector", ... ]`, is treated as: `[ "$selector", [ "!call", "text" ], ... ]`. That is selecting the specified element and invoking `text()` method on the jQuery result.
+Selector that starts with equal sign, i.e. `[ "=selector" ]`, is treated as: `[ [ "$selector" ], [ "!call", "text" ] ]`. That is selecting the specified element and invoking `text()` method on the jQuery result.
 
 #### Decorator `~`
 
-Selector that starts with tilde sign, i.e. the instruction looks like this: `[ "~selector", ... ]`, is treated as: `[ "$selector", "!arr", ... ]`. That is converting the jQuery return object into true `array` object.
+Selector that starts with tilde sign, i.e.  `[ "~selector" ]`, is treated as: `[ [ "$selector" ], [ "!arr" ] ]`. That is converting the jQuery return object into true `array` object.
+
+#### Selector augmentation
+
+Selectors are also chain-able, in the way that the subsequent selectors filter down previous selections, i.e. augment the overall selector. Previous selectors must be plain selectors (i.e. starting with `$`), once you use any decorator, further sub-selector won't work.  E.g. `[ [ "$.myClass" ], [ <cmd1> ], [ <cmd2> ], [ "$li" ], ... ]` will first select all items matching first selector, then process them with commands `cmd1` and `cmd2` and then, on the resulting jQuery set, it will select `<li>` tags (that can be processed further). This also may be handy when filtering some entities based on their individual properties that are accessible by applying some sub-selector.
 
 ### Conditions
 
@@ -102,30 +110,19 @@ Operator `!and` (`!all`) has the same behavior as Javascript `&&` operator, `!or
 **Examples:**
 
     [ "!nempty", [ "$.myClass" ] ]   // checks if there is some element with `myClass` class
-    [ "$.myClass", "!nempty" ]       // equivalent
+    [ "$.myClass", [ "!nempty" ] ]       // equivalent
     
     [ "!lt", 0, 1 ]                  // (0 < 1) test
 
     [ "!and", [ "!lt", 0, 1 ], [ "!gt", 3, 2 ] ]   // ((0 < 1) && (3 > 2))
-    [ "!or", [ "$.myClass", "!nempty" ], [ "!neq", "hello", "world" ] ]
+    [ "!or", [ [ "$.myClass" ], [ "!nempty" ] ], [ "!neq", "hello", "world" ] ]
     
     [ "!any", [ "!lt", 1, 0 ], [ "!lt", 2, 1 ], [ "!lt", 3, 4 ] ]
     [ "!all", [ "!lt", 1, 0 ], [ "!lt", 2, 1 ], [ "!lt", 3, 4 ] ]
 
-#### Selector augmenting optional argument
-
-When filtering some complex objects based on values of their properties, it can be handy if you can select (and filter) the whole objects, while the conditions would be executed on their properties, rather than on the objects themselves. E.g. imagine you have some list of people, listing their names, ages, and addresses, and you want to filter people over age of 30 living in Prague. While this is possible with `!setVal`, `!getVal` `!indices`, and `!at` commands, it is clumsy and hard to read.
-
-We decided to introduce one extra ***optional second*** argument to all (basic) conditions (i.e. to existence tests and comparisons). First argument is always the (possibly array-like) object on which we run the condition.  This second argument, if provided, is of `string` type and represents plain selector string (i.e. it must start with `$`), that is first applied on the tested object / item.  If this optional second argument is provided, all the remaining arguments are of course shifted one position to the right.
-
-**Examples:**
-
-    [ "~.person", [ "!filter", [ "!and", [ "!ge", "$.age", 30 ], [ "!eq", "$.address .city", "Prague" ] ] ] ]
-    // in the resulting array we get people over age of 30 living in Prague
-
 ### Supported commands
 
-Whenever first item of the `<instr>` array (main or nested) is a plain string, it can be either command name or selector. If it starts with exclamation mark, it is treated as function invocation.
+Whenever first item of the evaluated array (main or nested) is a plain string, it can be either command name or selector. If it starts with exclamation mark, it is treated as function invocation.
 
 As mentioned above, all commands are chain-able, if not explicitly stated otherwise. That means that if the command takes *n* arguments (and it is ***not*** the first command of the instruction), then the first one may be supplied in form of return value of previous command(s). If that's the case, then the number of arguments that follow the command name is reduced to *n-1*.
 
@@ -141,16 +138,16 @@ Command `!getVal` returns value previously stored with `!setVal`. Command `!getV
 
 **Examples:**
 
-    [ "!setVal", 0, "zero" ]      // instruction with single command that stores value 0 under name "zero",
-                                  //   the returned value of this command is 0,
-                                  //   there can be chained command using this returned value further
+    [ "!setVal", 0, "zero" ]       // single command that stores value 0 under name "zero",
+                                   //   the returned value of this command is 0,
+                                   //   there can be chained command using this returned value further
     
-    [ ..., "!setVal", "val" ]     // setVal is now not the first command in the chain, so it stores the result
-                                  //   of previous command chain under name "val";
-                                  //   again, this command may be followed with another chained command
+    [ ..., [ "!setVal", "val" ] ]  // instruction that calculates some value and then invoking
+                                   //   setVal command to store it under name "val";
+                                   //   again, this command may be followed with another chained command
     
-    [ "!getVal", "val", ... ]     // instruction starting with command getting the value of previously stored
-                                  //   variable "val", possibly followed with another chained command
+    [ [ "!getVal", "val" ], ... ]  // instruction starting with command getting the value of previously stored
+                                   //   variable "val", possibly followed with another chained command
 
 #### Converting objects into true array
 
@@ -162,22 +159,33 @@ To sum up: when used on jQuery return object, or any other array-like object, th
 
 **Examples:**
 
-    [ "$li .age", "!arr", ... ]    // converts jQuery return object into true array object
-    [ "~li .age", ... ]            // selector decorator for the same
+    [ [ "$li .age" ], "!arr", ... ]    // converts jQuery return object into true array object
+    [ [ "~li .age" ], ... ]            // selector decorator for the same
     
-    [ "!arr", 1 ]                  // returns array [ 1 ]
+    [ "!arr", 1 ]                      // returns array [ 1 ]
 
 #### Accessing object properties
 
-Command `!prop` is used for accessing object property of given name. The command takes two arguments: first one defines on which (set of) object(s) we'll be selecting the property from; second argument is of plain `string` type and defines the property name. If requested property doesn't exist, the returned value is `undefined`.
+Note: for commands defined in this section, the automatic `forEach` loop rule does ***not*** apply, this commands control on their own differences between simple types and array-like types.
+
+Command `!prop` is used for accessing object property of given name. The command takes two arguments: first one defines on which (set of) object(s) we'll be selecting the property from; second argument is of plain `string` type and defines the property name. The evaluation logic is as follows:
+
+1. If provided object has specified property, the value of that property (of the passed object) is returned.
+2. If not, and the passed object is array-like, the property lookup will take place on the array items.
+3. `undefined` is returned when the property doesn't exist on examined object.
+
+Sometimes it can happen that the property we want to access on array-like object exists on the main object as well as on all its elements (e.g. the `length` property on array of strings). In case we prefer inspecting the property on inner elements, it is sufficient to pass one more ***truthy*** extra argument. This extra argument changes the invocation rule of the `!prop` command so that it skips checking of the property on the passed object and starts iterating it right away.
 
 **Examples:**
 
-    [ "!prop", [ "$.myClass" ], "innerHTML" ]   // instruction with single command extracting "innerHTML" property
+    [ "!prop", [ "$.myClass" ], "innerHTML" ]   // command extracting "innerHTML" property
                                                 //   from all objects with "myClass" class
-    [ "$.myClass", [ "!prop", "innerHTML" ] ]   // same
+    [ [ "$.myClass" ], [ "!prop", "innerHTML" ] ]      // ... the same
     
     [ ..., [ "!prop", "innerHTML" ], ... ]      // chained variant
+
+    [ [ "~names" ], [ "!prop", "length", "inner" ] ]   // collecting the lengths of the names, i.e.
+                                                       //   NOT asking for number of collected names
 
 #### Invoking object methods
 
@@ -198,7 +206,7 @@ Sometimes it can happen that the method we want to invoke on array-like object e
 **Examples:**
 
     [ "!call", [ "$.myClass" ], "toString" ]    // invoking toString() on jQuery result object
-    [ "$.myClass", [ "!call", "toString" ] ]    // same
+    [ [ "$.myClass" ], [ "!call", "toString" ] ]    // ... the same
     
     [ "!call", [ "$.myClass" ], "toString", "inner" ]
                                                 // invoking toString on all elements in jQuery result object
@@ -216,11 +224,12 @@ For code branching we use `!if` command, that has two or three arguments. The fi
 
 **Examples:**
 
-    [ "!if", [ "$.myClass", "!exists" ], "The item exists!" ]    // returns the string if the item exists,
-                                                                 //   the result is `undefined` otherwise
+    [ "!if", [ [ "$.myClass" ], [ "!exists" ] ], "The item exists!" ]
+                             // returns the string if the item exists,
+                             //   the result is `undefined` otherwise
     
-    [ "!if", [ "$.myClass", "!exists" ], "The item exists!", "Oh no, it does not exist." ]
-                                                                 // returns one of the two strings
+    [ "!if", [ [ "$.myClass" ], [ "!exists" ] ], "The item exists!", "Oh no, it does not exist." ]
+                             // returns one of the two strings
 
 #### Filtering
 
@@ -231,7 +240,7 @@ By ***partial*** condition we mean that all the elementary conditions (existence
 **Examples:**
 
     [ "!filter", [ "~li .age" ], [ "!ge", 18 ] ]    // will pass only items with age set to 18 and more
-    [ "~li .age", [ "!filter", [ "!ge", 18 ] ] ]    // same, just different syntax
+    [ [ "~li .age" ], [ "!filter", [ "!ge", 18 ] ] ]     // ... the same, just different syntax
 
 More complex filtering can be done using advanced condition technique leveraging optional second sub-selector string. However, this still may not be sufficient in cases where you want to filter items based on some totally unrelated criterion. For that purpose we introduce one more command that will help in these (hopefully rare) cases: `!indices`. It has the same signature as the `!filter` command, but this time, it does not return array of items that pass the filtering criterion, but instead it returns array of ***indices*** of the items that passed the criterion. This array, when used as argument to `!at` command, can select items from ***different*** array, but from the same indices.
 
@@ -242,6 +251,10 @@ What it is good for? Imagine you have list of (name/age) pairs on your page. The
     [ "!at", [ "!getVal", "names" ], [ "!indices", [ "!getVal", "ages" ], [ "!ge", 18 ] ] ]
                     // see the text above for explanation of this example ...
 
+Assuming the `names` and `ages` are selectable properties of some common entity (e.g. persons), we can use also augmenting the selectors to achieve the same:
+
+    [ [ "$.persons" ], [ "!filter", [ [ "$.age" ], [ "!ge", 18 ] ] ], [ "$.name" ] ]
+
 #### Array reduction
 
 Often times we don't want to know each individual item of the resulting array, but the number of items in the array. Command `!len` is convenience shortcut for `... [ "!prop", "length" ]`.
@@ -249,16 +262,16 @@ Often times we don't want to know each individual item of the resulting array, b
 **Examples:**
 
     [ "!len", [ "~li .name" ] ]   // returns number of <li> items with "name" class found
-    [ "~li .name", "!len" ]       // ... same
+    [ [ "~li .name" ], [ "!len" ] ]       // ... the same
 
 Sometimes we are interested only in certain item(s) from the returned array. If we know the index (indices) of the item(s) (or we are able to calculate it), we can use the `!at` command that is equivalent to `[]` array operator in JavaScript with the difference that we support negative indices. Positive indices (starting with 0 for the first item) count the items from the beginning of the array, while negative count them backwards from the end of the array (starting with -1 for the last item). If the argument is single numeric value, the item (value) at provided index is returned, if the argument is array, the returned value is also array with items picked from provided indices.
 
 **Examples:**
 
-    [ "!at", [ "~li .name" ],  1 ]    // the second item from the array returned by the selector
-    [ "~li .name", [ "!at", -2 ] ]    // last but one item from the returned array
+    [ "!at", [ "~li .name" ],  1 ]        // the second item from the array returned by the selector
+    [ [ "~li .name" ], [ "!at", -2 ] ]    // last but one item from the returned array
     
-    [ "!at", [ "~li .name" ], [ "~li .age", [ "!indices", [ "!ge", 18 ] ] ] ]
+    [ "!at", [ "~li .name" ], [ [ "~li .age" ], [ "!indices", [ "!ge", 18 ] ] ] ]
                                       // return array of names whose indices are taken from different array
                                       //   using !indices command
 
@@ -309,8 +322,8 @@ Command `!sum` reduces numeric array-like object into single numeric scalar. It 
 
     // assume "data" holds array [ 1, -1, 2, 5, 3, 7 ]
     
-    [ "!sum", [ "!getVal", "data" ] ]    // 17
-    [ [ "!getVal", "data" ], "!sum" ]    // same, just different syntax
+    [ "!sum", [ "!getVal", "data" ] ]        // 17
+    [ [ "!getVal", "data" ], [ "!sum" ] ]    // same, just different syntax
     
     // used for calculating average
     
@@ -347,8 +360,8 @@ I.e. without `!noop` the instruction chain was basically single (compound / nest
 
     [
       [ "!setVal", "flag", false ],
-      "!noop",
-      [ "!if", [ "!lt", 0, 1 ], [ [ "!setVal", "flag", true ], "!noop", [ "$.myClass" ] ], "test failed" ]
+      [ "!noop" ],
+      [ "!if", [ "!lt", 0, 1 ], [ [ "!setVal", "flag", true ], [ "!noop" ], [ "$.myClass" ] ], "test failed" ]
     ]
 
 is scraping instruction (using `!noop` command twice) that could be rewritten as the following code in JavaScript:
