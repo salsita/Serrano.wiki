@@ -12,50 +12,60 @@ Our programs and browser extensions often times need to support data-scraping fr
 
 ## Scraping directive
 
-Scraping directive defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. It it either single command or selector (that is shortcut for command selecting specified elements from document DOM), or it is a sequence of more commands, selectors (we call this sequence an instruction then).
+Scraping directive defines what sequence of operations needs to be performed in order to get the resulting output value. The sequence is encoded as an array. It is either single command or selector (that is shortcut for command selecting specified elements from document DOM), or it is a sequence of more commands, selectors (we call this sequence an instruction then).
 
 Selector is jQuery selector (i.e. a string) that specifies initial set of HTML elements, on which the subsequent commands will be executed. Plain selector starts with dollar sign `$`, we support also "decorated" selectors (starting with equal sign `=`, or tilde sign `~`) that are shortcuts for extra chained processing commands executed on initial result from selecting command. For more, see [selectors](#selectors).
 
-Each command has its name and can take zero to many (unspecified) number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested commands or instructions. The nested commands or instructions are then encoded as nested arrays.
+Each command has its name (a string that starts with exclamation mark `!`) and can take zero to many (unspecified) number of arguments. The number, type, syntax and semantic of the arguments is left to be specified individually for each command. Among the arguments, we want to support results of nested commands, selectors, or instructions. The nested elements are then encoded as nested arrays.
 
-In order to ease reading of the scraping directives, we include support for command chaining into instructions. Unless we state explicitly otherwise, all the commands are chain-able. If there exists result of previous commands in the chain, next command will take this result as its first argument, and may take more explicit arguments as needed.
+In order to ease reading of the scraping directives, we include support for command and selector chaining into instructions. If the name of command or selector is prefixed with "greater than" sign `>`, it means that the interpreter will pass the return value of previous command / selector as the first parameter to this command / selector.  If there is no such returned value available, `undefined` will be passed as this implicit / chained argument. Selectors and commands may (and typically will) have more arguments, they then follow the selector / command name (regardless of the fact if we use implicit argument or not).
 
 Each command should work on single value. When it happens that explicit or implicit input argument is an array-like object, the operation will be performed on each item of the array individually  (i.e. all commands use implicit `forEach` loop).  Unless we state explicitly otherwise, all the commands support implicit `forEach` looping.
 
 Below is formal language definition of the scraping directive:
 
+    // scraping directive is single selector or command or instruction
     scrap-directive = <sel> | <cmd> | <instr>
-                                     // scraping directive is single selector or command or instruction
-    
+                                     
+    // instruction is an array with (processed) selector / command,
+    //   optionally followed with chained selectors / commands
     instr = '[' ( <sel> | <cmd> ) [ ',' <chained> ] ']'
-                                     // instruction is an array with (processed) selector / command,
-                                     //   optionally followed with chained selectors / commands
     
-    sel = '[' <sel-name> ']'         // selector is single-item array with selector name
+    // selector is single-item array with selector name
+    sel = '[' <sel-name> ']'
 
-    sel-name = ( '$' | '~' | '=' ) + string   // selector name is decorated jQuery selector string
-    
-    cmd = '[' <cmd-name> [ ',' <args> ] ']'   // command is an array with command name,
-                                              // optionally followed with arguments
-    
-    cmd-name = '!' + string          // command name is a plain JavaScript string (that starts
-                                     //   with exclamation mark), used in command lookup table
-    
-    args = <arg1> [ ',' <args> ]     // any number of command arguments, separated with commas
+    // selector name is decorated jQuery selector string,
+    //   optionally prefixed with '>' sign for argument chaining
+    sel-name = ( '' | '>' ) + ( '$' | '~' | '=' ) + string   
 
-    arg1 = (                         // supported types of command argument are:
-             string |                //   plain string,
-             number |                //   integer or float,
-             object |                //   nested object (useful for "options" parameters),
-             array  |                //   nested array (the interpreter must know that the array argument
-                                     //     should not be treated as <cmd> or <instr> types (i.e. evaluated))
-             <sel>  |                //   result of nested sub-selector (nested array, in fact)
-             <cmd>  |                //   result of nested command (nested array)
-             <instr>                 //   result of nested instruction chain (also nested array)
+    // command is an array with command name,
+    //   optionally followed with arguments
+    cmd = '[' <cmd-name> [ ',' <args> ] ']'
+    
+    // command name is a plain JavaScript string (that starts
+    //   with exclamation mark), used in command lookup table,
+    //   it can also be prefixed with '>' sign for argument chaining
+    cmd-name = ( '' | '>' ) + '!' + string
+
+    // any number of command arguments, separated with commas
+    args = <arg1> [ ',' <args> ]
+
+    arg1 = (            // supported types of command argument are:
+             string |   //   plain string,
+             number |   //   integer or float,
+             object |   //   nested object (e.g. "options" parameters),
+             array  |   //   nested array (the interpreter must know
+                        //     that the array argument should not be
+                        //     treated as <cmd>, <sel>, or <instr>
+                        //     types, i.e. evaluated)
+             <sel>  |   //   nested selector (nested array, in fact)
+             <cmd>  |   //   nested command (nested array)
+             <instr>    //   nested instruction chain (also nested array)
            )
-    
+
+    // chained items are any number of comma separated selectors or commands
     chained = ( <sel> | <cmd> ) [ ',' <chained> ]
-                                     // chained items are any number of comma separated selectors or commands
+
 
 ### Selectors
 
