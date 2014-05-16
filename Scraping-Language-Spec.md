@@ -99,7 +99,7 @@ Existence tests are: `!exists`, `!nexists`, `!empty`, `!nempty`. All of them tak
 
 Test `!exists` returns `true` iff equivalent `(arg !== undefined && arg !== null)` JavaScript test returns `true`. Command `!nexists` is the negation of the `!exists` condition. Note that we work with jQuery selectors here, so until you select specific item from the array jQuery returns, you'll probably need to use `!nempty` test for checking if jQuery found the desired item or not.
 
-Test `!empty` returns `true` iff equivalent `('length' in Object.keys(arg) ? 0 === arg.length : 0 === Object.keys(arg))` JavaScript test returns `true`. Condition `!nempty` is the negation of the `!empty` condition.
+Test `!empty` returns `true` iff equivalent `('object' === typeof(arg)) && (('length' in arg) ? (0 === arg.length) : (0 === Object.keys(arg).length))` JavaScript test returns `true`. Condition `!nempty` is the negation of the `!empty` condition.
 
 #### Comparisons
 
