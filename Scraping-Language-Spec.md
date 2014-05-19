@@ -352,7 +352,7 @@ If both the arguments are plain numbers, the result is also number, representing
     // scalars
     
     [ "!+", 3, 5 ]     // 8
-    [ "!-", 3, 5 ]     // -3
+    [ "!-", 3, 5 ]     // -2
     [ "!*", 3, 5 ]     // 15
     [ "!/", 3, 5 ]     // 0.6
     
@@ -439,9 +439,81 @@ Command `!substr` extracts substring from provided string `str`. It takes (numer
 
 Command `!replace` searches a string `str` for a specified string value `searchval`, and returns a new string where the specified values are replaced with provided `newval` string values. `[ "!replace", str, searchval, newval ]` is equivalent to `[ "!apply", str, "replace", [ searchval, newval ] ]`.
 
+
 ## Scraping unit
 
-`TODO`
+Now, when the scraping directive is well defined, we want to group multiple scraping directives into higher-level units, that define what to scrape on given examined page, and return structured JavaScript object back to invoking code.
+
+Many pages today use AJAX requests to fill in data in the page, we may need to wait for some element in the page to appear before we start executing the scraping directives for given page. So part of the scraping unit is also an option for defining what to wait for and how long. This asynchronous aspect of the page processing implies that the returned value of scraping routine is not data object directly, but a promise.
+
+When we are ready to scrape the page, it is often necessary to perform some actions on the page (fill in some text fields, click some buttons, ...) to manipulate the page to show the data we are interested in. For this purpose, we have optional Actions part of the scraping unit, that allows performing these actions. Since we use jQuery in scraping directives already, it is sufficient to use scraping directives (selector + invoking method on jQuery result) to perform the actions. So the Actions part of the unit is not about new semantics, but rather about execution order.
+
+By invoking `!setVal` and `!getVal` commands, one can set and get temporary variables from scraping directives as needed. Sometimes we know list of variables (and their respective definitions) that we'll be referencing form "main" scraping directives in advance, and can describe them in dedicated Temp section of the scraping unit. Again, this is not about new semantics (we use scraping directives as usual), it is merely about execution order.
+
+In the end, we'd like to return result. If it is single value, we may want to return it directly, otherwise we want to return object with specified properties holding references to scraping results.
+
+To wrap up:
+1. the return value of processing the scraping unit is a promise
+2. the execution order is: `waitFor`, `actions`, `temp`, `result`
+3. the only mandatory section is the `result` section
+
+Below is formal language definition of the scraping unit:
+
+    // scraping unit is a structured object with 3 optional and 1 required properties:
+    scrap-unit = {
+      
+      // OPTIONAL, how long (`millis`) to wait for element (`name`) to appear
+      // if it doesn't appear, the promise is rejected
+      waitFor: {
+        name: <string: jQuery selector>,     // required
+        millis: <int: milliseconds to wait>  // optional, default: 2000, 0 means forever
+      },
+      
+      // OPTIONAL, array of <scrap-directive>s, executed in specified order,
+      // execution of the actions starts AFTER `waitFor` condition is met
+      // (if specified), otherwise it starts as the first execution step
+      actions: [
+        <instr>,
+        <instr>,
+        ...
+      ],
+      
+      // OPTIONAL, dictionary of temporary variables, the variables can be
+      // inter-dependent, i.e. using the `prio` property one can define
+      // the execution order; each `temp` property defines a variable in
+      // the same fashion as command [ "!setVal", <code>, "name" ] would.
+      temp: {
+        <name:string>: <temp-var-type>,  // see below for <temp-var-type>
+        <name:string>: <temp-var-type>,
+        ...
+      },
+      
+      // REQUIRED, the resulting value / (nested) object
+      // holding the scraped values
+      result: <result-type>   // see below for <result-type>
+      
+    }
+    
+    
+    // either scraping directive directly (with default prio:0), or object
+    // with explicit "prio" and "code" properties
+    temp-var-type = <scrap-directive> || {
+      prio: <int>,  // optional, default:0
+                    // the lower value the higher priority (e.g. prio:0 will be evaluated
+                    //   before prio:5 will be evaluated),
+                    // variables of the same priorities will be evaluated in random order
+                    //   (ideally in the same order they were listed in the `temp` object)
+      code: <scrap-directive>   // required
+    }
+    
+    // either scraping directive directly, or (nested) object with properties
+    // holding the scraping results; the depth of the `result` object is limited
+    result-type = <scrap-directive> || {
+      <name:string>: <result-type>,
+      <name:string>: <result-type>,
+      ...      
+    }
+
 
 ## Scraping document
 
