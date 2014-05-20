@@ -425,7 +425,7 @@ Command `!union` has very similar behavior to `!concat`, the only difference is 
 
 Command `!splice` removes items from provided `<array>`. The underlaying JavaScript `splice` modifies the array in place and returns the removed items.  This is something we do ***not*** do.  We return the modified array instead. Besides the array to be processed, the `!splice` command takes two numerical arguments: `index`, and `howmany`. Negative `index` value means the index is calculated from the end of the array backwards (with `-1` for the last item). `[ "!splice", [ "!getVal", "arr" ], index, howmany ]` returns the array `arr` after JavaScript code `arr.splice(index, howmany)` is executed.
 
-Command `!join` turns array-like object into single string. It takes array-like object `arr` and a `string` separator `sep`. `[ "!join", arr ], sep ]` is equivalent to `[ "!apply", arr ], "join", [ sep ] ]`.
+Command `!join` turns array-like object into single string. It takes array-like object `arr` and a `string` separator `sep`. `[ "!join", arr, sep ]` is equivalent to `[ "!apply", arr, "join", [ sep ] ]`.
 
 Command `!lower` converts provided string `str` to lower case. `[ "!lower", str ]` is equivalent to `[ "!call", str, "toLowerCase" ]`.
 
