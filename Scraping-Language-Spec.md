@@ -304,7 +304,7 @@ Again, assuming the `names` and `ages` were selectable properties of some common
 
 #### Array reduction
 
-Often times we don't want to know each individual item of the resulting array, but the number of items in the array. Command `!len` is convenience shortcut for `... [ ">!prop", "length" ]`.
+Often times we don't want to know each individual item of the resulting array, but the number of items in the array. For this purpose, we introduced command `!len`, which returns either the number of items in array, or the number of own enumerable properties for objects.
 
 **Examples:**
 
