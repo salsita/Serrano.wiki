@@ -461,14 +461,27 @@ Below is formal language definition of the scraping unit:
 
     // scraping unit is a structured object with 3 optional and 1 required properties:
     scrap-unit = {
+
+      // OPTIONAL, wait-actions loop.
+      // Array with wait instructions and actions definitions, executed in provided
+      // order. All the wait instructions are BLOCKING, i.e. the execution stops
+      // until the element is accessible. If the element is still missing after
+      // defined time period, the whole execution of this scraping unit quits.
+      // IMPORTANT: if "waitActionLoop" property is defined, "wait" and "actions"
+      //   properties are IGNORED! (i.e. "waitActionLoop" takes precedence)
+      waitActionsLoop: [
+          <wait>,      // see below for the type of "wait" property
+          <actions>,   // see below for the type of "actions" property
+          ...
+      ],
       
       // OPTIONAL, how long (`millis`) to wait for element (`name`) to appear
       // if it doesn't appear, the promise is rejected
-      waitFor: {
+      wait: {
         name: <string: jQuery selector>,     // required
         millis: <int: milliseconds to wait>  // optional, default: 2000, 0 means forever
       },
-      
+    
       // OPTIONAL, array of <scrap-directive>s, executed in specified order,
       // execution of the actions starts AFTER `waitFor` condition is met
       // (if specified), otherwise it starts as the first execution step
@@ -483,8 +496,8 @@ Below is formal language definition of the scraping unit:
       // the execution order; each `temp` property defines a variable in
       // the same fashion as command [ "!setVal", <code>, "name" ] would.
       temp: {
-        <name:string>: <temp-var-type>,  // see below for <temp-var-type>
-        <name:string>: <temp-var-type>,
+        <name:string>: <scrap-directive>
+        <name:string>: <scrap-directive>,
         ...
       },
       
@@ -493,19 +506,7 @@ Below is formal language definition of the scraping unit:
       result: <result-type>   // see below for <result-type>
       
     }
-    
-    
-    // either scraping directive directly (with default prio:0), or object
-    // with explicit "prio" and "code" properties
-    temp-var-type = <scrap-directive> || {
-      prio: <int>,  // optional, default:0
-                    // the lower value the higher priority (e.g. prio:0 will be evaluated
-                    //   before prio:5 will be evaluated),
-                    // variables of the same priorities will be evaluated in random order
-                    //   (ideally in the same order they were listed in the `temp` object)
-      code: <scrap-directive>   // required
-    }
-    
+  
     // either scraping directive directly, or (nested) object with properties
     // holding the scraping results; the depth of the `result` object is limited
     result-type = <scrap-directive> || {
