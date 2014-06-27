@@ -470,8 +470,8 @@ Below is formal language definition of the scraping unit:
       // IMPORTANT: if "waitActionLoop" property is defined, "wait" and "actions"
       //   properties are IGNORED! (i.e. "waitActionLoop" takes precedence)
       waitActionsLoop: [
-          <wait>,      // see below for the type of "wait" property
-          <actions>,   // see below for the type of "actions" property
+          <wait>,      // OPTIONAL, see below for the type of "wait" property
+          <actions>,   // OPTIONAL, see below for the type of "actions" property
           ...
       ],
       
