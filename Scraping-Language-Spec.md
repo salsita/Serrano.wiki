@@ -469,11 +469,9 @@ Below is formal language definition of the scraping unit:
       // defined time period, the whole execution of this scraping unit quits.
       // IMPORTANT: if "waitActionLoop" property is defined, "wait" and "actions"
       //   properties are IGNORED! (i.e. "waitActionLoop" takes precedence)
-      waitActionsLoop: [
-          <wait>,      // OPTIONAL, see below for the type of "wait" property
-          <actions>,   // OPTIONAL, see below for the type of "actions" property
-          ...
-      ],
+      // <wait> ... see below for the type of "wait" property,
+      // <actions> ...  ---> "actions" property
+      waitActionsLoop: [ ( <wait> | <actions> ), ... ],      
       
       // OPTIONAL, how long (`millis`) to wait for element (`name`) to appear
       // if it doesn't appear, the promise is rejected
