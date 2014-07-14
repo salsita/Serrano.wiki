@@ -1,10 +1,10 @@
 The purpose of this page is to describe the key building blocks of serrano.
-The first section will describe them more in the general sense, the second section will focus on the formal description of the grammar.
+The first section will describe them more in a general sense, the second section will focus on the formal description of the grammar.
  
 ## Informal description
 The smallest building block worth noticing is the _scraping instruction_ or the _scraping directive_.
-It's a single instruction whose value is stored in a variable.
-We can make an arbitrarily complex JSON out of these scraping instructions that can look like this
+It's the smallest piece of information whose value is stored in a variable.
+We can make an arbitrarily complex JSON out of these scraping instructions that can look like this:
     
     movie = {
       title: [['$h2'], ['>!at', 2], ['lower]],
@@ -13,6 +13,7 @@ We can make an arbitrarily complex JSON out of these scraping instructions that 
         end: <scraping instruction>   
       }
     }
+(In this objects the keys of JSON represent the variables)
 This object is called a _scraping query_. After processing it, the serrano interpreter returns something like this:
 
     movie = {
@@ -23,8 +24,10 @@ This object is called a _scraping query_. After processing it, the serrano inter
       }
     } 
 
-This object is called the _scraping result_. So now we have these simple structures that can be applied to the HTML document. Now, assuming we have a HTML document and have this scraping query, how can we make sure, that the document is loaded (ajaxed) properly? Well, we bundle this scraping query into something bigger, something that we call a _scraping unit_. This scraping unit is a JSON structure which has fields that first check if the document is fully prepared for scraping. That means, the elements we want to scrape are loaded, some essential pre-actions are performed (sometimes a user must click on some element to load other elements, so we can simulate clicks there...), some temporal values are set, etc.
+This object is called the _scraping result_. So now we have these simple structures that can be applied to the HTML document. Now, assuming we have a HTML document and have a scraping query, how can we make sure that the document is loaded (ajaxed) properly? Well, we bundle this scraping query into something bigger, something that we call a _scraping unit_. This scraping unit is a JSON structure which has fields that first check if the document is fully prepared for scraping. That means, the elements we want to scrape must be loaded, some essential pre-actions are performed (sometimes a user must click on some element to load other elements, so we can simulate clicks there...), some temporary values are set, some pre-tests are run etc.
 
+Now imagine, you are browsing the web and you have all these scraping units. How do you know what scraping unit should be processed on what page? For that you need a more general and top-level structure and that is called a _scrap doc item_, or shortly, an _item_. This item contains a complete specification of URI(in terms of domain name, path name, regexp, etc) on which a unit can be processed.
+And finally, you have this big _scraping doc_ which is an array of all scrap doc items. This scraping doc is the complete information that is given to the serrano for processing.  
 
 
 ##  Formal grammar description
@@ -47,5 +50,5 @@ This object is called the _scraping result_. So now we have these simple structu
       unit: <scrap-unit>
     }
 
-`<scrap-unit>` and the rest is described in https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-unit
+`<scrap-unit>` and the rest of the grammar is described in sections https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-unit and https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-directive respectively
 
