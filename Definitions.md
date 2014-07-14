@@ -50,5 +50,4 @@ And finally, you have this big _scraping doc_ which is an array of all scrap doc
       unit: <scrap-unit>
     }
 
-`<scrap-unit>` and the rest of the grammar is described in sections https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-unit and https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-directive respectively
-
+`<scrap-unit>` and the rest of the grammar, namely a [scraping unit](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-unit) and a [scraping directive](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-directive) is described on the page linked.
