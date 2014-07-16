@@ -1,21 +1,35 @@
-The Serrano public API is split into several parts
+The Serrano public API is split into several modules
 
 ## Logging
-- config
-- log
+This module represents the logging module for serrano. 
+It provides two functions: config and log. Config function takes one optional argument - the configuration of the module. When no argument is supplied, the current configuration of the logging service is returned.  
+
+    config(<config>)
+    log(<message>)
 
 ## Document
-getHashTable()
-load(<scraping-document>)
-unload()
-getUnit(<uri>)
+All these functions have something to do with the scraping document: loading/unloading of the document and fetching the right scraping unit according to the given URI. The last function (getHashTable()) returns the internal representation of the scraping document.
+
+    load(<scraping-document>)
+    unload()
+    getUnit(<uri>)
+    getHashTable()
+
 ## Engine
-scrapeUnit(<unit>)
+The engine part provides only one function. This function takes a scraping unit as an argument
+and returns The scraped object. This function must be executed within the window context so that it has access to DOM.  
+
+    scrapeUnit(<unit>)
+
 ## Testing
-scrapeDirective()
+This module is used for testing purposes *exclusively* - when one wants to ru nindividual scraping directives.
+In real world it does not have any practical use.
+ 
+    scrapeDirective(<scraping-directive>, <context>, <implicit-argument>)
 ## Utils
-getSecondLevelDomain(url)
+    getSecondLevelDomain(url)
 ---
+
 ## Demo
 
     var serrano = require('./serrano');
