@@ -4,8 +4,11 @@ The Serrano public API is split into several modules
 This module represents the logging module for serrano. 
 It provides two functions: config and log. Config function takes one optional argument - the configuration of the module. When no argument is supplied, the current configuration of the logging service is returned.  
 
-    config(<config>)
-    log(<message>)
+    config(<config>);
+    log(<message>);
+
+    message = can be any type, but ideally should inherit from Error.
+    
 
 ## Document
 All these functions have something to do with the scraping document: loading/unloading of the document and fetching the right scraping unit according to the given URI. The last function (getHashTable()) returns the internal representation of the scraping document.
@@ -26,6 +29,7 @@ This module is used for testing purposes *exclusively* - when one wants to ru ni
 In real world it does not have any practical use.
  
     scrapeDirective(<scraping-directive>, <context>, <implicit-argument>)
+
 ## Utils
     getSecondLevelDomain(url)
 ---
