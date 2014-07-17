@@ -60,4 +60,5 @@ Usage:
    
 ## Second solution
   
-    TODO
+    TODO, in progress. I'm thinking, what commands would from the serrano would we use... 
+    For now it looks that we would only need selectors...
