@@ -57,4 +57,5 @@ Usage:
 ## Second solution
   
     TODO, in progress. I'm thinking, what commands would from the serrano would we use... 
-    For now it looks that we would only need selectors...(plus maybe commands replacing the <do_what>) Can you think of any?
+    For now it looks that we would only need selectors...
+    (plus maybe commands replacing the <do_what>) Can you think of any?
