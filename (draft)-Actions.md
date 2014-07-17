@@ -1,7 +1,3 @@
-_**This draft is unfinished, basically it is just a bunch of ideas how the actions part should look like in the future.**_
-
-Question: actions cannot be set before gathering the context...
-
 ## First possible solution
 This first version doesn't need any feature from the scraping language itself. It's build from scratch and it's quite neat.
 
