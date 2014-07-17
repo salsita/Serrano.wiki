@@ -4,7 +4,7 @@ This first version doesn't need any feature from the scraping language itself. I
     // actions is simply an array of individual actions
     actions = [action,...] 
 
-    // in each action we have to specify the content (template), where should be places (selector) and
+    // in each action we have to specify the content (template), where should be placed (selector) and
     // what kind of placement it should be (placing before/after the element)
     action: [<where>, <do_what>, <template>]
 
