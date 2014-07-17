@@ -8,15 +8,20 @@ It provides two functions: config and log. Config function takes one optional ar
     log(<message>);
 
     message = can be any type, but ideally should inherit from Error.
-    
+
+    // config object can have one, or more of these properties
+    config = { 
+      environment: <string> either 'production' or 'testing'
+      console: <bool> whether should output logs to console
+      logglyToken: <string|null>  loggly authentification token
+    }
 
 ## Document
-All these functions have something to do with the scraping document: loading/unloading of the document and fetching the right scraping unit according to the given URI. The last function (getHashTable()) returns the internal representation of the scraping document.
+All these functions have something to do with the scraping document: loading/unloading of the document and fetching the right scraping unit according to the given URI. 
 
     load(<scraping-document>);
     unload();
     getUnit(<uri>);
-    getHashTable();
 
 ## Engine
 The engine part provides only one function. This function takes a scraping unit as an argument
