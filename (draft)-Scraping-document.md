@@ -9,13 +9,13 @@ Scraping doc item is an object with four possible properties. _Domain_ is the fi
 Then, there is the _regexp_ and the _path_ property, that are used for further filtering. These properties are optional. The last property is the scraping unit that is returned then all the properties above match the current URI.
 
 ### Default scraping doc item
-Is any item that has the _domain_ attribute value set to "*". This item matches all URLs, but has the lowest priority. 
+Is any item that has the _domain_ attribute value set to `*`. This item matches all URLs, but has the lowest priority. 
 
 ### Priority of items
 First criterium is the length of a domain. Length is defined as a number of dots(.) in the domain.
 E.g. length of google.com is 1, length of maps.google.com is 2. Higher length implies higher priority.
 
-The next criterium for priority is determined by other fields. _Regexp_ field has higher priority than _path_ field.  
+The next criterium for priority is determined by other fields. _Regexp_ field has higher priority than _path_ field. Both fields are optional and they cannot be used at once.
 
 Below is the formal grammar definition:
 
@@ -27,7 +27,6 @@ Below is the formal grammar definition:
       // so 'google.com' and 'maps.google.com' are correct, but 'www.google.com/' is not
       domain: <string>,
 
-      // user may specify either regexp or path, or none. But not both. 
       // optional, used for matching the URI
       regexp: <string>,
       // optional, used for matching URN, must have leading slash, 
