@@ -80,8 +80,7 @@ Context is unchangable, only new things can be added.
     // Context is an object built from scratch
     // Context is divided into private and public context and they are merged. 
     // Public context may not rewrite private context.
-    var publicCtx = {}; 
-    publicCtx.template = {name: 'John'};
+    var publicCtx = { template = {name: 'John'}; }; 
     var actions_unit = <scrap-unit>;
     serrano.engine.scrapUnit(actions_unit, publicCtx); 
 
