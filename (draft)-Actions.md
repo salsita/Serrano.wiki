@@ -55,7 +55,51 @@ Usage:
     action.engine.executeActionUnit(actionUnit, scrapingResult);
    
 ## Second solution
-  
-    TODO, in progress. I'm thinking, what commands would from the serrano would we use... 
-    For now it looks that we would only need selectors...
-    (plus maybe commands replacing the <do_what>) Can you think of any?
+In this case I believe we do not need to split serrano into serrano.scraper and serrano.actions
+Would use serrano rules and the demo looks like this:
+
+### 2a)
+In this version we manipulate quite freely with kontext, but since context is something kind of internal, we may not want to allow this.
+
+    var serrano = require('./serrano');
+
+    // this would create the general context object
+    // we use in commands (containing $, storage, and interpretScrapingUnit properties)
+    var ctx = serrano.scraper.engine.createContext(); 
+
+    ctx.template = {name: 'John'};
+    var actions_unit = <scrap-unit>;
+    serrano.engine.scrapUnit(actions_unit, ctx);
+
+### 2b)
+Context is unchangable, only new things can be added.
+
+
+    var serrano = require('./serrano');
+
+    // context is an object built from scratch
+    var ctx = {}; 
+    ctx.template = {name: 'John'};
+    var actions_unit = <scrap-unit>;
+    serrano.engine.scrapUnit(actions_unit, ctx); 
+
+In this case the context is better protected, since we cannot change the default context, we can only add new items.
+
+
+### Commands
+In both cases 2a) and 2b) we need to add commands 'insert', 'delete' and 'replace'. 
+Scraping instructions would look like this:
+
+    [['$.myClass'],['>!insert', 'before', '{{name}}']]
+
+The commands would be
+    
+    ['!insert', <insert_where>, <template>]
+    insert_where = "before" || "after"
+    [!delete],
+    ['!replace', <template>]
+
+## Third solution:
+    
+    
+    
