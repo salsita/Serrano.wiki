@@ -55,16 +55,17 @@ Usage:
     action.engine.executeActionUnit(actionUnit, scrapingResult);
    
 ## Second solution
-In this case I believe we do not need to split serrano into serrano.scraper and serrano.actions
-Would use serrano rules and the demo looks like this:
+In this case I believe we do not need to split serrano into serrano.scraper and serrano.actions.
+We use serrano rules and the demo looks like this:
 
 ### 2a)
-In this version we manipulate quite freely with kontext, but since context is something kind of internal, we may not want to allow this.
+In this version we manipulate quite freely with context, that is something kind of internal, we may not want to allow this.
 
     var serrano = require('./serrano');
 
-    // this would create the general context object
-    // we use in commands (containing $, storage, and interpretScrapingUnit properties)
+    // this would create the general context object 
+    // (now it is just an internal function we use in commands)
+    // contains `$`, `storage`, and `interpretScrapingUnit` properties
     var ctx = serrano.scraper.engine.createContext(); 
 
     ctx.template = {name: 'John'};
@@ -74,14 +75,15 @@ In this version we manipulate quite freely with kontext, but since context is so
 ### 2b)
 Context is unchangable, only new things can be added.
 
-
     var serrano = require('./serrano');
 
-    // context is an object built from scratch
-    var ctx = {}; 
-    ctx.template = {name: 'John'};
+    // Context is an object built from scratch
+    // Context is divided into private and public context and they are merged. 
+    // Public context may not rewrite private context.
+    var publicCtx = {}; 
+    publicCtx.template = {name: 'John'};
     var actions_unit = <scrap-unit>;
-    serrano.engine.scrapUnit(actions_unit, ctx); 
+    serrano.engine.scrapUnit(actions_unit, publicCtx); 
 
 In this case the context is better protected, since we cannot change the default context, we can only add new items.
 
