@@ -17,9 +17,6 @@ E.g. length of google.com is 1, length of maps.google.com is 2. Higher length im
 
 The next criterium for priority is determined by other fields. _Regexp_ field has higher priority than _path_ field.  
 
---- more matching ---
-
-
 Below is the formal grammar definition:
 
     // scraping document is the most top-level structure 
@@ -30,6 +27,7 @@ Below is the formal grammar definition:
       // so 'google.com' and 'maps.google.com' are correct, but 'www.google.com/' is not
       domain: <string>,
 
+      // user may specify either regexp or path, or none. But not both. 
       // optional, used for matching the URI
       regexp: <string>,
       // optional, used for matching URN, must have leading slash, 
