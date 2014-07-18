@@ -99,7 +99,6 @@ The commands would be
     [!delete],
     ['!replace', <template>]
 
-## Third solution:
-    
+
     
     
