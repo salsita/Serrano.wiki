@@ -5,17 +5,18 @@ We use serrano rules and the demo looks like this:
 Set-up phase:
 
     var serrano = require('./serrano');
-    var publicCtx = { template = {name: 'John'}; }; 
+    var context = { template = {name: 'John'}; }; 
     var actions_unit = <act-unit>;
 
 Now let's compare:
-    serrano.engine.exec(actions_unit, 'posli_mail', publicCtx);
-    serrano.engine.exec(actions_unit, ['akce1', akce2], publicCtx)
+
+    serrano.engine.exec(actions_unit, 'posli_mail', context);
+    serrano.engine.exec(actions_unit, ['akce1', akce2], context)
 
 vs
 
     serrano.engine.setAction(actions_unit);
-    serrano.engine.setContext(publicCtx);
+    serrano.engine.setContext(context);
     serrano.engine.exec('posli_mail');
     serrano.engine.exec(['akce1', 'akce2'])
     
