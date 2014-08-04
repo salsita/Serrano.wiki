@@ -1,5 +1,5 @@
 ## Page rules
-Now when we have defined both scraping units (objects associated with an actual page) and actions(named instructions associated with a page), we can bundle those two together and create a larger object of all instructions associated with a given page. We that a _rules_ object and it has the following syntax:
+Now when we have defined both scraping units (objects associated with an actual page) and actions(named instructions associated with a page), we can bundle those two together and create an object that contains everything associated with a given page. We call that a _rules_ object and it has the following syntax:
 
     rules = {
       scraping: <scraping-unit-or-object>,
@@ -7,14 +7,58 @@ Now when we have defined both scraping units (objects associated with an actual 
     };
 
     scraping-unit-or-object = <scraping-unit> || {
-      <string>: <scraping-unit>, ...
+      <scrap_name:string>: <scraping-unit>, 
+      <scrap_name:string>: <scraping-unit>,
+      ...
     }
     
 
     action-directive-or-object = <action-directive> || {
-      <string>: <scraping-unit>, ...
+      <act_name:string>: <action-unit>,
+      <act_name:string>: <action-unit>,
+      ...
     }
 
-## TODO
+    action-unit = <scraping-directive>, only uses different set of commands from those used in scraping
+
+## Global document
+Now when we have defined the rules object as an object that is associated with an actual page, we need to create a more abstract structure that defines which rules are associated to which page. This object is called a  _document item_, or shortly, an _item_, and all these items can be grouped into the top-level structure called the _global document_, or shortly, the _document_. In other words, an array of documents items is called a scraping document.
+
+An item defines the requirements that must be matched by the actual URI to be associated with the rules object. If multiple items in the document match the URI, then the item with the highest priority is selected.
+
+### Document item
+The document item is an object with four possible properties. _Domain_ is the first mandatory property. 
+Then, there is the _regexp_ and the _path_ property, that are used for further filtering. These properties are optional. The last property is the rules object that is returned then all the properties above match the current URI.
+
+### Default item
+Is any item that has the _domain_ attribute value set to `*`. This item matches all URLs, but has the lowest priority. 
+
+### Priority of items
+First criterium is the length of a domain. Length is defined as a number of dots(.) in the domain.
+E.g. length of google.com is 1, length of maps.google.com is 2. Higher length implies higher priority.
+
+The next criterium for priority is determined by other fields. _Regexp_ field has higher priority than _path_ field. Both fields are optional and they cannot be used at once.
+
+Below is the formal grammar definition:
+
+    // scraping document is the most top-level structure 
+    // and consists of scrap-doc-items
+    global-document = [<document-item>,...]
+    document-item = { 
+      // domain is mandatory, and must *not* have the trailing slash, 
+      // so 'google.com' and 'maps.google.com' are correct, but 'www.google.com/' is not
+      domain: <string>,
+
+      // optional, used for matching the URI
+      regexp: <string>,
+      // optional, used for matching URN, must have leading slash, 
+      // so that "/" and "/company" are valid addreses, whereas "company" is not
+      path: <string>,
+
+      // mandatory, the unit to be scraped, if the items above were correctly matched
+      rules: <rules>
+    }
 
 
+
+`TODO: I suggest to find a more appropriate name that the 'rules'. Now I cannot think of any, but I believe there must be a better name for this`
