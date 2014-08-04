@@ -68,7 +68,15 @@ Below is the formal grammar definition:
     serrano.engine.setRules(rules);
     
     // scraping part
+    // rules.scraping is a A) scraping unit
+    serrano.engine.scrape().then(function(result)) {/*manipulation w the result*/});
+
+    // B) complex object (scr_name is the key in the object)
     serrano.engine.scrape(scr_name).then(function(result)) {/*manipulation w the result*/});
     
     // action part
-    serrano.engine.exec(action_name, {name: 'Bill'});
+    // rules.actions is an A) action directive
+    serrano.engine.exec({name: 'Bill'});
+    
+    // B) complex object (act_name is the key in that object)
+    serrano.engine.exec(act_name, {name: 'Bill'});
