@@ -2,10 +2,10 @@ Apart from data scraping functionality, serrano also offers page editing functio
 This means serrano is able to execute arbitrary _actions_ on a webpage.
 
 An action is very similar to a scraping directive, only it uses a different set of _commands_.
-Actions use _templates_, that means when we run an action, we often need to supply it with a template _context_.
+Actions support _templates_, that means when we run an action, we often need to supply it with a template _context_.
    
 ### Commands
-When executing actions, we often need to insert, delete or replace some content in the page. This is why actions can use additional 'insert', 'delete' and 'replace' commands.
+When we are executing actions, we often need to insert, delete or replace some content in the page. This is why actions can use additional `!insert`, `!delete` and `!replace` commands.
 
 Syntax of the commands is below:
     
