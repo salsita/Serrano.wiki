@@ -32,7 +32,7 @@ The document item is an object with four possible properties. _Domain_ is the fi
 Then, there are the _regexp_ and the _path_ properties, that are used for further filtering. These properties are optional. The last property is the rules object that is returned then all the properties above match the current URI.
 
 ### Default item
-Is any item that has the _domain_ attribute value set to `*`. This item matches all URLs, but has the lowest priority. 
+Is any item that has the _domain_ attribute value set to `*`. This item matches all URLs, and has the lowest priority. 
 
 ### Priority of items
 First criterium is the length of a domain. Length is defined as a number of dots(.) in the domain.
@@ -42,8 +42,8 @@ The next criterium for priority is determined by other fields. _Regexp_ field ha
 
 Below is the formal grammar definition:
 
-    // scraping document is the most top-level structure 
-    // and consists of scrap-doc-items
+    // global document is the most top-level structure 
+    // and consists of document items
     global-document = [<document-item>,...]
     document-item = { 
       // domain is mandatory, and must *not* have the trailing slash, 
@@ -69,15 +69,13 @@ Below is the formal grammar definition:
     serrano.engine.setRules(rules);
     
     // scraping part
-    // rules.scraping is a A) scraping unit
-    serrano.engine.scrape().then(function(result)) {/*manipulation w the result*/});
-
-    // B) complex object (scr_name is the key in the object)
-    serrano.engine.scrape(scr_name).then(function(result)) {/*manipulation w the result*/});
+    // rules.scraping is A)a scraping unit
+    serrano.engine.scrape().then(function(result)) {/*use result here*/});
+    // B) a complex object (scr_name is the key in the object)
+    serrano.engine.scrape(scr_name).then(function(result)) {/*use result here*/});
     
     // action part
-    // rules.actions is an A) action directive
+    // rules.actions is A)an action directive
     serrano.engine.exec({name: 'Bill'});
-    
-    // B) complex object (act_name is the key in that object)
+    // B) a complex object (act_name is the key in that object)
     serrano.engine.exec(act_name, {name: 'Bill'});
