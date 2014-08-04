@@ -1,9 +1,9 @@
 ## Page rules
-Now when we have defined both scraping units (objects associated with an actual page) and actions (named instructions associated with a page), we can bundle those two together and create an object that contains everything associated with a given page. We call that a _rules_ object and it has the following syntax:
+Now when we have defined both scraping units and actions, we can bundle them together and create an object that contains everything associated with a given URI. We call that a _rules_ object and it has the following syntax:
 
     rules = {
       scraping: <scraping-unit-or-object>,
-      actions: <action-directive-or-object>
+      actions: <action-or-object>
     };
 
     scraping-unit-or-object = <scraping-unit> || {
@@ -13,13 +13,13 @@ Now when we have defined both scraping units (objects associated with an actual 
     }
     
 
-    action-directive-or-object = <action-directive> || {
-      <act_name:string>: <action-directive>,
-      <act_name:string>: <action-directive>,
+    action-or-object = <action> || {
+      <act_name:string>: <action>,
+      <act_name:string>: <action>,
       ...
     }
 
-    action-directive = <scraping-directive>, only uses different 
+    action = <scraping-directive>, only uses different 
       set of commands from those used in scraping
 
 ## Global document
