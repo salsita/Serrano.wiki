@@ -28,14 +28,14 @@ An item defines the requirements that must be matched by the actual URI to be as
 
 ### Document item
 The document item is an object with four possible properties. _Domain_ is the first mandatory property. 
-Then, there is the _regexp_ and the _path_ property, that are used for further filtering. These properties are optional. The last property is the rules object that is returned then all the properties above match the current URI.
+Then, there are the _regexp_ and the _path_ properties, that are used for further filtering. These properties are optional. The last property is the rules object that is returned then all the properties above match the current URI.
 
 ### Default item
 Is any item that has the _domain_ attribute value set to `*`. This item matches all URLs, but has the lowest priority. 
 
 ### Priority of items
 First criterium is the length of a domain. Length is defined as a number of dots(.) in the domain.
-E.g. length of google.com is 1, length of maps.google.com is 2. Higher length implies higher priority.
+E.g. length of `*` is 0, lenght of `google.com` is 1 and the length of `maps.google.com` is 2. Higher length implies higher priority.
 
 The next criterium for priority is determined by other fields. _Regexp_ field has higher priority than _path_ field. Both fields are optional and they cannot be used at once.
 
@@ -59,6 +59,16 @@ Below is the formal grammar definition:
       rules: <rules>
     }
 
+## Example usage:
 
-
-`TODO: I suggest to find a more appropriate name that the 'rules'. Now I cannot think of any, but I believe there must be a better name for this`
+    var serrano = require('../serrano');
+    serrano.document.load(<global-document>);
+    var rules = serrano.document.getRules(uri);
+    
+    serrano.engine.setRules(rules);
+    
+    // scraping part
+    serrano.engine.scrape(scr_name).then(function(result)) {/*manipulation w the result*/});
+    
+    // action part
+    serrano.engine.exec(action_name, {name: 'Bill'});
