@@ -3,15 +3,15 @@ Apart from data scraping functionality, serrano also offers page editing functio
 This means serrano is able to execute arbitrary _actions_ on a webpage.
 
 An action is very similar to a scraping directive, only it uses a different set of _commands_.
-Actions support _templates_, that means when we run an action, we often need to supply it with a template _context_.
+Actions support _templates_, and templates are supplied with a _context_.
    
 ### Commands
-When we are executing actions, we often need to insert, delete or replace some content in the page. This is why actions can use additional `!insert`, `!delete` and `!replace` commands.
+When we execute actions, we often need to insert, delete or replace some content in the page. This is why actions can use additional `!insert`, `!delete` and `!replace` commands.
 
-Syntax of the commands is below:
-    
+Description of the commands is below:
+
+    // insert_where = "before" || "after"    
     ['!insert', <sel>, <insert_where>, <template>]
-    // insert_where = "before" || "after"
 
     [!delete, <sel>],
     ['!replace', <sel>, <template>]
@@ -29,7 +29,7 @@ Variables look like this:`{{ variable }}`. When the template engine encounters a
 
 Use a dot (.) to access attributes of a variable.
 
-Below you can see some examples of a template:
+Below you can see some examples templates:
 
     'Peter'
     'Color or this page is {{color}}'
@@ -37,7 +37,7 @@ Below you can see some examples of a template:
 
 ### Template context
 Template context is simply an object that supplies templates variables with values.
-For example, for filling the template examples above, we could provide them with the following context:
+For example, for filling in the template examples above, we could provide them with the following context:
 
     {
       color: 'red',
