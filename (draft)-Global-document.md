@@ -19,7 +19,8 @@ Now when we have defined both scraping units (objects associated with an actual 
       ...
     }
 
-    action-directive = <scraping-directive>, only uses different set of commands from those used in scraping
+    action-directive = <scraping-directive>, only uses different 
+      set of commands from those used in scraping
 
 ## Global document
 Now when we have defined the rules object as an object that is associated with an actual page, we need to create a more abstract structure that defines which rules are associated to which page. This object is called the  _document item_, or shortly, the _item_, and all these items can be grouped into the top-level structure called the _global document_, or shortly, the _document_. In other words, an array of document items is called the document.
