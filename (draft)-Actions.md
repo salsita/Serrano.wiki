@@ -34,8 +34,8 @@ Below you can see some examples of a template:
     'Color or this page is {{color}}'
     'My name is {{person.name}}'
 
-### Context
-Context is simply an object that supplies templates variables with values.
+### Template context
+Template context is simply an object that supplies templates variables with values.
 For example, for filling the template examples above, we could provide them with the following context:
 
     {
