@@ -1,5 +1,5 @@
 ## Page rules
-Now when we have defined both scraping units (objects associated with an actual page) and actions(named instructions associated with a page), we can bundle those two together and create an object that contains everything associated with a given page. We call that a _rules_ object and it has the following syntax:
+Now when we have defined both scraping units (objects associated with an actual page) and actions (named instructions associated with a page), we can bundle those two together and create an object that contains everything associated with a given page. We call that a _rules_ object and it has the following syntax:
 
     rules = {
       scraping: <scraping-unit-or-object>,
@@ -14,15 +14,15 @@ Now when we have defined both scraping units (objects associated with an actual 
     
 
     action-directive-or-object = <action-directive> || {
-      <act_name:string>: <action-unit>,
-      <act_name:string>: <action-unit>,
+      <act_name:string>: <action-directive>,
+      <act_name:string>: <action-directive>,
       ...
     }
 
-    action-unit = <scraping-directive>, only uses different set of commands from those used in scraping
+    action-directive = <scraping-directive>, only uses different set of commands from those used in scraping
 
 ## Global document
-Now when we have defined the rules object as an object that is associated with an actual page, we need to create a more abstract structure that defines which rules are associated to which page. This object is called a  _document item_, or shortly, an _item_, and all these items can be grouped into the top-level structure called the _global document_, or shortly, the _document_. In other words, an array of documents items is called a scraping document.
+Now when we have defined the rules object as an object that is associated with an actual page, we need to create a more abstract structure that defines which rules are associated to which page. This object is called the  _document item_, or shortly, the _item_, and all these items can be grouped into the top-level structure called the _global document_, or shortly, the _document_. In other words, an array of document items is called the document.
 
 An item defines the requirements that must be matched by the actual URI to be associated with the rules object. If multiple items in the document match the URI, then the item with the highest priority is selected.
 
