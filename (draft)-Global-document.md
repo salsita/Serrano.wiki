@@ -76,6 +76,6 @@ Below is the formal grammar definition:
     
     // action part
     // rules.actions is A)an action directive
-    serrano.engine.exec({name: 'Bill'});
+    serrano.engine.exec(<template-context>);
     // B) a complex object (act_name is the key in that object)
-    serrano.engine.exec(act_name, {name: 'Bill'});
+    serrano.engine.exec(act_name, <template-context>);
