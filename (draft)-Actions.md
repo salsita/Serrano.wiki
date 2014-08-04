@@ -1,3 +1,4 @@
+## Actions
 Apart from data scraping functionality, serrano also offers page editing functionality.
 This means serrano is able to execute arbitrary _actions_ on a webpage.
 
