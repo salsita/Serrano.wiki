@@ -35,6 +35,8 @@ Below you can see some examples templates:
     'Color or this page is {{color}}'
     'My name is {{person.name}}'
 
+`TODO:` point to consider:filter {{name | default "Tomas"}}, {{name | striptags}}, for and while loop... 
+
 ### Template context
 Template context is simply an object that supplies templates variables with values.
 For example, for filling in the template examples above, we could provide them with the following context:
