@@ -35,7 +35,8 @@ Below you can see some examples templates:
     'Color or this page is {{color}}'
     'My name is {{person.name}}'
 
-`TODO:` point to consider:filter {{name | default "Tomas"}}, {{name | striptags}}, for and while loop... 
+`TODO:` points to consider:filter {{name | default "Tomas"}}, {{name | striptags}}, for and while loop... 
+next: what to do, when there is a variable in template that does not have context supplied? log error? or simply print the raw unreplaced text?
 
 ### Template context
 Template context is simply an object that supplies templates variables with values.
