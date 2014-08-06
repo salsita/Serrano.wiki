@@ -6,7 +6,7 @@ An action is very similar to a scraping directive, only it uses a different set 
 Actions support _templates_, and templates are supplied with a _context_.
    
 ### Commands
-When we execute actions, we often need to insert, delete or replace some content in the page. This is why actions can use additional `!insert`, `!delete` and `!replace` commands.
+When we execute actions, we often need to insert, delete or replace some content in the page. This is why actions can use additional `!insert`, `!delete` and `!replaceWith` commands.
 
 Description of the commands is below:
 
@@ -14,13 +14,13 @@ Description of the commands is below:
     ['!insert', <sel>, <insert_where>, <template>]
 
     [!delete, <sel>],
-    ['!replace', <sel>, <template>]
+    ['!replaceWith', <sel>, <template>] // named because of name collision with !replace command
 
 Examples:
 
     [['$.myClass'],['>!insert', 'before', '{{name}}']]
     [['$.toBeDeleted'], ['>!delete']]
-    [['$.shoppingCartPriceUsd'], ['>!replace', 'It costs {{price}} €.']]
+    [['$.shoppingCartPriceUsd'], ['>!replaceWith', 'It costs {{price}} €.']]
 
 ### Templates
 A template is simply a string. It contains variables, which get replaced with values when the template is evaluated.
