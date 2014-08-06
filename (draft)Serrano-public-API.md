@@ -12,10 +12,11 @@ It provides two functions: config and log. Config function takes one optional ar
 
     // config object can have one, or more of these properties
     config = { 
-      environment: <string> either 'production' or 'testing'
+      environment: <string>['production'] either 'production' or 'testing'
       logEmptyElements: <bool>[true]
-      console: <bool> whether should output logs to console
-      logglyToken: <string|null>  loggly authentification token
+      logUnresolvedTemplateVariables: <bool>[true]
+      console: <bool>[false] whether should output logs to console
+      logglyToken: <string|bool>[false]  loggly authentification token
     }
 
 ## Document
