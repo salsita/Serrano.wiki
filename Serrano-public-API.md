@@ -45,11 +45,11 @@ In the past they were a part of the primary API and one may find them useful...
 They operate on a lower level, so they allow you to run individual instructions/actions and scraping units 
 
     <result> interpret(<scraping-directive>, <context>, <implicit-argument>);
-    Promise<scraping-result> scrapeUnit(<unit>)
+    Promise<scraping-result> scrapeUnit(<unit>);
     
     
 ---
 
 ## Demo
-   This doc is dynamically changing and is not mature yet. A brief demo can be found [here](https://github.com/salsita/Serrano/wiki/(draft)-Global-document#example-usage).
-   
+A brief demo can be found [here](https://github.com/salsita/Serrano/wiki/(draft)-Global-document#example-usage).
+For a real-life example check out the browser extensions in the Serrano repository.   
