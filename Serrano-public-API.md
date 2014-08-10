@@ -39,14 +39,11 @@ and returns The scraped object. This function must be executed within the window
     
     void serrano.engine.exec(act_name); // executes action called act_name
     void serrano.engine.exec(); // executes action (only if the unit is one and is unnamed)
-
-    // TODO??? not sure if put it under testing or engine
-    Promise scrapeUnit(<unit>); // scrapes the given unit. Used inside serrano.engine.scrape();
-
 ## Utils
 Functions in this module are not a part of the primary public API, but are used internally. 
 In the past they were a part of the primary API and one may find them useful...
 They operate on a lower level, so they allow you to run individual instructions/actions and scraping units 
+
     <result> interpret(<scraping-directive>, <context>, <implicit-argument>);
     Promise<scraping-result> scrapeUnit(<unit>)
     
