@@ -447,6 +447,8 @@ In the sections above we already listed several commands (`!any`, `!all`, `!call
 
 There is also one important difference between the convenience form and its `!apply` equivalent you should be aware of: while you can provide only array of literals (non-interpreted values) to `!apply`, you can provide `<arg1>` values to their convenience equivalents, which gives them a little more power (you can "calculate" the passed arguments).
 
+Command `!constant` takes one argument and the result of the command is the value of the passed argument uninterpreted. Since we are using type-checks for deciding how to interpret arguments, this command is useful especially for passing arrays as values, without the engine interpreting them. Example: `[ [ "!constant", [ "a", "b" ] ], [ ">!len" ] ]`. 
+
 Command `!concat` takes any number of array-like objects and turn them into single array holding all the argument arrays merged together. Example: `[ "!concat", [ "~.group1" ], [ "~.group2" ], [ "~.group3" ] ]`.
 
 Command `!union` has very similar behavior to `!concat`, the only difference is that it removes duplicate items from the resulting array.
