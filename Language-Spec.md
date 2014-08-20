@@ -413,6 +413,34 @@ Command `!avg` reduces numeric array-like object into single numeric scalar repr
       ]
     ]  // returns: [ 5, 3, 7 ]
 
+#### DOM manipulation
+
+For scraping purposes, one usually doesn't need to modify the DOM, we typically want to collect some information from the page. But we'll be using commands also to implement Actions, which change the page (e.g. add some elements to the page, change styles, remove elements, ...). For this purpose we introduce the following commands: `!insert`, `!remove`, `!replaceWith`.
+
+`!insert` takes 3 arguments: `$` selector (must be interpreted already) defining where we'll be inserting to, position of inserted element relative to the selector (string: `before` or `after`), and finally HTML string with inserted content.
+
+This third argument may be a template string, where variables are enclosed in `{{` and `}}` braces. Names of interpreted variables are either plain names, or refer to nested properties using standard JS dot notation.
+
+The variables are interpreted using `context.template` property of the engine at run-time. It is expected to be an object holding all the key-values pair we need to interpret in the template. In case a variable is not found there, it can be logged by the library (see the documentation of the logging capabilities).
+
+**Examples:**
+
+    [ '!insert', [ '$p:first' ], 'before', '<h2>Hello John!</h2>' ]
+    [ '!insert', [ '$p:first' ], 'before', '<h2>Hello {{person.name}}!</h2>' ]
+
+Command `!remove` deletes selected element from the DOM. It takes one argument only: interpreted `$` selector holding the element(s) to be removed.
+
+**Examples:**
+
+    [ '!remove', [ '$p:first' ] ]
+
+Finally, command `!replaceWith` is used for replacing selected element(s) with new content (specified with HTML string / template string). It takes two arguments: interpreted `$` selector and HTML definition of new content.
+
+**Examples:**
+
+    [ '!replaceWith', [ '$h1:first' ], '<h1>My new heading</h1>' ]
+    [ '!replaceWith', [ '$p:last' ], '<p>Bye, {{name}}. See you soon.</p>' ]
+
 #### For more convenience
 
 In the sections above we already listed several commands (`!any`, `!all`, `!call`, `!len`, `!first`, `!last`, `!avg`) that we added for shorter syntax and more convenient usage of the scraping language. In this section we add a few more commands, the functionality of which would be accessible using `!call` or `!apply` commands on `Array` or `String` underlaying objects. But since we expect the usage of the commands defined here rather frequent, we make them (explicit) part of the language.
