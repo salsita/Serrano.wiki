@@ -247,6 +247,14 @@ Sometimes it can happen that the method we want to invoke on array-like object e
     // enforcing invocation of substr() method on inner elements
     [ ..., [ ">!apply", "substr", [ 1 ], "inner" ] ]
 
+Sometimes, when passing the array argument to `!apply` (or to any command that takes array argument), we need to pass array that we interpret first (resulting still in an array that we'll to `!apply`). For this purpose we introduced `!interpretArray` command. It takes an array of *commands*, which it interprets and returns array of respective results.
+
+**Example:**
+
+    [ ['!constant', 'aba'], ['>!apply', 'replace',
+        ['!interpretArray', [ ['!regexp', 'a','g'], ['!constant', 'b'] ]] ]]
+    // ---> 'bbb'
+
 #### Code branching
 
 For code branching we use `!if` command, that has two or three arguments. The first argument is [condition](#conditions), that is resolved and its return value determines what is the returning value of the whole `!if` command. In case the the condition is resolved to `true`, the returning value is the value of the second argument (of `<arg1>` type). In case the condition is resolved to `false` value, the returning value of the whole `!if` is the third argument (also of `<arg1>` type) if this argument is provided, or `undefined` otherwise.
@@ -260,6 +268,16 @@ For code branching we use `!if` command, that has two or three arguments. The fi
     // returns one of the two strings
     [ "!if", [ "!exists", [ "$.myClass" ] ],
       "The item exists!", "Oh no, it does not exist." ]
+
+#### RegExp support
+
+For working with regular expression, we need to be able first to create a `RegExp` object. For that we use `!regexp` command that takes two strings: the first (mandatory) string describes the pattern, the second (optional) describes the flags.
+
+Now we can use `!match` command to match any given string against our `RegExp` object. It returns either `null` when there is no match, or an array of matched string elements.
+
+**Example:**
+
+    [ ['!constant', 'For more information, see Chapter 3.4.5.1'], ['>!match', ['!regexp', '(chapter \\d+(\\.\\d)*)', 'i']] ]
 
 #### Filtering
 
