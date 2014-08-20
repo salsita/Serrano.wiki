@@ -6,9 +6,11 @@ For syntax of the scraping metalanguage we decided to use JSON, because we'll wr
 
 The smallest piece of scraping code in this document is called [scraping directive](#scraping-directive). The directive is a guideline for extracting single piece of data from examined page, this piece of data will be the returned value.
 
-We usually want to scrape more pieces of data from single examined page at once, and get them back to processing JavaScript code as a structured object with its properties set according to the scraping directives. Therefore we need a way how to group the scraping directives into higher logical [units](#scraping-unit), that allow us to specify the structure of the returned object. Due to the fact, that many pages nowadays use AJAX requests to fill in data in the page, we may need to wait for some element in the page to appear before we start executing the scraping directives for given page. So part of the scraping unit is also an option for defining what to wait for and how long. The returned value of scraping routine is not a data object directly, but a promise. Finally, many times we find handy to use temporary variables for storing values, that we then re-use in scraping directives many times, or based on which we branch the scraping code. For performance reasons and for better code readability, we decided to make working with the temporary variables part of the scraping unit definitions.
+We usually want to scrape more pieces of data from single examined page at once, and get them back to processing JavaScript code as a structured object with its properties set according to the scraping directives. Therefore we need a way how to group the scraping directives into higher logical [scraping units](#scraping-unit), that allow us to specify the structure of the returned object. Due to the fact, that many pages nowadays use AJAX requests to fill in data in the page, we may need to wait for some element in the page to appear before we start executing the scraping directives for given page. So part of the scraping unit is also an option for defining what to wait for and how long. The returned value of scraping routine is not a data object directly, but a promise. Finally, many times we find handy to use temporary variables for storing values, that we then re-use in scraping directives many times, or based on which we branch the scraping code. For performance reasons and for better code readability, we decided to make working with the temporary variables part of the scraping unit definitions.
 
-Our programs and browser extensions often times need to support data-scraping from several pages. Therefore we need some way how to organise all the per-site scraping units into scraping [documents](#scraping-document). The scraping documents are mapping between supported sites / domains to scraping units (that define what to do on given site / page).
+On any given page, we may want to scrape (at different times) different pieces of information. Also, we may want to alter the page in some ways (i.e. perform some action(s) on the page). We therefore need some means for grouping scraping units and actions related to the same page together. We do so in objects called [page rules](#page-rules).
+
+Our programs and browser extensions often times need to support many different target pages. Thus we need one [global document](#global-document) that defines page rules mapping for each supported target page. The mapping is based on domain, URI regexp matching, or URI path.
 
 ## Scraping directive
 
@@ -439,7 +441,7 @@ For scraping purposes, one usually doesn't need to modify the DOM, we typically 
 
 This third argument may be a template string, where variables are enclosed in `{{` and `}}` braces. Names of interpreted variables are either plain names, or refer to nested properties using standard JS dot notation.
 
-The variables are interpreted using `context.template` property of the engine at run-time. It is expected to be an object holding all the key-values pair we need to interpret in the template. In case a variable is not found there, it can be logged by the library (see the documentation of the logging capabilities).
+The variables are interpreted using `context.template` property of the engine at run-time (see Serrano public API documentation). It is expected to be an object holding all the key-values pair we need to interpret in the template. In case a variable is not found there, it can be logged by the library (for logging capabilities, please also see the public API documentation).
 
 **Examples:**
 
@@ -562,6 +564,50 @@ Below is formal language definition of the scraping unit:
     }
 
 
-## Scraping document
+## Page rules
 
-`TODO`
+For each supported target page, we may need several scraping units (for scraping various sets of information pieces), or one or more actions for manipulating the page. Various (8) combinations of what can be configured for the page are possible: we can have 0 / 1 / many scraping units available for the page, and also we can have 0 / 1 / many actions available. The only combination to rule out is 0 units + 0 actions.
+
+When talking about actions, we should describe better what these are for us: by actions we mean scraping directives that use DOM manipulating commands.
+
+So having scraping units and actions in place, we can bundle them together and create an object holding all we need for a given URI. We call it _pageRules_ object and it has the following format:
+
+    pageRules = {
+        scraping: <unit-or-object>,   // optional, either missing, or single unit, or named units
+        actions: <action-or-object>,  // also optional: missing / single action / named actions
+        // you can store any custom fields / data here, according to your app needs
+    };
+
+    // for scraping unit(s)
+    unit-or-object = <scrap-unit> || {
+        <scrap_name:string>: <scrap-unit>, 
+        <scrap_name:string>: <scrap-unit>,
+        ...
+    }
+    
+    // for action(s)
+    action-or-object = <scrap-directive> || {
+        <act_name:string>: <scrap-directive>,
+        <act_name:string>: <scrap-directive>,
+        ...
+    }
+
+The anticipated usage is the following:
+
+    var rules = serrano.document.getRules(uri);  // obtaining pageRules object
+    serrano.engine.setRules(rules);              // ... to be used by the engine (in the page)
+    
+    // scraping part  (when rules.scraping is defined)
+    // (A) scraping is a scraping unit
+    serrano.engine.scrape().then(function(result)) { /* use the result here */ });
+    // (B) it is a complex object (scr_name is the key in the object)
+    serrano.engine.scrape(scr_name).then(function(result)) { /* ... */ });
+    
+    // actions part  (when rules.actions is defined)
+    // (A) actions is a scraping directive
+    serrano.engine.exec(<template-context>);  // template-context is optional
+    // (B) it is a complex object (act_name is the key in that object)
+    serrano.engine.exec(act_name, <template-context>);  // again, the context is optional
+
+
+## Global document
