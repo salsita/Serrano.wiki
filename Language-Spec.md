@@ -632,6 +632,8 @@ The document item is an object with four possible properties:
 * _regexp_ or _path_ (both optional) properties are used for further URI filtering,
 * _rules_ is the value (object) returned upon URI match (mandatory property, too).
 
+The definition is then as follows:
+
     document-item = { 
         // (mandatory) domain, must *not* have the trailing slash,
         // i.e. 'google.com' is correct, 'google.com/' is not
