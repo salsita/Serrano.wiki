@@ -572,7 +572,7 @@ When talking about actions, we should describe better what these are for us: by 
 
 So having scraping units and actions in place, we can bundle them together and create an object holding all we need for a given URI. We call it _pageRules_ object and it has the following format:
 
-    pageRules = {
+    page-rules = {
         scraping: <unit-or-object>,   // optional, either missing, or single unit, or named units
         actions: <action-or-object>,  // also optional: missing / single action / named actions
         // you can store any custom fields / data here, according to your app needs
@@ -611,3 +611,49 @@ The anticipated usage is the following:
 
 
 ## Global document
+
+Now we have described all the building blocks and reached the very top of the hierarchy. The only remaining problem to be solved here is to introduce some structure that specifies what page rules are associated to what URIs.
+
+The individual association is described using a _document item_. Array of _document items_ form the top-level _global document_:
+
+    // Global document is the most top-level structure and consists of document items
+    global-document = [
+        <document-item>,
+        <document-item>,
+        ...
+    ]
+
+Each _document item_ defines URI requirements that must be met by the actual (tested) URI to be associated with the rules object. If multiple items in the document match the URI, the item with the highest priority is selected.
+
+### Document item
+
+The document item is an object with four possible properties:
+* _domain_ is the first (and mandatory) property,
+* _regexp_ or _path_ (both optional) properties are used for further URI filtering,
+* _rules_ is the value (object) returned upon URI match (mandatory property, too).
+
+    document-item = { 
+        // (mandatory) domain, must *not* have the trailing slash,
+        // i.e. 'google.com' is correct, 'google.com/' is not
+        domain: <string>,
+    
+        // (optional) regexp, used for matching the URI, higher prio than path
+        regexp: <string>,
+    
+        // (optional) path, used for matching URN, must have leading slash, 
+        // i.e. "/" and "/company" are valid paths, whereas "company" is not
+        path: <string>,
+    
+        // (mandatory) rules, resulting rules object
+        rules: <page-rules>
+    }
+
+### Default item
+
+Default item is any item that has the _domain_ attribute value set to `*`. This item matches all URIs, and has the lowest priority. 
+
+### Document item priority
+
+First criterion is the "length" of a domain. The length is defined as a number of delimiting dots (.) in the domain string. E.g. length of `*` is 0, length of `google.com` is 1 and the length of `maps.google.com` is 2. Higher length implies higher priority.
+
+The next criterion for priority is determined by other fields. The _regexp_ field has higher priority than the _path_ field. Both fields are optional and they cannot be used at once.
