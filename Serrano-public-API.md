@@ -51,5 +51,5 @@ They operate on a lower level, so they allow you to run individual instructions/
 ---
 
 ## Demo
-A brief demo can be found [here](https://github.com/salsita/Serrano/wiki/(draft)-Global-document#example-usage).
+'TODO'
 For a real-life example check out the browser extensions in the Serrano repository.   
