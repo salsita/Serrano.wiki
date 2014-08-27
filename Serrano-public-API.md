@@ -51,5 +51,6 @@ They operate on a lower level, so they allow you to run individual instructions/
 ---
 
 ## Demo
-'TODO'
+`TODO`
+
 For a real-life example check out the browser extensions in the Serrano repository.   
