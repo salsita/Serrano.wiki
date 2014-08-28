@@ -63,4 +63,4 @@ And finally, you have a structure called the  _global document_ which is an arra
       rules: <rules>
     }
 
-`<rules>`  and the rest of the grammar, namely a [scraping unit](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-unit) and a [scraping directive](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-directive) is described on the page linked.
+`<rules>`  and the rest of the grammar, namely a [scraping unit](https://github.com/salsita/Serrano/wiki/Language-Spec#page-rules) and a [scraping directive](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-directive) is described on the page linked.
