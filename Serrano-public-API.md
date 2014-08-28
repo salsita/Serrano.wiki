@@ -51,6 +51,26 @@ They operate on a lower level, so they allow you to run individual instructions/
 ---
 
 ## Demo
-`TODO`
+Quick example:
 
-For a real-life example check out the browser extensions in the Serrano repository.   
+    var serrano = require('serrano');
+    serrano.logging.config({console: true}); // evererything will be logged into the console
+    serrano.document.load(<global-document>);
+    
+    // find the corresponding rules object that matches given uri
+    var rules = serrano.document.getRules(window.document.location.href);
+    // now we have the rules, let's run them
+    serrano.engine.setRules(rules)
+    // 1. we can execute actions
+    // 1.1 named actions
+    serrano.engine.exec(<some_action_name>);
+    // 1.2 unnamed actions
+    serrano.engine.exec()
+    // 2. also we can run certain units
+    // 2.1 named units
+    serrano.engine.scrape(<some_unit_name>);
+    // 2.2 unnamed units
+    serrano.engine.scrape();
+ 
+
+For very short (50-100 lines of code) and intructive real-life examples check out the browser extensions in the Serrano repository.   
