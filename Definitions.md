@@ -33,23 +33,23 @@ This object is called the _scraping result_.
 
 Recap: when we create a JSON object called scraping query and pass it to the interpreter along with the current HTML, we the serrano interpreter will return the scraping result object.
 
-Now, assuming we have a HTML document and have a scraping query, how can we make sure that the document is loaded (ajaxed) properly? Well, we bundle this scraping query into something bigger, something that we call a _scraping unit_. This scraping unit is a JSON structure which has fields that first check if the document is fully prepared for scraping. That means, the elements we want to scrape must be loaded, some essential pre-actions are performed (sometimes a user must click on some element to load other elements, so we can simulate clicks there...), some temporary values are set, some pre-tests are run etc.
+Now imagine that the HTML page loads data via ajax (after certain events) and we want to scrape the input from ajax. Sometimes we need to do some preparatory actions in order to load the necessary data and to prepare the page for scraping. For this we have an object called _scraping unit_. This object has the scraping query bundled together with the preparatory actions.
 
 Apart from scraping, serrano also allows us to edit the html document. We edit the document using _actions_.
 An action is very similar to scraping instruction, only it has a little extended set of commands (such as !delete, !insert,...).
 
+Since we like bundling things together, there is an object called _rules object_  or simple the _rules_ that contains all the scraping units and actions that can run on a specific page.
 
-Now imagine, you are browsing the web and you have all these scraping units. How do you know what scraping unit should be processed on what page? For that you need a more high-level structure and that is called a _document item_, or shortly, an _item_. This item contains a complete specification of URI(in terms of domain name, path name, regexp, etc) on which a unit can be processed.
-And finally, you have this big _scraping doc_ which is an array of all scrap doc items. This scraping doc is the complete information that is given to the serrano for processing.  
-
+Now imagine, you are browsing the web and you have all these rules objects. How do you know what rules object is tied to which page? For that you need a more high-level structure and that is called a _document item_, or shortly, an _item_. This item contains a complete specification of URI(in terms of domain name, path name, regexp, etc) along with the corresponding rules object.
+And finally, you have a structure called the  _global document_ which is an array of all document items. It is some kind of "database" that is given to serrano and fully determines the behavior of serrano. 
 
 ##  Formal grammar description
 
-    // scraping document is the most top-level structure 
-    // and consists of scrap-doc-items
-    scraping-document = [<scrap-doc-item>,...]
-    scrap-doc-item = { 
-      // domain is mandatory, and cannot have the trailing slash, 
+    // global document is the most top-level structure 
+    // and consists of document-items
+    global-document = [<document-item>,...]
+    document-item = { 
+      // domain is mandatory, and must not have a trailing slash, 
       // so 'google.com' and 'maps.google.com' are correct, but 'www.google.com/' is not
       domain: <string>,
  
@@ -59,8 +59,8 @@ And finally, you have this big _scraping doc_ which is an array of all scrap doc
       // so that "/" and "/company" are valid addreses, whereas "company" is not
       path: <string>,
 
-      // mandatory, the unit to be scraped, if the items above were correctly matched
-      unit: <scrap-unit>
+      // mandatory, the rules object that corresponds to the page if the items above were correctly matched
+      rules: <rules>
     }
 
-`<scrap-unit>` and the rest of the grammar, namely a [scraping unit](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-unit) and a [scraping directive](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-directive) is described on the page linked.
+`<rules>`  and the rest of the grammar, namely a [scraping unit](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-unit) and a [scraping directive](https://github.com/salsita/Serrano/wiki/Scraping-Language-Spec#scraping-directive) is described on the page linked.
