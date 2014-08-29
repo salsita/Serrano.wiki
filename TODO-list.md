@@ -1,16 +1,17 @@
 This is really just a very quick sketch-up to point out, what serrano needs to be able to completely replace magneto. Time was, however, very tense and so these features were unfinished...
 
 
-- cleanupSel() (used in magneto several times, in scraping units I just ignored it)
-- .textLB (detto)
-- parseFacebookUntilBlock() (used not only for facebook.com)
+1. cleanupSel() (used in magneto several times, in scraping units I just ignored it)
+2. (custom jQuery function) .textLB (detto)
+3. parseFacebookUntilBlock() (used not only for facebook.com)
 (both these functions a believe deserve some renaming because the names are not very descriptive IMO)
 These functions were used for parsing a date plus to replace whitespaces with characters, etc.
 
 
-- also, very often we need to join strings from many different locations and now it's very painful.
+4. very often we need to join strings from many different locations and now it's very painful.
 
-    [["!interpretArray", [["!getVal", "val1"], ["!constant", "world"], ["!getVal", "!"]]], [">!join", "']]
+
+  `[["!interpretArray", [["!getVal", "val1"], ["!constant", "world"], ["!getVal", "!"]]], [">!join", "']]`
 
 
 Plus I suggest to improve a little the consistency and to promote maybe-monad behavior, i.e. to allow running commands on objects that returned invalid values /undefined/, sothat it would only propagate this invalid value instead of throwing an exception. (already fixed for !at and !match)
