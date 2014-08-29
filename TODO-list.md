@@ -2,7 +2,7 @@ This is really just a very quick sketch-up to point out, what serrano needs to b
 
 
 1. cleanupSel() (used in magneto several times, in scraping units I just ignored it)
-2. (custom jQuery function) .textLB (also quite useful). Since "~" is practically an unused shortcut, I suggest using it here. So ["~.sth"] would translate by simplifier.js into [["$.sth"], [">!textLB"]].
+2. (custom jQuery function) .textLB (also quite useful). Since "~" is practically an unused shortcut, I suggest using it here. So ["~.sth"] would translate by simplifier.js into `[["$.sth"], [">!textLB"]]`.
 3. parseFacebookUntilBlock() (used not only for facebook.com)
 (both these functions a believe deserve some renaming because the names are not very descriptive IMO)
 These functions were used for parsing a date plus to replace whitespaces with characters, etc.
