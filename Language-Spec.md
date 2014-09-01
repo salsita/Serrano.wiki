@@ -487,7 +487,7 @@ Command `!split` splits provided string `str` into string parts based on provide
 
 Command `!substr` extracts substring from provided string `str`. It takes (numeric) argument `start` and optionally second (numeric) argument `length`. `[ "!substr", str, start ]` is equivalent to `[ "!apply", str, "substr", [ start ] ]`. `[ "!substr", str, start, length ]` is equivalent to `[ "!apply", str, "substr", [ start, length ] ]`.
 
-Command `!replace` searches a string `str` for a specified string value `searchval`, and returns a new string where the specified values are replaced with provided `newval` string values. `[ "!replace", str, searchval, newval ]` is equivalent to `[ "!apply", str, "replace", [ searchval, newval ] ]`.
+Command `!replace` searches a string `str` for a specified string value `searchval`, and returns a new string where the first occurrence of `searchval` is replaced with provided `newval` string values. `[ "!replace", str, searchval, newval ]` is equivalent to `[ "!apply", str, "replace", [ searchval, newval ] ]`. Similarly command `replaceAll` (which takes the same arguments as `!replace`) searches provided string and there replaces *all* occurrences of searched value with new value.
 
 We also want to be able to exercise some browser-tab related objects, to be able to get more information from there, which we could use for calculating / deriving more values that we can use in our rules. The objects we decided to make available this way are:
 
