@@ -506,6 +506,9 @@ We also want to be able to exercise some browser-tab related objects, to be able
 * `window.document`: command `!document`, and
 * `window.document.location.href`: accessible using command `!href`
 
+Since using jQuery `attr` function seemed to be quite heavy in our rules, we added support for it into Serrano language directly, too. That is, `!attr` takes two parameters: first is object (typically evaluated jQuery selector) on which we invoke `attr` function (this function should exist there!) and will pass second argument to our call as the only parameter to the invoked `attr` function.  I.e. `[['$sth'], ['>!attr', 'foo']]` is equivalent to the JS/jQuery code `$('sth').attr('foo')`.
+
+
 ## Scraping unit
 
 Now, when the scraping directive is well defined, we want to group multiple scraping directives into higher-level units, that define what to scrape on given examined page, and return structured JavaScript object back to invoking code.
