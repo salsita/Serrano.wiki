@@ -281,6 +281,17 @@ Now we can use `!match` command to match any given string against our `RegExp` o
 
     [ ['!constant', 'For more information, see Chapter 3.4.5.1'], ['>!match', ['!regexp', '(chapter \\d+(\\.\\d)*)', 'i']] ]
 
+#### Date support
+
+We decided to add support for JS Date format, so that you can create Date objects and create / use / modify them in the Serrano rules directly. The `!date` command takes either no parameter (in which case the returning value is equivalent of JS code `new Date()`, or it takes one argument `arg`, in which case the command returns equivalent of JS code `new Date(arg)`.
+
+**Examples:**
+
+    ['!date']                     // no argument
+    ['!date', 1234567890123 ]     // number of ms since Epoch
+    ['!date', '2014-09-09' ]      // parsing the string argument
+
+
 #### Filtering
 
 Filtering is a means for reducing array of results to only items that pass some filtering criterion. For this purpose we define `!filter` command that takes the array-like `<arg1>` argument and on each item of the array it evaluates ***partial*** [condition](#conditions) that comes as the second argument to `!filter` command.
