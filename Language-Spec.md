@@ -309,8 +309,8 @@ While the above example would work, more frequent use-case of filtering is that 
 
 **Example:**
 
-   // will pass PERSONS whose AGE is 18 and more
-   [ "!filter", [ "$.person" ], [ ">=.age", ">!ge", 18 ] ]
+    // will pass PERSONS whose AGE is 18 and more
+    [ "!filter", [ "$.person" ], [ ">=.age", ">!ge", 18 ] ]
 
 However, this still may not be sufficient in cases where you want to filter items based on some totally unrelated criterion. For that purpose we introduce one more command that will help in these (hopefully rare) cases: `!indices`. It has the same signature as the `!filter` command, but this time, it does not return array of items that pass the filtering criterion, but instead it returns array of ***indices*** of the items that passed the criterion. This array, when used as argument to `!at` command, can select items from ***different*** array, but from the same indices.
 
