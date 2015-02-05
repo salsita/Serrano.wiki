@@ -31,7 +31,7 @@ This object is called a _scraping query_.  This object is futher passed to serra
 
 This object is called the _scraping result_. 
 
-Recap: when we create a JSON object called scraping query and pass it to the interpreter along with the current HTML, we the serrano interpreter will return the scraping result object.
+Recap: when we create a JSON object called scraping query and pass it to the interpreter along with the current HTML, the serrano interpreter will return the scraping result object.
 
 Now imagine that the HTML page loads data via ajax (after certain events) and we want to scrape the input from ajax. Sometimes we need to do some preparatory actions in order to load the necessary data and to prepare the page for scraping. For this we have an object called _scraping unit_. This object has the scraping query bundled together with the preparatory actions.
 
