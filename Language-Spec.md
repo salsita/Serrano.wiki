@@ -522,6 +522,7 @@ By invoking `!setVal` and `!getVal` commands, one can set and get temporary vari
 In the end, we'd like to return result. If it is single value, we may want to return it directly, otherwise we want to return object with specified properties holding references to scraping results.
 
 To wrap up:
+
 1. the return value of processing the scraping unit is a promise
 2. the execution order is: `waitFor`, `actions`, `temp`, `result`
 3. the only mandatory section is the `result` section
