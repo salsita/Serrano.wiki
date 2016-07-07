@@ -8,12 +8,12 @@ Several examples of scraping instructions:
 
     ["$p"]
     ["!replace", "hello world", "hello", "goodbye"]
-    [["!h1"], [">!at", 3], ["!upper"]]
+    [["~h1"], [">!at", 3], ["!upper"]]
 
 We can make an arbitrarily complex JSON out of these scraping instructions that can look like this:
     
     movie = {
-      title: [['$h2'], ['>!at', 2], ['lower]],
+      title: [['$h2'], ['>!at', 2], ['>!lower]],
       time: {
         start: <another scraping instruction>
         end: <scraping instruction>   
