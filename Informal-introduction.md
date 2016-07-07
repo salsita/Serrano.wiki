@@ -13,10 +13,10 @@ Several examples of scraping instructions:
 We can make an arbitrarily complex JSON out of these scraping instructions that can look like this:
     
     movie = {
-      title: [['$h2'], ['>!at', 2], ['>!lower]],
+      title: [["$h2"], [">!at", 2], [">!lower"]],
       time: {
-        start: <another scraping instruction>
-        end: <scraping instruction>   
+        start: <scraping directive>
+        end: <another scraping directive>   
       }
     }
 This object is called a _scraping query_.  This object is futher passed to serrano interpreter which replaces the scraping instructions with their result, so it will return something like this:
